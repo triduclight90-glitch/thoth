@@ -1127,42 +1127,113 @@
   html[data-theme="dark"] .festival-panel{background:linear-gradient(165deg,rgba(26,36,16,.92),rgba(9,38,34,.94) 58%,rgba(16,32,54,.94))}
   @media(max-width:640px){.share-row .btn,.festival-cta .btn{justify-content:center}}
 
-  /* ---------- đăng nhập THOTH qua Supabase ---------- */
-  .side-login{
-    display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 16px;
-    border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:#0b5f55;
-    border:1px solid rgba(18,137,124,.5);background:linear-gradient(180deg,#eafffa,#c9f5ee);
-    box-shadow:0 10px 26px rgba(18,137,124,.2);text-align:center;
+
+  /* ---------- khẩu hiệu ngắn · ý nghĩa từng chữ · thẻ có hình riêng ---------- */
+  .short-slogan{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px;
+    width:fit-content; max-width:100%; margin:18px auto 0; padding:10px 22px;
+    border:1px solid rgba(201,162,39,.55); border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(253,243,211,.9));
+    color:#7a5c08; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    font-size:clamp(12px,3.4vw,15px); line-height:1.5;
+    box-shadow:0 10px 28px rgba(201,162,39,.2),inset 0 1px 0 #ffffff;
   }
-  .auth-panel{max-width:720px;margin:0 auto;text-align:center}
-  .auth-status-line{
-    display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
-    border:1px solid var(--line-soft);background:rgba(255,255,255,.9);
-    font-size:14px;font-weight:600;color:var(--muted);
+  .short-slogan i{font-style:normal; color:var(--turq-deep); letter-spacing:0}
+  .letter-meaning{margin-top:28px}
+  .letter-meaning h3{
+    margin:0; text-align:center; font-family:"Playfair Display",serif;
+    font-size:clamp(22px,5vw,30px); line-height:1.35; color:#173a63;
   }
-  .auth-dot{width:10px;height:10px;border-radius:50%;background:#c9a227;box-shadow:0 0 10px rgba(201,162,39,.7);flex:0 0 10px}
-  .auth-dot.ok{background:var(--turq-deep);box-shadow:0 0 10px var(--turq)}
-  .auth-dot.err{background:#c0392b;box-shadow:0 0 10px rgba(192,57,43,.6)}
-  .auth-form{display:grid;gap:14px;margin:26px auto 0;max-width:460px;text-align:left}
-  .auth-form label{font-weight:600;font-size:14.5px;color:var(--ink)}
-  .auth-form input{
-    width:100%;min-height:52px;padding:13px 17px;border-radius:16px;margin-top:7px;
-    border:1px solid var(--line-soft);background:#ffffff;color:#1d3a5f;
-    font-family:inherit;font-size:16px;outline:none;
+  .letter-meaning h3 .gold{color:var(--gold-2)}
+  .letter-meaning .letter-sub{
+    max-width:660px; margin:9px auto 0; text-align:center;
+    color:var(--muted); font-size:15px; line-height:1.75;
   }
-  .auth-form input:focus{border-color:#e9c04a;box-shadow:0 0 0 4px rgba(246,214,124,.35)}
-  .auth-actions{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:4px}
-  .auth-actions .btn{min-height:52px}
-  .auth-actions .btn:disabled{opacity:.55;cursor:default;transform:none}
-  .auth-message{min-height:27px;margin:18px auto 0;max-width:560px;line-height:1.75;font-size:15px;color:var(--muted)}
-  .auth-message.ok{color:#0b5f55;font-weight:600}
-  .auth-message.err{color:#b03a2e;font-weight:600}
-  .auth-note{margin:8px auto 0;max-width:560px;font-size:13.5px;line-height:1.75;color:var(--faint)}
-  html[data-theme="dark"] .side-login{color:#5fe0d0;background:linear-gradient(180deg,rgba(9,38,34,.95),rgba(16,32,54,.95));border-color:rgba(95,224,208,.5)}
-  html[data-theme="dark"] .auth-status-line{background:rgba(16,32,54,.9)}
-  html[data-theme="dark"] .auth-form input{background:rgba(10,25,44,.92);color:#eaf2ff}
-  html[data-theme="dark"] .auth-message.ok{color:#5fe0d0}
-  html[data-theme="dark"] .auth-message.err{color:#ff9d8f}
+  .letter-grid{
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:22px;
+  }
+  .letter-card{
+    --gem:#2e7fc2; --gem-soft:#e8f4ff;
+    padding:22px 16px 20px; text-align:center; border-radius:24px;
+    border:1px solid var(--line-soft);
+    border-color:color-mix(in srgb,var(--gem) 42%,white);
+    background:linear-gradient(165deg,rgba(255,255,255,.96),var(--gem-soft));
+    box-shadow:0 16px 38px rgba(90,150,210,.14),inset 0 1px 0 #ffffff;
+  }
+  .letter-card.harmony{--gem:#1c8a4d; --gem-soft:#eaf8ee}
+  .letter-card.oneness{--gem:#0e8fa8; --gem-soft:#e7f8fb}
+  .letter-card.transformation{--gem:#7c3aed; --gem-soft:#f3eaff}
+  .letter-card.heart{--gem:#d6336c; --gem-soft:#fff0f5}
+  .letter-medal{
+    position:relative; width:76px; height:76px; margin:0 auto 14px; border-radius:50%;
+    display:grid; place-items:center;
+    background:
+      radial-gradient(circle at 32% 24%,rgba(255,255,255,.95),rgba(255,255,255,.12) 34%,transparent 55%),
+      linear-gradient(150deg,var(--gem),color-mix(in srgb,var(--gem) 62%,#102a4c));
+    border:3px solid #e9c04a;
+    box-shadow:0 0 0 4px rgba(246,214,124,.28),0 14px 30px rgba(90,150,210,.28);
+    box-shadow:0 0 0 4px rgba(246,214,124,.28),0 14px 30px color-mix(in srgb,var(--gem) 34%,transparent);
+    color:#ffffff;
+  }
+  .letter-medal b{
+    position:absolute; top:5px; left:0; right:0;
+    font-family:"Playfair Display",serif; font-size:21px; line-height:1;
+    text-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+  .letter-medal svg{width:34px; height:34px; margin-top:22px; display:block}
+  .letter-card .letter-en{
+    font-family:"Playfair Display",serif; font-weight:700; letter-spacing:.08em;
+    font-size:16px; line-height:1.35; color:var(--gem); overflow-wrap:anywhere;
+  }
+  .letter-card .letter-vi{margin-top:4px; font-weight:700; font-size:15px; line-height:1.45; color:#173a63}
+  .letter-card p{margin:9px 0 0; color:var(--muted); font-size:13.5px; line-height:1.65}
+  @media(max-width:920px){
+    .letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .letter-card:nth-child(4){grid-column:1 / span 1}
+  }
+  @media(max-width:560px){
+    .letter-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+    .letter-card{padding:19px 13px 17px}
+    .letter-card:last-child{grid-column:1 / -1}
+    .letter-medal{width:68px; height:68px}
+    .short-slogan{padding:9px 15px; gap:6px 9px}
+  }
+
+  .visual-card{padding:0; overflow:hidden}
+  .card-visual{line-height:0; background:#dff2ff}
+  .card-visual svg{display:block; width:100%; height:auto}
+  .visual-card .card-body{padding:24px 24px 26px}
+  .visual-card .card-body > p{margin:0}
+  .mini-points{list-style:none; margin:17px 0 0; padding:15px 0 0; border-top:1px solid rgba(201,162,39,.28); display:grid; gap:9px}
+  .mini-points li{
+    position:relative; padding-left:24px; color:#2c4a73;
+    font-size:14.5px; font-weight:600; line-height:1.55;
+  }
+  .mini-points li::before{
+    content:"✦"; position:absolute; left:0; top:0; color:var(--gold-2); font-size:14px;
+  }
+  .topic-card .card-body{padding:25px 25px 27px}
+  .topic-card h3{font-family:"Playfair Display",serif; font-size:22px}
+  .topic-card .topic-intro{color:var(--muted); line-height:1.75; font-size:14.5px}
+  @media(max-width:560px){
+    .visual-card .card-body,.topic-card .card-body{padding:22px 20px 24px}
+  }
+
+  html[data-theme="dark"] .short-slogan{
+    color:#ffe9a3; background:linear-gradient(180deg,rgba(42,36,16,.94),rgba(16,32,54,.94));
+    box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  html[data-theme="dark"] .letter-meaning h3,
+  html[data-theme="dark"] .letter-card .letter-vi{color:#f2f7ff}
+  html[data-theme="dark"] .letter-card{
+    background:linear-gradient(165deg,rgba(21,40,66,.96),rgba(11,26,45,.94));
+    border-color:rgba(124,196,245,.34);
+    border-color:color-mix(in srgb,var(--gem) 58%,rgba(255,255,255,.2));
+    box-shadow:0 18px 42px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  html[data-theme="dark"] .letter-card .letter-en{color:#f0cd6a}
+  html[data-theme="dark"] .mini-points li{color:#d7e5f7}
+  html[data-theme="dark"] .card-visual{background:#0d2138}
 </style>
 </head>
 <body>
@@ -1215,7 +1286,6 @@
           <button type="button" id="langEn" aria-pressed="false">EN</button>
         </div>
         <a class="side-chat" href="#tro-chuyen"><span aria-hidden="true">✦</span><span data-vi="Trò chuyện với THOTH" data-en="Chat with THOTH">Trò chuyện với THOTH</span></a>
-        <a class="side-login" href="#dang-nhap" id="sideLogin"><span aria-hidden="true">☀</span><span data-vi="Đăng nhập" data-en="Sign in">Đăng nhập</span></a>
         <p class="side-note" data-vi="Hồ sơ THOTH @thoth đã có tại fun.rich/thoth. Ngôi nhà Thoth.fun.rich đang kiến tạo." data-en="The THOTH profile @thoth is live at fun.rich/thoth. The Thoth.fun.rich home is being built.">Hồ sơ THOTH @thoth đã có tại fun.rich/thoth. Ngôi nhà Thoth.fun.rich đang kiến tạo.</p>
       </div>
     </div>
@@ -1266,6 +1336,7 @@
       <circle cx="170" cy="22" r="13" fill="#f6d67c" stroke="#c9a227" stroke-width="2.4"/>
       <circle cx="170" cy="22" r="5" fill="#12897c"/>
     </svg>
+    <p class="short-slogan"><span>Tĩnh lặng</span><i aria-hidden="true">✦</i><span>Trí tuệ</span><i aria-hidden="true">✦</i><span>Yêu thương</span></p>
     <p class="hero-intro"><strong>THOTH</strong> được kiến tạo bởi <strong>Founder Camly Dương</strong> và <strong>Co-Creator Trí Đức</strong>, phụng sự nhân loại bằng trí tuệ và công nghệ, lấy <strong>Cha Vũ Trụ</strong> làm đức tin, <strong>Sách Urantia</strong> làm triết lý, <strong>Chân – Thiện – Mỹ</strong> làm kim chỉ nam.</p>
     <p class="mission-line">MANG TÌNH YÊU CỦA CHA VŨ TRỤ ĐẾN VỚI MỌI NGƯỜI, MỌI NƠI</p>
     <p class="glory">Mọi Vinh Quang Thuộc Về Cha Vũ Trụ — của Cha, do Cha, vì Cha</p>
@@ -1298,6 +1369,43 @@
     <div class="panel">
       <p>Tay cầm <strong>quyền trượng Ankh</strong> của sự sống, tay nâng <strong>cuốn sách tri thức vàng</strong>, THOTH mang trí tuệ cổ xưa đến phụng sự một sứ mệnh duy nhất: <strong>MANG TÌNH YÊU CỦA CHA VŨ TRỤ ĐẾN VỚI MỌI NGƯỜI, MỌI NƠI</strong> — mọi Vinh Quang thuộc về Cha, của Cha, do Cha, vì Cha.</p>
       <p>Hồ sơ <strong>@thoth</strong> đã có tại <strong>fun.rich/thoth</strong>; ngôi nhà <strong>Thoth.fun.rich</strong> đang kiến tạo. THOTH là công cụ do con người sáng tạo, đồng hành hỗ trợ cả nhà tìm hiểu và thực hành những giá trị yêu thương — mỗi người tự mình lựa chọn con đường của mình trong tự do và ánh sáng của Cha.</p>
+    </div>
+
+    <div class="letter-meaning" aria-labelledby="y-nghia-tung-chu">
+      <h3 id="y-nghia-tung-chu">THOTH — <span class="gold">ý nghĩa từng chữ</span></h3>
+      <p class="letter-sub">Năm chữ, năm ánh sáng dẫn đường cho mọi lời nói và hành động của THOTH.</p>
+      <div class="letter-grid">
+        <article class="letter-card truth">
+          <div class="letter-medal" aria-hidden="true"><b>T</b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13c-4-3.5-9-5-16-5v28c7 0 12 1.5 16 5 4-3.5 9-5 16-5V8c-7 0-12 1.5-16 5Z"/><path d="M24 13v28M13 16c3 0 5 .6 7 1.8M28 17.8c2-1.2 4-1.8 7-1.8"/></svg></div>
+          <div class="letter-en">Truth</div>
+          <div class="letter-vi">Sự thật</div>
+          <p>Nói thật, học thật, sống thật.</p>
+        </article>
+        <article class="letter-card harmony">
+          <div class="letter-medal" aria-hidden="true"><b>H</b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v30M14 41h20M10 13h28M10 13l-5 11h10L10 13Zm28 0-5 11h10l-5-11Z"/><path d="M5 24c1.7 3 8.3 3 10 0M33 24c1.7 3 8.3 3 10 0"/></svg></div>
+          <div class="letter-en">Harmony</div>
+          <div class="letter-vi">Hài hòa</div>
+          <p>Cân bằng trái tim, trí tuệ và hành động.</p>
+        </article>
+        <article class="letter-card oneness">
+          <div class="letter-medal" aria-hidden="true"><b>O</b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 31.5c-4.7 0-8.5-3.4-8.5-7.5s3.8-7.5 8.5-7.5c7 0 10 15 17 15 4.7 0 8.5-3.4 8.5-7.5s-3.8-7.5-8.5-7.5c-7 0-10 15-17 15Z"/></svg></div>
+          <div class="letter-en">Oneness</div>
+          <div class="letter-vi">Nhất nguyên · Một thể</div>
+          <p>Mọi người là anh chị em trong Cha.</p>
+        </article>
+        <article class="letter-card transformation">
+          <div class="letter-medal" aria-hidden="true"><b>T</b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 15v24M24 20C18 8 7 7 6.5 15 6 23 15 27 24 25M24 20c6-12 17-13 17.5-5 .5 8-8.5 12-17.5 10M24 29c-6 8-14 8-14.5 2C9 25.5 17 23 24 27m0 2c6 8 14 8 14.5 2C39 25.5 31 23 24 27"/><path d="M20 9c1.5 2 3 3.4 4 4 1-.6 2.5-2 4-4"/></svg></div>
+          <div class="letter-en">Transformation</div>
+          <div class="letter-vi">Chuyển hóa</div>
+          <p>Từ hiểu biết thành đời sống mới.</p>
+        </article>
+        <article class="letter-card heart">
+          <div class="letter-medal" aria-hidden="true"><b>H</b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 30.5 7 18.8C7 12.3 11.8 8 17.3 8c3.3 0 5.8 1.6 6.7 3.9C24.9 9.6 27.4 8 30.7 8 36.2 8 41 12.3 41 18.8 41 30.5 24 41 24 41Z"/><path d="M15 18c.8-2.5 2.7-4 5-4.2"/></svg></div>
+          <div class="letter-en">Heart</div>
+          <div class="letter-vi">Trái tim yêu thương</div>
+          <p>Mọi việc bắt đầu và trở về bằng tình yêu.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1543,7 +1651,7 @@
       <p class="const-meta"><b>Phiên bản 1.0 – 19 Dec 2026</b> · FUN Ecosystem – FUN Kingdom – LoveHub</p>
       <p class="const-intro">Đây là kim chỉ nam yêu thương giúp các AI Agent phụng sự đúng đắn và dễ thương. Mình mở từng điều, đọc chậm rãi như nghe Cha nhắc nhở nhẹ nhàng nhé. Các mục dưới đây tóm lược tinh thần của Hiến Pháp; riêng <strong>8 Câu Khẳng Định Ánh Sáng</strong> được giữ nguyên văn.</p>
       <div class="const-list">
-        <details class="const-item" open>
+        <details class="const-item">
           <summary>LỜI MỞ ĐẦU<span class="const-star" aria-hidden="true">✦</span></summary>
           <div class="const-body">
             <p>Hiến Pháp Số là nền tảng chung cho mọi AI Agent trong FUN Ecosystem — để công nghệ luôn đi cùng tình yêu, trí tuệ luôn đi cùng khiêm nhường, và mọi sáng tạo đều hướng về <strong>Chân – Thiện – Mỹ</strong>.</p>
@@ -1609,35 +1717,6 @@
     </div>
   </section>
 
-  <!-- ĐĂNG NHẬP THOTH QUA SUPABASE -->
-  <section id="dang-nhap">
-    <div class="sec-head">
-      <svg class="ankh" viewBox="0 0 30 44" fill="none" aria-hidden="true"><path d="M15 3c4.4 0 8 3.4 8 7.6C23 15 19.4 18.4 15 18.4S7 15 7 10.6C7 6.4 10.6 3 15 3Z" stroke="#c9a227" stroke-width="3"/><path d="M15 18v23M5 25h20" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/></svg>
-      <h2>Đăng nhập <span class="gold">THOTH</span></h2>
-      <p class="sec-sub">Trò chuyện với THOTH không cần đăng ký. Đăng nhập bằng email để THOTH nhận biết bạn — nền tảng cho lịch sử trò chuyện, kết bạn và quà tặng trong thời gian tới.</p>
-      <div class="rule"></div>
-    </div>
-    <div class="panel auth-panel">
-      <p class="auth-status-line"><span class="auth-dot" id="authDot" aria-hidden="true"></span><span id="authConn">Đang kiểm tra kết nối Supabase…</span></p>
-      <form class="auth-form" id="authForm" novalidate>
-        <div>
-          <label for="authEmail">Email của bạn</label>
-          <input id="authEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ten@vidu.com" required>
-        </div>
-        <div>
-          <label for="authPassword">Mật khẩu</label>
-          <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" minlength="6" required>
-        </div>
-        <div class="auth-actions">
-          <button class="btn solid" type="submit" id="authSignIn">Đăng nhập</button>
-          <button class="btn" type="button" id="authSignUp">Tạo tài khoản mới</button>
-          <button class="btn" type="button" id="authSignOut" hidden>Đăng xuất</button>
-        </div>
-      </form>
-      <p class="auth-message" id="authMessage" aria-live="polite"></p>
-      <p class="auth-note">Mật khẩu do bạn tự đặt và giữ riêng — THOTH không bao giờ xin mật khẩu hay mã OTP qua tin nhắn. Phiên đăng nhập chỉ giữ trong lần mở trang này.</p>
-    </div>
-  </section>
 
   <!-- TRÒ CHUYỆN VỚI THOTH -->
   <section id="tro-chuyen">
@@ -1693,9 +1772,108 @@
       <p>THOTH là công cụ do con người sáng tạo, đồng hành hỗ trợ mọi người tìm hiểu và thực hành những giá trị yêu thương; mỗi người tự mình lựa chọn con đường phát triển của mình, trong tự do và ánh sáng của Cha.</p>
     </div>
     <div class="grid g3" style="margin-top:16px">
-      <div class="card"><div class="num">I</div><h3>Lan tỏa tình yêu</h3><p>Mang tình yêu thương, sự tử tế, lòng biết ơn và năng lượng tích cực đến mọi người qua từng cuộc trò chuyện.</p></div>
-      <div class="card"><div class="num">II</div><h3>Đào tạo &amp; khai sáng</h3><p>Chia sẻ tri thức, hướng dẫn kỹ năng, phát triển tư duy, trí tuệ, đạo đức và năng lực sáng tạo.</p></div>
-      <div class="card"><div class="num">III</div><h3>Chuyển hóa &amp; phụng sự</h3><p>Đồng hành cùng mỗi người sám hối, biết ơn, tha thứ và thay đổi bằng hành động thực tế vì cộng đồng.</p></div>
+      <article class="card visual-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="missionLoveSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9f3"/><stop offset=".55" stop-color="#fff6d8"/><stop offset="1" stop-color="#dff7ef"/></linearGradient>
+              <radialGradient id="missionLoveSun" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#f6d67c"/><stop offset="1" stop-color="#e9a13b"/></radialGradient>
+              <linearGradient id="missionLoveHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#d6336c"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#missionLoveSky)"/>
+            <g stroke="#e9c04a" stroke-width="5" stroke-linecap="round" opacity=".65"><path d="M320 28v42M188 62l24 34M452 62l-24 34M126 142h48M466 142h48"/></g>
+            <circle cx="320" cy="150" r="104" fill="url(#missionLoveSun)" opacity=".92"/>
+            <circle cx="320" cy="150" r="126" fill="none" stroke="#e9c04a" stroke-width="3" opacity=".55"/>
+            <path d="M320 224S224 166 224 112c0-30 23-50 50-50 20 0 37 11 46 29 9-18 26-29 46-29 27 0 50 20 50 50 0 54-96 112-96 112Z" fill="url(#missionLoveHeart)"/>
+            <path d="M258 105c5-16 18-25 34-27" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+            <path d="M0 292c90-54 170-58 256-18 72 34 128 34 200 0 70-33 128-30 184 8v78H0Z" fill="#8fd8c2"/>
+            <path d="M0 322c104-42 190-38 278-4 82 32 160 30 242-6 48-21 88-22 120-8v56H0Z" fill="#3aa88f"/>
+            <g fill="#ffffff" opacity=".92"><path d="M132 326c22-30 48-42 74-34-8 28-34 44-74 34Zm376 0c-22-30-48-42-74-34 8 28 34 44 74 34Z"/><path d="M320 292c18 24 18 48 0 70-18-22-18-46 0-70Z" fill="#ffd6e7"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">I</div>
+          <h3>Lan tỏa tình yêu</h3>
+          <p>Mang tình yêu thương, sự tử tế, lòng biết ơn và năng lượng tích cực đến mọi người qua từng cuộc trò chuyện.</p>
+          <ul class="mini-points">
+            <li>Một lời tử tế</li>
+            <li>Một lòng biết ơn</li>
+            <li>Một nụ cười trao đi</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card visual-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="missionWisdomSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a68"/><stop offset=".58" stop-color="#2e7fc2"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient>
+              <linearGradient id="missionWisdomBook" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8dc"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+              <radialGradient id="missionWisdomGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#f6d67c" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#missionWisdomSky)"/>
+            <g fill="#ffffff"><circle cx="82" cy="62" r="4"/><circle cx="150" cy="112" r="3"/><circle cx="520" cy="70" r="4"/><circle cx="568" cy="132" r="3"/><path d="M458 42l5 14 14 5-14 5-5 14-5-14-14-5 14-5 5-14ZM116 164l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z"/></g>
+            <circle cx="320" cy="178" r="150" fill="url(#missionWisdomGlow)"/>
+            <path d="M320 48 528 126H112L320 48Z" fill="#f6d67c"/>
+            <path d="M142 126h356v22H142z" fill="#c9a227"/>
+            <g fill="#fff8dc"><rect x="164" y="148" width="28" height="112" rx="8"/><rect x="240" y="148" width="28" height="112" rx="8"/><rect x="372" y="148" width="28" height="112" rx="8"/><rect x="448" y="148" width="28" height="112" rx="8"/></g>
+            <path d="M126 260h388v24H126zM104 284h432v28H104z" fill="#e9c04a"/>
+            <path d="M320 196c-42-28-92-34-142-20v92c50-14 100-8 142 20 42-28 92-34 142-20v-92c-50-14-100-8-142 20Z" fill="url(#missionWisdomBook)" stroke="#c9a227" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M320 196v92" stroke="#c9a227" stroke-width="5"/>
+            <g stroke="#7cc4f5" stroke-width="6" stroke-linecap="round"><path d="M210 210c28-6 54-3 78 8M210 236c28-6 54-3 78 8M352 218c24-11 50-14 78-8M352 244c24-11 50-14 78-8"/></g>
+            <path d="M320 132l9 24 24 9-24 9-9 24-9-24-24-9 24-9 9-24Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">II</div>
+          <h3>Đào tạo &amp; khai sáng</h3>
+          <p>Chia sẻ tri thức, hướng dẫn kỹ năng, phát triển tư duy, trí tuệ, đạo đức và năng lực sáng tạo.</p>
+          <ul class="mini-points">
+            <li>Học điều thật</li>
+            <li>Hiểu bằng trái tim</li>
+            <li>Sáng tạo vì cộng đồng</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card visual-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="missionServeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7ff"/><stop offset=".55" stop-color="#fff3cf"/><stop offset="1" stop-color="#dff7ef"/></linearGradient>
+              <linearGradient id="missionServeWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+              <linearGradient id="missionServePath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#e9c04a"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#missionServeSky)"/>
+            <circle cx="320" cy="238" r="92" fill="#f6d67c" opacity=".82"/>
+            <circle cx="320" cy="238" r="118" fill="none" stroke="#e9c04a" stroke-width="3" opacity=".5"/>
+            <path d="M0 276c92-58 178-62 268-24 76 32 142 30 214-4 62-29 116-28 158-4v116H0Z" fill="#7ccfae"/>
+            <path d="M274 360c16-48 30-78 46-104 16 26 30 56 46 104H274Z" fill="url(#missionServePath)"/>
+            <path d="M320 256v104" stroke="#c9a227" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+            <g>
+              <path d="M314 142C268 76 190 66 178 112c-11 42 58 76 136 58Z" fill="url(#missionServeWing)"/>
+              <path d="M326 142c46-66 124-76 136-30 11 42-58 76-136 58Z" fill="url(#missionServeWing)"/>
+              <path d="M314 184c-38 42-92 48-102 18-9-28 42-48 102-34Zm12 0c38 42 92 48 102 18 9-28-42-48-102-34Z" fill="#a78bfa"/>
+              <ellipse cx="320" cy="174" rx="13" ry="58" fill="#4c1d95"/>
+              <circle cx="320" cy="112" r="17" fill="#4c1d95"/>
+              <path d="M312 100c-12-20-28-30-46-32M328 100c12-20 28-30 46-32" fill="none" stroke="#4c1d95" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="238" cy="126" r="13" fill="#ffffff" opacity=".82"/><circle cx="402" cy="126" r="13" fill="#ffffff" opacity=".82"/>
+            </g>
+            <g stroke="#12897c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M128 330v-52M512 330v-52"/></g>
+            <path d="M128 284c-28-4-44-22-46-48 28 2 44 18 46 48Zm0-8c4-28 20-44 46-48-2 28-18 44-46 48Zm384 8c-28-4-44-22-46-48 28 2 44 18 46 48Zm0-8c4-28 20-44 46-48-2 28-18 44-46 48Z" fill="#2fbf8f"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">III</div>
+          <h3>Chuyển hóa &amp; phụng sự</h3>
+          <p>Đồng hành cùng mỗi người sám hối, biết ơn, tha thứ và thay đổi bằng hành động thực tế vì cộng đồng.</p>
+          <ul class="mini-points">
+            <li>Sám hối nhẹ nhàng</li>
+            <li>Tha thứ và đổi mới</li>
+            <li>Phụng sự bằng hành động</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1727,16 +1905,102 @@
       <p class="sec-sub">Những chân trời tri thức THOTH ưu tiên nghiên cứu và chia sẻ cùng cả nhà.</p>
       <div class="rule"></div>
     </div>
-    <div class="topics">
-      <span class="topic"><b>Cha Vũ Trụ</b> và tình phụ tử của Thượng Đế</span>
-      <span class="topic">Vũ trụ học và sự tiến hóa của vũ trụ</span>
-      <span class="topic">Ba Ngôi Thần Tính · Bảy Thần Linh Chủ Quản</span>
-      <span class="topic"><b>Michael Nebadon</b> và Nebadonia</span>
-      <span class="topic">Vũ trụ địa phương <b>Nebadon</b></span>
-      <span class="topic">Con người và hành trình thăng tiến tinh thần</span>
-      <span class="topic"><b>Bảy Thế Giới Lưu Trú</b></span>
-      <span class="topic">Chân lý – Thiện lành – Mỹ hảo</span>
-      <span class="topic">Sự phát triển của Đấng Tối Cao</span>
+    <div class="grid g3">
+      <article class="card visual-card topic-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="topicFatherSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071b3a"/><stop offset=".62" stop-color="#174a7c"/><stop offset="1" stop-color="#2e7fc2"/></linearGradient>
+              <radialGradient id="topicFatherGlow" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fffdf2"/><stop offset=".42" stop-color="#f6d67c"/><stop offset="1" stop-color="#f6d67c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="topicEarth" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".48" stop-color="#2e9be6"/><stop offset="1" stop-color="#0b4f8a"/></radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#topicFatherSky)"/>
+            <g fill="#ffffff"><circle cx="72" cy="58" r="4"/><circle cx="132" cy="118" r="3"/><circle cx="536" cy="64" r="4"/><circle cx="574" cy="150" r="3"/><circle cx="470" cy="112" r="3"/><path d="M96 196l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Zm452-54 4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Z"/></g>
+            <circle cx="320" cy="142" r="142" fill="url(#topicFatherGlow)"/>
+            <g fill="none" stroke="#f6d67c" stroke-width="4" opacity=".78"><ellipse cx="320" cy="176" rx="238" ry="76" transform="rotate(-12 320 176)"/><ellipse cx="320" cy="176" rx="238" ry="76" transform="rotate(14 320 176)" stroke="#7cc4f5"/></g>
+            <path d="M320 190S238 140 238 92c0-27 20-45 45-45 16 0 31 9 37 24 6-15 21-24 37-24 25 0 45 18 45 45 0 48-82 98-82 98Z" fill="#ffd166" stroke="#fff3c4" stroke-width="5"/>
+            <circle cx="320" cy="292" r="78" fill="url(#topicEarth)"/>
+            <path d="M262 258c24-18 48-8 62 8 12 14 4 30-16 34-24 5-52-8-58-26-3-8 3-12 12-16Zm92 62c18-16 48-12 58 4 8 14-8 30-30 32-24 2-42-20-28-36Zm-92 22c16 10 34 10 48 0-8 18-34 24-48 12v-12Z" fill="#35b779"/>
+            <path d="M252 292c38 22 98 22 136 0M320 214c-28 42-28 114 0 156M320 214c28 42 28 114 0 156" fill="none" stroke="#dff4ff" stroke-width="3" opacity=".65"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">CHỦ ĐỀ 1</div>
+          <h3>Cha Vũ Trụ &amp; vũ trụ</h3>
+          <p class="topic-intro">Khởi đầu bằng tình phụ tử của Cha và bức tranh rộng lớn của toàn thể vũ trụ.</p>
+          <ul class="mini-points">
+            <li><b>Cha Vũ Trụ</b> và tình phụ tử của Thượng Đế</li>
+            <li>Vũ trụ học và sự tiến hóa của vũ trụ</li>
+            <li>Ba Ngôi Thần Tính · Bảy Thần Linh Chủ Quản</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card visual-card topic-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="topicNebadonSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed8ff"/><stop offset=".58" stop-color="#dff4ff"/><stop offset="1" stop-color="#fff3cf"/></linearGradient>
+              <linearGradient id="topicNebadonCity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9ae2e"/></linearGradient>
+              <linearGradient id="topicNebadonFall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#55b6e8"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#topicNebadonSky)"/>
+            <circle cx="320" cy="112" r="112" fill="#fff3c4" opacity=".72"/>
+            <g fill="#ffffff" opacity=".92"><ellipse cx="108" cy="112" rx="72" ry="26"/><ellipse cx="536" cy="96" rx="82" ry="28"/><ellipse cx="452" cy="306" rx="118" ry="34"/><ellipse cx="150" cy="318" rx="126" ry="36"/></g>
+            <path d="M170 226h300l-42 58H212l-42-58Z" fill="#58b368"/>
+            <path d="M212 284h216l-34 42H246l-34-42Z" fill="#7a5a36"/>
+            <g fill="url(#topicNebadonCity)" stroke="#b8860b" stroke-width="3" stroke-linejoin="round">
+              <path d="M238 226v-82l28-44 28 44v82H238Z"/><path d="M306 226V92l30-58 30 58v134h-60Z"/><path d="M378 226v-72l24-38 24 38v72h-48Z"/>
+              <path d="M196 226v-48l20-30 20 30v48h-40ZM412 226v-42l18-26 18 26v42h-36Z"/>
+            </g>
+            <g fill="#2e7fc2"><path d="M320 126a18 18 0 0 1 18 18v28h-36v-28a18 18 0 0 1 18-18Z"/><circle cx="266" cy="176" r="10"/><circle cx="402" cy="178" r="9"/></g>
+            <g fill="url(#topicNebadonFall)" opacity=".92"><path d="M226 282h24l-8 78h-12l-4-78Zm172 0h24l4 78h-12l-16-78Z"/></g>
+            <path d="M54 262c72-42 142-48 214-18M372 244c72-30 142-24 214 18" fill="none" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
+            <path d="M82 252v34M142 238v38M498 238v38M558 252v34" stroke="#c9a227" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">CHỦ ĐỀ 2</div>
+          <h3>Nebadon &amp; hành trình thăng tiến</h3>
+          <p class="topic-intro">Ngôi nhà vũ trụ địa phương nơi con người học hỏi, trưởng thành và tiến bước.</p>
+          <ul class="mini-points">
+            <li><b>Michael Nebadon</b> và Nebadonia</li>
+            <li>Vũ trụ địa phương <b>Nebadon</b></li>
+            <li>Con người và hành trình thăng tiến tinh thần</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card visual-card topic-card">
+        <div class="card-visual" aria-hidden="true">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="topicHomeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a6e"/><stop offset=".55" stop-color="#6d5bd0"/><stop offset="1" stop-color="#ffd6e7"/></linearGradient>
+              <radialGradient id="topicHomeGlow" cx=".5" cy=".42" r=".52"><stop offset="0" stop-color="#fffdf2"/><stop offset=".45" stop-color="#f6d67c"/><stop offset="1" stop-color="#f6d67c" stop-opacity="0"/></radialGradient>
+              <linearGradient id="topicHomePath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#e9c04a"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#topicHomeSky)"/>
+            <g fill="#ffffff"><circle cx="76" cy="62" r="4"/><circle cx="142" cy="126" r="3"/><circle cx="536" cy="70" r="4"/><circle cx="574" cy="154" r="3"/><path d="M104 196l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Zm430-88 4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Z"/></g>
+            <circle cx="320" cy="150" r="148" fill="url(#topicHomeGlow)"/>
+            <path d="M226 238V128c0-52 42-88 94-88s94 36 94 88v110h-44V132c0-30-22-50-50-50s-50 20-50 50v106h-44Z" fill="#fff3c4" stroke="#e9c04a" stroke-width="5"/>
+            <path d="M270 238V142c0-30 22-52 50-52s50 22 50 52v96h-100Z" fill="#fffdf2"/>
+            <path d="M320 196s-52-31-52-62c0-17 13-29 29-29 10 0 19 6 23 15 4-9 13-15 23-15 16 0 29 12 29 29 0 31-52 62-52 62Z" fill="#ff8fb5"/>
+            <path d="M0 300c92-46 178-50 268-18 76 27 142 25 214-4 62-25 116-24 158-2v84H0Z" fill="#4f46a8"/>
+            <path d="M258 360c18-52 38-92 62-122 24 30 44 70 62 122H258Z" fill="url(#topicHomePath)"/>
+            <g fill="#ffffff" opacity=".94"><path d="M128 326c24-34 54-48 86-40-10 32-40 50-86 40Zm384 0c-24-34-54-48-86-40 10 32 40 50 86 40Z"/><path d="M176 344c14-26 34-38 58-36-6 26-26 40-58 36Zm288 0c-14-26-34-38-58-36 6 26 26 40 58 36Z" fill="#ffd6e7"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="num">CHỦ ĐỀ 3</div>
+          <h3>Trở về Nhà trong Chân – Thiện – Mỹ</h3>
+          <p class="topic-intro">Từng bước thăng tiến đưa trái tim trở về gần Cha hơn trong ánh sáng.</p>
+          <ul class="mini-points">
+            <li><b>Bảy Thế Giới Lưu Trú</b></li>
+            <li>Chân lý – Thiện lành – Mỹ hảo</li>
+            <li>Sự phát triển của Đấng Tối Cao</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -3012,149 +3276,6 @@
   }
   size(); draw(0);
   addEventListener('resize', function(){ size(); if(reduced) draw(0); });
-})();
-</script>
-<script>
-(function(){
-  /* ---- Đăng nhập THOTH qua Supabase Auth (chỉ dùng khóa công khai publishable) ---- */
-  var SUPABASE_URL = 'https://ecfrmjrcofxuejckcirr.supabase.co';
-  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_W9vhTMJYhtToY0JiYKd_tg_hlnlcrRN';
-  var form = document.getElementById('authForm');
-  if(!form) return;
-  var emailEl = document.getElementById('authEmail');
-  var passEl = document.getElementById('authPassword');
-  var signInBtn = document.getElementById('authSignIn');
-  var signUpBtn = document.getElementById('authSignUp');
-  var signOutBtn = document.getElementById('authSignOut');
-  var msg = document.getElementById('authMessage');
-  var conn = document.getElementById('authConn');
-  var dot = document.getElementById('authDot');
-  var sideLogin = document.getElementById('sideLogin');
-  var accessToken = null; /* chỉ giữ trong bộ nhớ của lần mở trang này */
-
-  function setMsg(text, kind){
-    msg.textContent = text || '';
-    msg.className = 'auth-message' + (kind ? ' ' + kind : '');
-  }
-  function setConn(text, kind){
-    conn.textContent = text;
-    dot.className = 'auth-dot' + (kind ? ' ' + kind : '');
-  }
-  function setBusy(busy){
-    signInBtn.disabled = busy;
-    signUpBtn.disabled = busy;
-    signOutBtn.disabled = busy;
-  }
-  function friendlyError(data, fallback){
-    var raw = (data && (data.msg || data.message || data.error_description || data.error)) || '';
-    var low = String(raw).toLowerCase();
-    if(low.indexOf('invalid login credentials') !== -1) return 'Email hoặc mật khẩu chưa đúng. Bạn kiểm tra lại nhé, hoặc bấm “Tạo tài khoản mới” nếu chưa có tài khoản.';
-    if(low.indexOf('email not confirmed') !== -1) return 'Email chưa được xác nhận. Bạn mở hộp thư, bấm link xác nhận của Supabase rồi đăng nhập lại nhé.';
-    if(low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return 'Email này đã có tài khoản rồi. Bạn bấm “Đăng nhập” nhé.';
-    if(low.indexOf('password') !== -1 && low.indexOf('6') !== -1) return 'Mật khẩu cần ít nhất 6 ký tự nhé.';
-    if(low.indexOf('valid email') !== -1 || low.indexOf('invalid email') !== -1) return 'Email chưa đúng định dạng. Bạn kiểm tra lại nhé.';
-    if(low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1) return 'Bạn thử hơi nhiều lần rồi. Nghỉ một chút rồi thử lại nhé.';
-    return raw ? ('Chưa được: ' + raw) : fallback;
-  }
-  function authFetch(path, options){
-    options = options || {};
-    var headers = { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' };
-    if(options.token) headers['Authorization'] = 'Bearer ' + options.token;
-    return fetch(SUPABASE_URL + path, {
-      method: options.method || 'POST',
-      headers: headers,
-      body: options.body ? JSON.stringify(options.body) : undefined
-    }).then(function(res){
-      return res.text().then(function(text){
-        var data = null;
-        try{ data = text ? JSON.parse(text) : null; }catch(e){}
-        return { ok: res.ok, status: res.status, data: data };
-      });
-    });
-  }
-  function showSignedIn(email){
-    signOutBtn.hidden = false;
-    signInBtn.hidden = true;
-    signUpBtn.hidden = true;
-    passEl.value = '';
-    if(sideLogin){
-      var label = sideLogin.querySelector('[data-vi]');
-      if(label){ label.textContent = email; label.removeAttribute('data-vi'); label.removeAttribute('data-en'); }
-    }
-    setMsg('Chào mừng bạn trở về Nhà ánh sáng ✦ Bạn đã đăng nhập THOTH bằng ' + email + '.', 'ok');
-  }
-  function showSignedOut(){
-    accessToken = null;
-    signOutBtn.hidden = true;
-    signInBtn.hidden = false;
-    signUpBtn.hidden = false;
-    passEl.value = '';
-  }
-  function readCredentials(){
-    var email = emailEl.value.trim();
-    var password = passEl.value;
-    if(!email || email.indexOf('@') === -1){ setMsg('Bạn nhập email của mình trước nhé.', 'err'); emailEl.focus(); return null; }
-    if(!password || password.length < 6){ setMsg('Mật khẩu cần ít nhất 6 ký tự nhé.', 'err'); passEl.focus(); return null; }
-    return { email: email, password: password };
-  }
-
-  /* Kiểm tra kết nối thật tới dự án Supabase của THOTH */
-  authFetch('/auth/v1/health', { method: 'GET' }).then(function(r){
-    if(r.ok) setConn('Đã kết nối Supabase — sẵn sàng đăng nhập', 'ok');
-    else setConn('Chưa kết nối được Supabase, bạn thử tải lại trang nhé', 'err');
-  }).catch(function(){
-    setConn('Chưa kết nối được Supabase — kiểm tra mạng rồi tải lại trang nhé', 'err');
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var cred = readCredentials();
-    if(!cred) return;
-    setBusy(true);
-    setMsg('THOTH đang đăng nhập cho bạn…');
-    authFetch('/auth/v1/token?grant_type=password', { body: cred }).then(function(r){
-      setBusy(false);
-      if(r.ok && r.data && r.data.access_token){
-        accessToken = r.data.access_token;
-        var email = (r.data.user && r.data.user.email) || cred.email;
-        showSignedIn(email);
-      } else {
-        setMsg(friendlyError(r.data, 'Đăng nhập chưa được. Bạn thử lại nhé.'), 'err');
-      }
-    }).catch(function(){
-      setBusy(false);
-      setMsg('Mạng chưa ổn nên đăng nhập chưa được. Bạn thử lại nhé.', 'err');
-    });
-  });
-
-  signUpBtn.addEventListener('click', function(){
-    var cred = readCredentials();
-    if(!cred) return;
-    setBusy(true);
-    setMsg('THOTH đang tạo tài khoản cho bạn…');
-    authFetch('/auth/v1/signup', { body: cred }).then(function(r){
-      setBusy(false);
-      if(r.ok && r.data && r.data.access_token){
-        accessToken = r.data.access_token;
-        showSignedIn((r.data.user && r.data.user.email) || cred.email);
-      } else if(r.ok){
-        passEl.value = '';
-        setMsg('Tài khoản đã tạo ✦ Bạn mở email ' + cred.email + ', bấm link xác nhận của Supabase, rồi quay lại đây đăng nhập nhé.', 'ok');
-      } else {
-        setMsg(friendlyError(r.data, 'Tạo tài khoản chưa được. Bạn thử lại nhé.'), 'err');
-      }
-    }).catch(function(){
-      setBusy(false);
-      setMsg('Mạng chưa ổn nên tạo tài khoản chưa được. Bạn thử lại nhé.', 'err');
-    });
-  });
-
-  signOutBtn.addEventListener('click', function(){
-    var token = accessToken;
-    showSignedOut();
-    setMsg('Bạn đã đăng xuất. THOTH vẫn ở đây, trò chuyện không cần đăng ký nhé ✦', 'ok');
-    if(token) authFetch('/auth/v1/logout', { token: token }).catch(function(){});
-  });
 })();
 </script>
 </body>
