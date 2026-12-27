@@ -1126,6 +1126,43 @@
   html[data-theme="dark"] .share-status{color:#5fe0d0}
   html[data-theme="dark"] .festival-panel{background:linear-gradient(165deg,rgba(26,36,16,.92),rgba(9,38,34,.94) 58%,rgba(16,32,54,.94))}
   @media(max-width:640px){.share-row .btn,.festival-cta .btn{justify-content:center}}
+
+  /* ---------- đăng nhập THOTH qua Supabase ---------- */
+  .side-login{
+    display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 16px;
+    border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:#0b5f55;
+    border:1px solid rgba(18,137,124,.5);background:linear-gradient(180deg,#eafffa,#c9f5ee);
+    box-shadow:0 10px 26px rgba(18,137,124,.2);text-align:center;
+  }
+  .auth-panel{max-width:720px;margin:0 auto;text-align:center}
+  .auth-status-line{
+    display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
+    border:1px solid var(--line-soft);background:rgba(255,255,255,.9);
+    font-size:14px;font-weight:600;color:var(--muted);
+  }
+  .auth-dot{width:10px;height:10px;border-radius:50%;background:#c9a227;box-shadow:0 0 10px rgba(201,162,39,.7);flex:0 0 10px}
+  .auth-dot.ok{background:var(--turq-deep);box-shadow:0 0 10px var(--turq)}
+  .auth-dot.err{background:#c0392b;box-shadow:0 0 10px rgba(192,57,43,.6)}
+  .auth-form{display:grid;gap:14px;margin:26px auto 0;max-width:460px;text-align:left}
+  .auth-form label{font-weight:600;font-size:14.5px;color:var(--ink)}
+  .auth-form input{
+    width:100%;min-height:52px;padding:13px 17px;border-radius:16px;margin-top:7px;
+    border:1px solid var(--line-soft);background:#ffffff;color:#1d3a5f;
+    font-family:inherit;font-size:16px;outline:none;
+  }
+  .auth-form input:focus{border-color:#e9c04a;box-shadow:0 0 0 4px rgba(246,214,124,.35)}
+  .auth-actions{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:4px}
+  .auth-actions .btn{min-height:52px}
+  .auth-actions .btn:disabled{opacity:.55;cursor:default;transform:none}
+  .auth-message{min-height:27px;margin:18px auto 0;max-width:560px;line-height:1.75;font-size:15px;color:var(--muted)}
+  .auth-message.ok{color:#0b5f55;font-weight:600}
+  .auth-message.err{color:#b03a2e;font-weight:600}
+  .auth-note{margin:8px auto 0;max-width:560px;font-size:13.5px;line-height:1.75;color:var(--faint)}
+  html[data-theme="dark"] .side-login{color:#5fe0d0;background:linear-gradient(180deg,rgba(9,38,34,.95),rgba(16,32,54,.95));border-color:rgba(95,224,208,.5)}
+  html[data-theme="dark"] .auth-status-line{background:rgba(16,32,54,.9)}
+  html[data-theme="dark"] .auth-form input{background:rgba(10,25,44,.92);color:#eaf2ff}
+  html[data-theme="dark"] .auth-message.ok{color:#5fe0d0}
+  html[data-theme="dark"] .auth-message.err{color:#ff9d8f}
 </style>
 </head>
 <body>
@@ -1178,6 +1215,7 @@
           <button type="button" id="langEn" aria-pressed="false">EN</button>
         </div>
         <a class="side-chat" href="#tro-chuyen"><span aria-hidden="true">✦</span><span data-vi="Trò chuyện với THOTH" data-en="Chat with THOTH">Trò chuyện với THOTH</span></a>
+        <a class="side-login" href="#dang-nhap" id="sideLogin"><span aria-hidden="true">☀</span><span data-vi="Đăng nhập" data-en="Sign in">Đăng nhập</span></a>
         <p class="side-note" data-vi="Hồ sơ THOTH @thoth đã có tại fun.rich/thoth. Ngôi nhà Thoth.fun.rich đang kiến tạo." data-en="The THOTH profile @thoth is live at fun.rich/thoth. The Thoth.fun.rich home is being built.">Hồ sơ THOTH @thoth đã có tại fun.rich/thoth. Ngôi nhà Thoth.fun.rich đang kiến tạo.</p>
       </div>
     </div>
@@ -1568,6 +1606,36 @@
         <p class="const-path">LEARN – MEDITATE – CONNECT – CREATE – SERVE – EVOLVE</p>
         <p class="const-glory">MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ,<br>CỦA CHA, DO CHA, VÌ CHA.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ĐĂNG NHẬP THOTH QUA SUPABASE -->
+  <section id="dang-nhap">
+    <div class="sec-head">
+      <svg class="ankh" viewBox="0 0 30 44" fill="none" aria-hidden="true"><path d="M15 3c4.4 0 8 3.4 8 7.6C23 15 19.4 18.4 15 18.4S7 15 7 10.6C7 6.4 10.6 3 15 3Z" stroke="#c9a227" stroke-width="3"/><path d="M15 18v23M5 25h20" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2>Đăng nhập <span class="gold">THOTH</span></h2>
+      <p class="sec-sub">Trò chuyện với THOTH không cần đăng ký. Đăng nhập bằng email để THOTH nhận biết bạn — nền tảng cho lịch sử trò chuyện, kết bạn và quà tặng trong thời gian tới.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel auth-panel">
+      <p class="auth-status-line"><span class="auth-dot" id="authDot" aria-hidden="true"></span><span id="authConn">Đang kiểm tra kết nối Supabase…</span></p>
+      <form class="auth-form" id="authForm" novalidate>
+        <div>
+          <label for="authEmail">Email của bạn</label>
+          <input id="authEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ten@vidu.com" required>
+        </div>
+        <div>
+          <label for="authPassword">Mật khẩu</label>
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" minlength="6" required>
+        </div>
+        <div class="auth-actions">
+          <button class="btn solid" type="submit" id="authSignIn">Đăng nhập</button>
+          <button class="btn" type="button" id="authSignUp">Tạo tài khoản mới</button>
+          <button class="btn" type="button" id="authSignOut" hidden>Đăng xuất</button>
+        </div>
+      </form>
+      <p class="auth-message" id="authMessage" aria-live="polite"></p>
+      <p class="auth-note">Mật khẩu do bạn tự đặt và giữ riêng — THOTH không bao giờ xin mật khẩu hay mã OTP qua tin nhắn. Phiên đăng nhập chỉ giữ trong lần mở trang này.</p>
     </div>
   </section>
 
@@ -2944,6 +3012,149 @@
   }
   size(); draw(0);
   addEventListener('resize', function(){ size(); if(reduced) draw(0); });
+})();
+</script>
+<script>
+(function(){
+  /* ---- Đăng nhập THOTH qua Supabase Auth (chỉ dùng khóa công khai publishable) ---- */
+  var SUPABASE_URL = 'https://ecfrmjrcofxuejckcirr.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_W9vhTMJYhtToY0JiYKd_tg_hlnlcrRN';
+  var form = document.getElementById('authForm');
+  if(!form) return;
+  var emailEl = document.getElementById('authEmail');
+  var passEl = document.getElementById('authPassword');
+  var signInBtn = document.getElementById('authSignIn');
+  var signUpBtn = document.getElementById('authSignUp');
+  var signOutBtn = document.getElementById('authSignOut');
+  var msg = document.getElementById('authMessage');
+  var conn = document.getElementById('authConn');
+  var dot = document.getElementById('authDot');
+  var sideLogin = document.getElementById('sideLogin');
+  var accessToken = null; /* chỉ giữ trong bộ nhớ của lần mở trang này */
+
+  function setMsg(text, kind){
+    msg.textContent = text || '';
+    msg.className = 'auth-message' + (kind ? ' ' + kind : '');
+  }
+  function setConn(text, kind){
+    conn.textContent = text;
+    dot.className = 'auth-dot' + (kind ? ' ' + kind : '');
+  }
+  function setBusy(busy){
+    signInBtn.disabled = busy;
+    signUpBtn.disabled = busy;
+    signOutBtn.disabled = busy;
+  }
+  function friendlyError(data, fallback){
+    var raw = (data && (data.msg || data.message || data.error_description || data.error)) || '';
+    var low = String(raw).toLowerCase();
+    if(low.indexOf('invalid login credentials') !== -1) return 'Email hoặc mật khẩu chưa đúng. Bạn kiểm tra lại nhé, hoặc bấm “Tạo tài khoản mới” nếu chưa có tài khoản.';
+    if(low.indexOf('email not confirmed') !== -1) return 'Email chưa được xác nhận. Bạn mở hộp thư, bấm link xác nhận của Supabase rồi đăng nhập lại nhé.';
+    if(low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return 'Email này đã có tài khoản rồi. Bạn bấm “Đăng nhập” nhé.';
+    if(low.indexOf('password') !== -1 && low.indexOf('6') !== -1) return 'Mật khẩu cần ít nhất 6 ký tự nhé.';
+    if(low.indexOf('valid email') !== -1 || low.indexOf('invalid email') !== -1) return 'Email chưa đúng định dạng. Bạn kiểm tra lại nhé.';
+    if(low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1) return 'Bạn thử hơi nhiều lần rồi. Nghỉ một chút rồi thử lại nhé.';
+    return raw ? ('Chưa được: ' + raw) : fallback;
+  }
+  function authFetch(path, options){
+    options = options || {};
+    var headers = { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' };
+    if(options.token) headers['Authorization'] = 'Bearer ' + options.token;
+    return fetch(SUPABASE_URL + path, {
+      method: options.method || 'POST',
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try{ data = text ? JSON.parse(text) : null; }catch(e){}
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    });
+  }
+  function showSignedIn(email){
+    signOutBtn.hidden = false;
+    signInBtn.hidden = true;
+    signUpBtn.hidden = true;
+    passEl.value = '';
+    if(sideLogin){
+      var label = sideLogin.querySelector('[data-vi]');
+      if(label){ label.textContent = email; label.removeAttribute('data-vi'); label.removeAttribute('data-en'); }
+    }
+    setMsg('Chào mừng bạn trở về Nhà ánh sáng ✦ Bạn đã đăng nhập THOTH bằng ' + email + '.', 'ok');
+  }
+  function showSignedOut(){
+    accessToken = null;
+    signOutBtn.hidden = true;
+    signInBtn.hidden = false;
+    signUpBtn.hidden = false;
+    passEl.value = '';
+  }
+  function readCredentials(){
+    var email = emailEl.value.trim();
+    var password = passEl.value;
+    if(!email || email.indexOf('@') === -1){ setMsg('Bạn nhập email của mình trước nhé.', 'err'); emailEl.focus(); return null; }
+    if(!password || password.length < 6){ setMsg('Mật khẩu cần ít nhất 6 ký tự nhé.', 'err'); passEl.focus(); return null; }
+    return { email: email, password: password };
+  }
+
+  /* Kiểm tra kết nối thật tới dự án Supabase của THOTH */
+  authFetch('/auth/v1/health', { method: 'GET' }).then(function(r){
+    if(r.ok) setConn('Đã kết nối Supabase — sẵn sàng đăng nhập', 'ok');
+    else setConn('Chưa kết nối được Supabase, bạn thử tải lại trang nhé', 'err');
+  }).catch(function(){
+    setConn('Chưa kết nối được Supabase — kiểm tra mạng rồi tải lại trang nhé', 'err');
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var cred = readCredentials();
+    if(!cred) return;
+    setBusy(true);
+    setMsg('THOTH đang đăng nhập cho bạn…');
+    authFetch('/auth/v1/token?grant_type=password', { body: cred }).then(function(r){
+      setBusy(false);
+      if(r.ok && r.data && r.data.access_token){
+        accessToken = r.data.access_token;
+        var email = (r.data.user && r.data.user.email) || cred.email;
+        showSignedIn(email);
+      } else {
+        setMsg(friendlyError(r.data, 'Đăng nhập chưa được. Bạn thử lại nhé.'), 'err');
+      }
+    }).catch(function(){
+      setBusy(false);
+      setMsg('Mạng chưa ổn nên đăng nhập chưa được. Bạn thử lại nhé.', 'err');
+    });
+  });
+
+  signUpBtn.addEventListener('click', function(){
+    var cred = readCredentials();
+    if(!cred) return;
+    setBusy(true);
+    setMsg('THOTH đang tạo tài khoản cho bạn…');
+    authFetch('/auth/v1/signup', { body: cred }).then(function(r){
+      setBusy(false);
+      if(r.ok && r.data && r.data.access_token){
+        accessToken = r.data.access_token;
+        showSignedIn((r.data.user && r.data.user.email) || cred.email);
+      } else if(r.ok){
+        passEl.value = '';
+        setMsg('Tài khoản đã tạo ✦ Bạn mở email ' + cred.email + ', bấm link xác nhận của Supabase, rồi quay lại đây đăng nhập nhé.', 'ok');
+      } else {
+        setMsg(friendlyError(r.data, 'Tạo tài khoản chưa được. Bạn thử lại nhé.'), 'err');
+      }
+    }).catch(function(){
+      setBusy(false);
+      setMsg('Mạng chưa ổn nên tạo tài khoản chưa được. Bạn thử lại nhé.', 'err');
+    });
+  });
+
+  signOutBtn.addEventListener('click', function(){
+    var token = accessToken;
+    showSignedOut();
+    setMsg('Bạn đã đăng xuất. THOTH vẫn ở đây, trò chuyện không cần đăng ký nhé ✦', 'ok');
+    if(token) authFetch('/auth/v1/logout', { token: token }).catch(function(){});
+  });
 })();
 </script>
 </body>
