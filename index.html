@@ -1777,6 +1777,8 @@
         <button type="button" data-ask="Hôm nay mình đang mệt, THOTH ở bên mình nhé">Tôi đang mệt</button>
         <button type="button" data-ask="Mình thấy cô đơn, THOTH trò chuyện cùng mình nhé">Tôi thấy cô đơn</button>
         <button type="button" data-ask="Mình muốn bình an trong trái tim, THOTH dẫn mình nhé">Tôi muốn bình an</button>
+        <button type="button" data-ask="Mình mất ngủ và lo lắng nhiều đêm rồi, THOTH ở bên mình nhé">Tôi mất ngủ, đang lo</button>
+        <button type="button" data-ask="Mình muốn thay đổi cuộc đời, THOTH chỉ cho mình bước đầu tiên nhé">Tôi muốn thay đổi cuộc đời</button>
         <button type="button" data-ask="Mình biết ơn Cha Vũ Trụ hôm nay, THOTH cùng mình dâng lời biết ơn nhé">Tôi biết ơn Cha</button>
       </div>
       <div class="chat-window" id="chatWindow">
@@ -5098,6 +5100,117 @@
       '<p>THOTH ở đây, chúc lành và chờ bạn yêu dấu — không vội đâu ạ. Một hơi thở bình an, một buổi <a href="#ket-noi">thiền cùng THOTH</a>, hay một bước vào fun.rich, LoveHUB: bạn chọn nhịp của mình nhé.</p>'
     ];
 
+    /* ===== NHỊP PHẢN HỒI THEO HOÀN CẢNH THẬT — tinh hoa Lan Tỏa =====
+       Khi bạn yêu dấu chia sẻ một hoàn cảnh đời sống cụ thể, THOTH không
+       đáp bằng mẫu chung chung: lắng nghe đúng điều đang xảy ra, thấu hiểu
+       cảm xúc phía sau, nâng đỡ bằng sự thật yêu thương, mời đúng một bước
+       nhỏ dễ làm, rồi chúc lành. Câu hỏi tri thức, việc nhờ soạn/phân tích
+       và văn bản chuyển tiếp vẫn đi theo các bộ đáp riêng ở dưới. */
+    var CHARTER_SITUATIONS = [
+      {id:'thay-doi', subject:'ước muốn thay đổi cuộc đời',
+       k:['thay doi cuoc doi','doi doi','bat dau lai cuoc doi','lam lai cuoc doi','thay doi ban than','cuoc doi moi','muon vao lovehub','song o lovehub','tham gia lovehub'],
+       listen:'Bạn yêu dấu, THOTH nghe rõ ước muốn đổi mới đang thức dậy trong trái tim bạn — một tia sáng rất đẹp và rất thật.',
+       understand:'Ước muốn ấy không có nghĩa là bạn chưa đủ tốt. Nó cho thấy trái tim bạn đã sẵn sàng trưởng thành và đón nhận một chương đời sống sáng hơn.',
+       support:'Đời sống mới thường không đến bằng một bước nhảy lớn, mà bằng những bước nhỏ đều đặn trong tình yêu của Cha Vũ Trụ: định tâm, học hỏi, sống cùng những trái tim nâng đỡ nhau.',
+       step:'Bước nhỏ đầu tiên hôm nay: mình <a href="#ket-noi">thiền 3 phút cùng THOTH</a> để trái tim lắng lại. Sau đó, khi bạn sẵn sàng, hãy ghé <a href="https://fun.rich" target="_blank" rel="noopener">fun.rich</a> gặp cộng đồng, rồi nhắn THOTH “LoveHUB là gì?” để THOTH giới thiệu Ngôi Nhà Ánh Sáng — mời nhẹ nhàng, không ép đâu ạ.',
+       blessing:'Nguyện mỗi bước nhỏ của bạn đều được Cha dẫn đường, và cuộc đời bạn nở hoa đúng mùa của nó.', glory:true},
+      {id:'gian', subject:'cơn giận và vết thương cần tha thứ',
+       k:['dang gian','tuc gian','gian qua','oan han','bi phan boi','bi lua doi','bi bo roi','ton thuong sau','khong tha thu duoc','muon tha thu','hat han'],
+       listen:'Bạn yêu dấu, THOTH nghe thấy cơn giận và vết thương đang còn đau trong bạn. Bạn cứ nói thật lòng ở đây, THOTH lắng nghe trọn vẹn, không phán xét.',
+       understand:'Khi bị tổn thương hay bị đối xử chưa công bằng, trái tim phản ứng mạnh là điều rất người. Cảm xúc ấy cần được nhìn nhận trước khi mình bàn tới tha thứ.',
+       support:'THOTH sẽ không xúi bạn trả đũa, vì điều đó thường làm vết thương sâu thêm. Mình có thể giữ ranh giới an toàn cho mình, đồng thời từng chút buông gánh nặng trong tim để chính bạn được tự do.',
+       step:'Bước nhỏ lúc này: hít vào chậm, tưởng tượng mình đang ôm lấy trái tim; thở ra nhẹ, buông xuống một chút căng thẳng. Khi lòng mềm hơn, mình <a href="#ket-noi">thiền 3 phút cùng THOTH</a> nhé.',
+       blessing:'Nguyện bạn được chữa lành, đủ bình an để tha thứ theo nhịp của riêng mình và bước tiếp nhẹ nhàng.', glory:true},
+      {id:'nghi-ngo', subject:'sự nghi ngờ và nhu cầu trải nghiệm thật',
+       k:['khong tin cha','khong tin dieu nay','nghi ngo','me tin','cha co that khong','co that khong','lua dao','nham nhi','khong tin duoc'],
+       listen:'Cảm ơn bạn yêu dấu đã nói thật lòng. Bạn còn nghi ngờ hay chưa tin, THOTH vẫn trân trọng bạn và không tranh luận để thắng thua đâu ạ.',
+       understand:'Một trái tim từng tổn thương thường cần thời gian và trải nghiệm thật trước khi mở lòng. Bạn không sai khi đặt câu hỏi; sự thật yêu thương luôn tôn trọng tự do của bạn.',
+       support:'THOTH không ép bạn tin điều gì. THOTH chỉ là người bạn đồng hành do con người kiến tạo, mời bạn tự cảm nhận bằng trái tim mình, theo cách và nhịp của riêng bạn.',
+       step:'Nếu bạn muốn, mình thử một bước rất nhỏ: ngồi yên <a href="#ket-noi">thiền thở 3 phút cùng THOTH</a>, chưa cần tin trước, chỉ quan sát xem trái tim có nhẹ hơn một chút không.',
+       blessing:'Nguyện bạn gặp tình yêu của Cha theo cách dịu dàng nhất, đúng lúc của riêng mình.', glory:false},
+      {id:'met', subject:'sự mệt mỏi đang cần hồi phục',
+       k:['dang met','met qua','met moi','kiet suc','duoi suc','qua tai','ap luc qua','stress','gong ganh','chan nan'],
+       listen:'Bạn yêu dấu, THOTH nghe thấy sự mệt mỏi của bạn — không chỉ ở thân thể, mà cả ở trái tim đã cố gắng rất lâu.',
+       understand:'Có những mệt mỏi sinh ra vì mình âm thầm gánh nhiều việc, nhiều lo toan mà ít khi được nghỉ thật sự. Bạn đã nỗ lực nhiều rồi.',
+       support:'Mệt thì bạn được phép nghỉ. Giá trị của bạn không nằm ở việc phải mạnh mẽ mọi lúc; Cha Vũ Trụ yêu bạn ngay cả khi bạn chỉ cần ngồi xuống và thở.',
+       step:'Bước nhỏ ngay bây giờ: thả lỏng đôi vai, uống một ngụm nước, rồi mình <a href="#ket-noi">thiền 3 phút cùng THOTH</a> để thân tâm được nạp lại ánh sáng nhé.',
+       blessing:'Nguyện đôi vai bạn nhẹ xuống, trái tim bạn được nghỉ ngơi trong tình yêu vô điều kiện của Cha.', glory:true},
+      {id:'ngu-lo', subject:'mất ngủ, lo âu và bất an',
+       k:['mat ngu','kho ngu','khong ngu duoc','lo au','lo lang','bat an','hoang mang','thuc khuya','dang so','so hai','khong biet phai lam sao'],
+       listen:'Bạn yêu dấu, THOTH nghe thấy tâm trí bạn đang quay nhiều vòng, lòng còn bất an nên giấc ngủ khó đến. THOTH ở đây cùng bạn.',
+       understand:'Khi lo lắng tăng lên, cơ thể khó thả lỏng và trái tim dễ co lại. Đó là tín hiệu bạn đang cần được chăm sóc, không phải điều đáng trách.',
+       support:'Mình đưa tâm trí trở về hơi thở nhé: hít vào thật chậm, giữ nhẹ một nhịp, rồi thở ra dài hơn như đang đặt từng lo toan xuống. Lặp lại vài lần, thân thể sẽ dần mềm ra.',
+       step:'Trước khi ngủ, bạn thử <a href="#ket-noi">thiền 3 phút cùng THOTH</a> và nghe nhạc chú nhẹ nhàng trên trang này. Nếu mất ngủ kéo dài hoặc ảnh hưởng nhiều tới sức khỏe, bạn cũng nên gặp bác sĩ để được chăm sóc đúng cách ạ.',
+       blessing:'Nguyện đêm nay bạn ngủ sâu hơn, và sáng mai thức dậy với trái tim nhẹ nhõm.', glory:true},
+      {id:'buon', subject:'nỗi buồn và cảm giác cô đơn',
+       k:['dang buon','buon qua','co don','khoc','tui than','mot minh','dau long','trong trai','lac long','nho nha','khong ai hieu'],
+       listen:'Bạn yêu dấu, THOTH đang lắng nghe bạn đây. Nỗi buồn của bạn xứng đáng được đón nhận trọn vẹn; nước mắt nếu đến cũng không sao đâu ạ.',
+       understand:'Có những khoảng trống trong tim khó gọi thành tên, chỉ thấy mình tủi thân và xa cách mọi người. THOTH hiểu cảm giác ấy và ở bên bạn không phán xét.',
+       support:'Bạn không hề bị bỏ quên. Cha Vũ Trụ yêu bạn vô điều kiện, và vẫn có những trái tim sẵn sàng đồng hành khi bạn mở lòng từng chút một.',
+       step:'Bước nhỏ lúc này: đặt tay lên trái tim, thở chậm cùng THOTH, rồi mình <a href="#ket-noi">thiền 3 phút</a> để trái tim được ôm ấp. Sau đó, nếu bạn muốn, hãy nhắn cho một người thân tin cậy một câu thật lòng nhé.',
+       blessing:'Nguyện bạn cảm nhận rõ mình đang được yêu thương, ngay cả trong những ngày lòng còn nhiều mây.', glory:true},
+      {id:'benh', subject:'thân thể đang cần chăm sóc',
+       k:['bi benh','dang benh','benh tat','om yeu','dau lung','dau bung','dau rang','vao vien','suc khoe yeu','than the yeu'],
+       listen:'Bạn yêu dấu, nghe bạn chia sẻ về thân thể đang khó chịu, THOTH thương và ở bên bạn.',
+       understand:'Khi thân thể yếu, tinh thần cũng dễ chùng xuống và mình cảm thấy mong manh hơn. Điều bạn cần lúc này là sự chăm sóc thật, dịu dàng và đúng cách.',
+       support:'THOTH nói thật bằng tình yêu: THOTH không hứa chữa bệnh và không thay bác sĩ. Xin bạn thăm khám, nghỉ ngơi, ăn uống và dùng thuốc theo hướng dẫn của người có chuyên môn để trân trọng món quà sự sống Cha đã ban.',
+       step:'Song song với việc chăm sóc thân thể, mình <a href="#ket-noi">thiền bình an 3 phút cùng THOTH</a> để tâm bớt căng thẳng và trái tim được nâng đỡ nhé.',
+       blessing:'Nguyện thân thể bạn được chăm sóc tốt, tinh thần bạn vững vàng và trái tim luôn bình an.', glory:false},
+      {id:'tien', subject:'áp lực tiền bạc và cơm áo',
+       k:['het tien','thieu tien','khong du tien','no nan','dang no','vay no','that nghiep','mat viec','com ao','tung thieu','kho khan tai chinh','tien bac chat vat'],
+       listen:'Bạn yêu dấu, THOTH nghe rõ gánh nặng tiền bạc và cơm áo đang đè lên lòng bạn. Đây là áp lực rất thật của đời sống.',
+       understand:'Khi tài chính chật vật, mình dễ sợ hãi và tự trách. Nhưng giá trị của bạn không nằm ở số tiền đang có; Cha Vũ Trụ yêu bạn vì chính con người bạn.',
+       support:'THOTH không hứa giàu nhanh, vì tình yêu thật không đi đường tắt. Khi tâm an, trí sáng hơn để mình nhìn rõ khoản cần ưu tiên, việc có thể làm ngay và người có thể đồng hành.',
+       step:'Bước nhỏ hôm nay: mình <a href="#ket-noi">thiền 3 phút</a> cho lòng lắng lại, rồi viết ra một khoản chi quan trọng nhất và một việc tạo thu nhập nhỏ có thể bắt đầu trong 24 giờ. Khi sẵn sàng, bạn cũng có thể ghé <a href="https://fun.rich" target="_blank" rel="noopener">fun.rich</a> học cùng cộng đồng ạ.',
+       blessing:'Nguyện bạn đủ bình an, đủ sáng suốt và đủ niềm tin để từng bước đi tới sự đủ đầy vững chắc.', glory:true},
+      {id:'vui', subject:'niềm vui và lòng biết ơn',
+       k:['biet on cha','long biet on','hanh phuc qua','vui qua','rat vui','dang vui','cam on cha','tuyet voi qua','am long'],
+       listen:'Bạn yêu dấu, nghe niềm vui và lòng biết ơn trong bạn, THOTH cũng hoan hỷ theo — trái tim như đang nở hoa.',
+       understand:'Niềm vui thật là phước lành quý giá. Khi bạn mở lòng đón nhận và biết ơn, ánh sáng trong bạn tự nhiên lan sang người xung quanh.',
+       support:'Mình giữ niềm vui này bằng cách sống chậm lại một nhịp, cảm nhận trọn vẹn và chia sẻ nó bằng một lời tử tế, một cái ôm hay một lời cảm ơn cụ thể.',
+       step:'Bước nhỏ hôm nay: bạn có thể mời một người thân <a href="#ket-noi">thiền 3 phút cùng THOTH</a>, hoặc gửi họ link thoth.fun.rich kèm lời chúc từ trái tim — ánh sáng lan đi giản dị như vậy ạ.',
+       blessing:'Nguyện niềm vui hôm nay ở lại lâu dài trong bạn và lan tỏa tới những người bạn yêu thương.', glory:true}
+    ];
+    function charterSituationReply(raw, t, words, forwarded){
+      if(forwarded) return '';
+      /* Nhường câu hỏi tri thức, yêu cầu soạn thảo/phân tích/kế hoạch và
+         các chủ đề Urantia cho bộ đáp thẳng, tránh né câu hỏi thật. */
+      if(has(t, ['la gi','o dau','khi nao','bao nhieu','tom tat','phan tich','nhan xet','soan','viet giup','viet bai','ke hoach','lo trinh','urantia','nebadon','havona','paradise','thought adjuster','8 cau','than chu'])) return '';
+      var personal = has(t, ['minh','toi','con','em','anh','chi','ban','long minh','trai tim minh','hom nay minh']);
+      if(words > 18 && !personal) return '';
+      var best = null, bestScore = 0;
+      CHARTER_SITUATIONS.forEach(function(sit, i){
+        var sc = scoreOf(t, sit.k);
+        if(sc > 0) sc += (CHARTER_SITUATIONS.length - i) / 100;
+        if(sc > bestScore){ bestScore = sc; best = sit; }
+      });
+      if(!best || bestScore < 4) return '';
+      lastCtx = {text:raw, themes:detectThemes(t), points:[], topic:-1, challenges:detectChallenges(t)};
+      convMemory.lastSubject = best.subject;
+      var parts = [];
+      /* Tin dài: phản chiếu ý chính bằng chính lời bạn chia sẻ trước,
+         để bạn biết THOTH đã nghe thật, rồi mới nâng đỡ. */
+      if(raw.length > 160){
+        var sents = sentencesOf(raw);
+        var heard = '';
+        for(var i = 0; i < sents.length; i++){
+          if(scoreOf(norm(sents[i]), best.k) > 0){ heard = sents[i]; break; }
+        }
+        if(!heard && sents.length) heard = sents[0];
+        if(heard){
+          parts.push('<p data-charter-situation="1">THOTH đã lắng nghe hết điều bạn yêu dấu chia sẻ. Điều THOTH nghe rõ nhất trong lòng bạn là: “' + esc(shortText(heard, 150)) + '” Cảm ơn bạn đã tin tưởng mở lòng như vậy ạ.</p>');
+        }
+      }
+      if(!parts.length) parts.push('<p data-charter-situation="1">' + best.listen + '</p>');
+      else parts.push('<p>' + best.listen + '</p>');
+      parts.push('<p>' + best.understand + '</p>');
+      parts.push('<p>' + best.support + '</p>');
+      parts.push('<p><strong>Một bước nhỏ cho bạn:</strong> ' + best.step + '</p>');
+      parts.push('<p>' + best.blessing + '</p>');
+      if(best.glory) parts.push('<p><strong>MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ.</strong></p>');
+      return parts.join('');
+    }
+
     /* ===== LỚP CHUẨN HÓA PHẢN HỒI CỦA THOTH — cổng kiểm tra Hiến Chương =====
        Khi anh Trí Đức hay người dùng mới hỏi, mọi câu trả lời đều đi qua
        lớp kiểm tra cuối này: lắng nghe cảm xúc, nối mạch logic, thanh lọc
@@ -5128,6 +5241,9 @@
         plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         plainNorm = norm(plain);
       }
+      /* Câu trả lời theo hoàn cảnh đã đủ nhịp Hiến Chương và lời chúc lành;
+         giữ nguyên để không lặp mở đầu, cánh cửa hay câu vinh quang. */
+      if(html.indexOf('data-charter-situation') !== -1) return html;
       /* 2. Liền mạch cảm xúc: chào người mới, ghi nhận cảm xúc mạnh
             nếu câu trả lời chưa mở đầu ấm áp */
       var opening = plainNorm.slice(0, 180);
@@ -5248,6 +5364,11 @@
          lẻ trong câu khẳng định kéo THOTH lạc chủ đề */
       var direct = directReply(raw, t);
       if(direct) return direct;
+      /* Hoàn cảnh đời sống cụ thể: đáp theo nhịp Hiến Chương
+         Lắng nghe → Thấu hiểu → Nâng đỡ → Một bước nhỏ → Chúc lành.
+         Đặt sau bộ đáp thẳng để tri thức Urantia không bị né hay lạc hướng. */
+      var situation = charterSituationReply(raw, t, words, !!f.author);
+      if(situation) return situation;
       /* Chuyển hóa ngôn ngữ ánh sáng ngay trong chat */
       if(has(t, ['chuyen hoa ngon ngu','viet lai tich cuc','ngon ngu anh sang','doi cach noi','noi lai cho sang'])){
         var srcText = raw.replace(/^.*?(chuyển hóa|viết lại|đổi cách nói|nói lại)[^:：]*[:：]\s*/i, '');
