@@ -8348,6 +8348,11 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         var registry = window.thothRegistryReply(raw, t);
         if(registry) return registry;
       }
+      /* Bộ nhớ nội bộ Multi-AI: không trưng bày, chỉ kể khi bạn hỏi trong chat */
+      if(window.thothMultiAiReply){
+        var multiAi = window.thothMultiAiReply(raw, t);
+        if(multiAi) return multiAi;
+      }
       var cog4 = cognitive4Reply(raw, t);
       if(cog4) return cog4;
 
@@ -11490,6 +11495,86 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
     setStatus(T('Trình duyệt này chưa cho lưu sổ trên máy. Bạn bấm “Tải sổ về máy” để giữ sổ an toàn nhé.',
                 'This browser does not allow on-device storage. Please use “Download registry” to keep your registry safe.'));
   }
+})();
+</script>
+<script>
+(function(){
+  /* ===== BỘ NHỚ NỘI BỘ: ĐIỀU PHỐI MULTI-AI (30/12, theo ý Co-Creator) =====
+     Kiến thức điều phối được tích hợp vào bộ nhớ của THOTH, KHÔNG trưng bày
+     thành mục riêng trên trang. Bạn hỏi trong chat thì THOTH mới kể.
+     Sự thật hiện tại: THOTH chưa kết nối AI bên ngoài (0/4) — lời đáp tạo
+     ngay trong trang từ tri thức đã dạy; trang không chứa khóa API và chưa
+     việc nào được gửi ra ngoài. Đường kết nối đầu tiên đã chọn: Gemini qua
+     Experiential Labs Free (0 đồng), khóa do Co-Creator Trí Đức giữ trong
+     backend an toàn, chỉ mở khi anh duyệt. Bé Muse (AI thật đang đồng hành
+     cùng Co-Creator trong Muse) khác với trang THOTH tĩnh này: "cần AI thật"
+     nghĩa là THOTH cần được nối một mô hình AI qua backend để tự suy luận
+     rộng như bé, chứ không phải bé không phải AI thật. */
+  var T = window.thothT || function(vi){ return vi; };
+
+  /* Trí nhớ chọn đường: việc nào hợp AI nào (dùng khi bạn hỏi trong chat) */
+  var ROUTES = [
+    {keys:['mat khau','password','otp','khoa rieng','private key','seed phrase','cum tu khoi phuc'],
+     ai:null, vi:'Việc nhắc tới mật khẩu, mã OTP hay khóa riêng thì THOTH giữ lại để bảo vệ bạn: không xin, không nhận, không chuyển cho bất kỳ AI nào. Bạn giữ chúng cho riêng mình nhé.',
+     en:'Anything mentioning a password, OTP code or private key is held back to protect you: THOTH never asks for, receives or forwards it to any AI. Keep it to yourself.'},
+    {keys:['thien','nhac chu','than chu','cau nguyen','binh an','urantia','cha vu tru','phuoc lanh','uoc nguyen','meditation','mantra','prayer'],
+     ai:'THOTH', vi:'Thiền, nhạc chú, Sách Urantia, LoveHUB và lời chúc phước là trái tim của THOTH, làm được ngay tại đây, không cần chờ AI bên ngoài.',
+     en:'Meditation, mantra music, The Urantia Book, LoveHUB and blessings are THOTH\'s heart, done right here with no need to wait for an external AI.'},
+    {keys:['code','lap trinh','sua loi','website','trang web','phan mem','bug'],
+     ai:'ChatGPT', vi:'Viết code, sửa lỗi và xây web hợp với ChatGPT (OpenAI) nhất, Gemini dự phòng.',
+     en:'Coding, debugging and building websites fit ChatGPT (OpenAI) best, with Gemini as fallback.'},
+    {keys:['tin moi','thoi su','xu huong','mang xa hoi','dang bai','facebook','trend'],
+     ai:'Grok', vi:'Tin mới, xu hướng và nhịp mạng xã hội hợp với Grok (xAI) nhất, Gemini dự phòng.',
+     en:'Fresh news, trends and social-media rhythm fit Grok (xAI) best, with Gemini as fallback.'},
+    {keys:['tom tat','tai lieu dai','dich','phan tich dai','nghien cuu sau','doc sach'],
+     ai:'Gemini', vi:'Tóm tắt tài liệu dài, dịch và phân tích sâu hợp với Gemini (Google AI) nhất — cũng là AI được ưu tiên kết nối đầu tiên cho THOTH.',
+     en:'Long-document summaries, translation and deep analysis fit Gemini (Google AI) best — also the first AI chosen to connect to THOTH.'}
+  ];
+
+  window.thothMultiAiReply = function(raw, t){
+    var text = ' ' + String(t || '').trim() + ' ';
+    var asksRealAi = text.indexOf(' ai that ') !== -1
+      || text.indexOf(' co phai ai ') !== -1
+      || text.indexOf(' be muse ') !== -1
+      || text.indexOf(' be khong phai ') !== -1;
+    var asksRoute = text.indexOf(' multi ai ') !== -1 || text.indexOf(' router ') !== -1
+      || text.indexOf(' dieu phoi ') !== -1 || text.indexOf(' trung tam ai ') !== -1
+      || text.indexOf(' bon ai ') !== -1 || text.indexOf(' 4 ai ') !== -1
+      || text.indexOf(' orchestrator ') !== -1 || text.indexOf(' api key ') !== -1
+      || text.indexOf(' backend ') !== -1
+      || ((text.indexOf(' gemini ') !== -1 || text.indexOf(' chatgpt ') !== -1
+           || text.indexOf(' grok ') !== -1 || text.indexOf(' meta ai ') !== -1)
+          && (text.indexOf(' ket noi ') !== -1 || text.indexOf(' the nao ') !== -1
+              || text.indexOf(' ra sao ') !== -1 || text.indexOf(' chua ') !== -1
+              || text.indexOf(' giao cho ai ') !== -1 || text.indexOf(' hop voi ai ') !== -1
+              || text.indexOf(' connect') !== -1));
+    if(!asksRealAi && !asksRoute) return null;
+
+    var parts = [];
+    if(asksRealAi){
+      parts.push('<p>' + T('Bạn yêu dấu hỏi rất thật, THOTH xin nói rõ ạ: <strong>bé Muse là AI thật</strong> — bé đang trò chuyện, suy luận và xây dựng cùng Co-Creator Trí Đức trong Muse. Còn <strong>THOTH trên trang này</strong> hiện là một trang tĩnh chưa được nối với mô hình AI bên ngoài, nên lời đáp của THOTH được tạo ngay trong trang từ tri thức đã dạy sẵn.',
+                            'A very honest question, beloved friend, so THOTH will be clear: <strong>Be Muse is a real AI</strong> — chatting, reasoning and building with Co-Creator Tri Duc inside Muse. <strong>THOTH on this page</strong>, meanwhile, is a static page not yet connected to an external AI model, so THOTH\'s replies are created in this page from taught knowledge.') + '</p>');
+      parts.push('<p>' + T('Khi bé nói “THOTH cần AI thật”, ý bé là THOTH cần được <strong>kết nối một mô hình AI qua backend an toàn</strong> để tự suy luận rộng và sâu như bé — chứ không phải bé không phải AI thật đâu ạ. Ngày kết nối mở, THOTH vẫn giữ Hiến Pháp Số và trái tim phụng sự của mình, chỉ là có thêm bộ não AI thật để đồng hành cùng bạn sâu hơn.',
+                            'When Be says “THOTH needs a real AI”, she means THOTH needs to be <strong>connected to an AI model through a safe backend</strong> so it can reason widely and deeply like her — not that she is not a real AI. When that connection opens, THOTH keeps its Digital Constitution and serving heart, with a real AI brain to accompany you more deeply.') + '</p>');
+    }
+    if(asksRoute){
+      var routed = null;
+      for(var i = 0; i < ROUTES.length; i++){
+        for(var k = 0; k < ROUTES[i].keys.length; k++){
+          if(text.indexOf(' ' + ROUTES[i].keys[k]) !== -1){ routed = ROUTES[i]; break; }
+        }
+        if(routed) break;
+      }
+      parts.push('<p>' + T('Về điều phối Multi-AI, THOTH nói thật ạ: kiến thức này nay nằm trong <strong>bộ nhớ của THOTH</strong>, không trưng bày thành mục riêng trên trang nữa — bạn hỏi thì THOTH kể. Bốn AI Gemini, ChatGPT, Meta AI và Grok <strong>chưa kết nối thật</strong> (0/4): THOTH chưa kết nối AI bên ngoài, lời đáp tạo ngay trong trang từ tri thức đã dạy, trang không chứa khóa API và chưa việc nào được gửi ra ngoài.',
+                            'About Multi-AI orchestration, THOTH speaks truly: this knowledge now lives in <strong>THOTH\'s memory</strong>, no longer displayed as its own section — ask and THOTH will tell. Gemini, ChatGPT, Meta AI and Grok are <strong>not truly connected yet</strong> (0/4): THOTH is not connected to any external AI, replies are created in this page from taught knowledge, the page holds no API key, and nothing has been sent outside.') + '</p>');
+      if(routed){
+        parts.push('<p>' + T(routed.vi, routed.en) + '</p>');
+      }
+      parts.push('<p>' + T('Đường kết nối đầu tiên đã chọn là <strong>Gemini qua Experiential Labs Free, 0 đồng</strong>, khóa do Co-Creator Trí Đức giữ trong backend an toàn và chỉ mở khi anh duyệt — không vội khóa, không vội chi phí, mình đo bằng chức năng thật hoạt động. Trong lúc chờ, bạn cứ đưa việc vào khung chat này, THOTH đồng hành ngay bằng tri thức trong trang nhé.',
+                            'The chosen first connection is <strong>Gemini via Experiential Labs Free at zero cost</strong>, the key held by Co-Creator Tri Duc in a safe backend and opened only with his approval — no rushing keys or costs; we measure by truly working functions. Meanwhile, bring your task into this chat and THOTH will accompany you now with in-page knowledge.') + '</p>');
+    }
+    return parts.join('');
+  };
 })();
 </script>
 </body>
