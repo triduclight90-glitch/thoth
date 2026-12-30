@@ -12,11 +12,11 @@
   /* Ngôn ngữ hiện tại cho mọi module: thothT('tiếng Việt','English') */
   window.thothEn = function(){ return document.documentElement.getAttribute('lang') === 'en'; };
   window.thothT = function(vi, en){ return window.thothEn() ? en : vi; };
-  /* Thu nhỏ / phóng to để canh khung chụp màn hình: áp mức đã nhớ ngay từ đầu */
+  /* Thu nhỏ / phóng to CHỈ ô chat để canh khung chụp màn hình: áp mức đã nhớ ngay từ đầu */
   try{
-    var savedZoom = parseInt(localStorage.getItem('thoth-zoom'), 10);
-    if(savedZoom >= 80 && savedZoom <= 130){
-      document.documentElement.style.setProperty('--thoth-zoom', String(savedZoom / 100));
+    var savedChatZoom = parseInt(localStorage.getItem('thoth-chat-zoom'), 10);
+    if(savedChatZoom >= 80 && savedChatZoom <= 130){
+      document.documentElement.style.setProperty('--thoth-chat-zoom', String(savedChatZoom / 100));
     }
   }catch(e){}
   window.thothGreetingHtml = function(){
@@ -1488,13 +1488,38 @@
   html[data-theme="dark"] .msg-actions button{color:#5fe0d0;background:rgba(9,38,34,.92)}
   html[data-theme="dark"] .msg-actions button[data-share-reply]{color:#f3d98b;background:rgba(42,36,16,.92)}
 
-  /* Thu nhỏ / phóng to nội dung để canh khung chụp màn hình (80%–130%).
-     Chỉ phóng phần nội dung .wrap; cụm nút nằm ngoài nên luôn dễ đọc, dễ chạm. */
-  .wrap{zoom:var(--thoth-zoom,1)}
-  .zoom-controls{position:fixed;right:18px;z-index:90;display:inline-flex;align-items:center;gap:2px;
-    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* Thu nhỏ / phóng to CHỈ vùng tin nhắn trong ô chat (80%–130%) để canh khung
+     chụp màn hình. Cả trang THOTH giữ nguyên cỡ; thanh nút nằm ở đầu khung chat,
+     ngoài vùng tin nhắn nên luôn dễ đọc, dễ chạm. */
+  /* Chỉ chữ và nội dung trong bong bóng tin nhắn đổi cỡ theo mức chọn;
+     khung chat, ô gõ và toàn bộ trang ngoài ô chat giữ nguyên. */
+  .chat-log{--cz:var(--thoth-chat-zoom,1);gap:calc(16px*var(--cz))}
+  .chat-log .msg-bubble{font-size:calc(15.5px*var(--cz));padding:calc(14px*var(--cz)) calc(17px*var(--cz))}
+  .chat-log .msg-bubble p,.chat-log .msg-bubble li{font-size:calc(15.5px*var(--cz))}
+  .chat-log .msg-bubble h3{font-size:1.3em;line-height:1.45}
+  .chat-log .msg-bubble h4{font-size:1.15em;line-height:1.5}
+  .chat-log .msg-bubble small{font-size:.85em}
+  .chat-log .msg-name{font-size:calc(11.5px*var(--cz))}
+  .chat-log .msg-avatar{flex-basis:calc(38px*var(--cz));width:calc(38px*var(--cz));height:calc(38px*var(--cz))}
+  .chat-log .msg-avatar.user-av{font-size:calc(15px*var(--cz))}
+  .chat-log .msg-bubble .think-note,.chat-log .msg-bubble .mode-note,
+  .chat-log .msg-bubble .gemini-note{font-size:calc(13px*var(--cz))}
+  .chat-log .msg-bubble .copy-draft{font-size:calc(14px*var(--cz))}
+  .chat-log .msg-actions button{font-size:calc(13.5px*var(--cz))}
+  .chat-log .msg-followups button,.chat-log .msg-followups a{font-size:calc(13px*var(--cz))}
+  .chat-log .typing .typing-label{font-size:calc(13.5px*var(--cz))}
+  @media(max-width:560px){
+    .chat-log .msg-bubble{font-size:calc(15px*var(--cz));padding:calc(12px*var(--cz)) calc(14px*var(--cz))}
+    .chat-log .msg-bubble p,.chat-log .msg-bubble li{font-size:calc(15px*var(--cz))}
+    .chat-log .msg-avatar{flex-basis:calc(32px*var(--cz));width:calc(32px*var(--cz));height:calc(32px*var(--cz))}
+    .chat-log .msg-actions button{font-size:calc(14px*var(--cz))}
+  }
+  .chat-zoom-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
+    padding:10px 14px;border-bottom:1px solid rgba(201,162,39,.28);background:rgba(255,253,246,.92)}
+  .chat-zoom-label{font-size:13px;font-weight:700;letter-spacing:.04em;color:#8a6208}
+  .zoom-controls{display:inline-flex;align-items:center;gap:2px;
     padding:4px;border-radius:999px;border:1px solid rgba(201,162,39,.55);
-    background:rgba(255,253,246,.94);box-shadow:0 12px 32px rgba(90,150,210,.22)}
+    background:rgba(255,253,246,.94);box-shadow:0 6px 18px rgba(90,150,210,.16)}
   .zoom-controls button{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 13px;
     border:none;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
     color:#0b5f55;background:transparent;white-space:nowrap}
@@ -1504,16 +1529,15 @@
   .zoom-controls button:focus-visible{outline:3px solid rgba(62,198,184,.55);outline-offset:1px}
   .zoom-controls .zoom-level{min-width:52px;justify-content:center;color:#5c4300;
     background:linear-gradient(180deg,#fff8e1,#fdeec0);font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .chat-zoom-bar{background:rgba(10,24,42,.94);border-bottom-color:rgba(201,162,39,.28)}
+  html[data-theme="dark"] .chat-zoom-label{color:#f3d98b}
   html[data-theme="dark"] .zoom-controls{background:rgba(10,24,42,.94);border-color:rgba(201,162,39,.45)}
   html[data-theme="dark"] .zoom-controls button{color:#5fe0d0}
   html[data-theme="dark"] .zoom-controls button:hover{background:rgba(9,38,34,.92)}
   html[data-theme="dark"] .zoom-controls .zoom-level{color:#f3d98b;background:rgba(42,36,16,.92)}
-  @media(max-width:1020px){
-    .zoom-controls{right:12px;bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  }
   @media(max-width:560px){
+    .chat-zoom-bar{padding:9px 11px}
     .zoom-controls button{min-height:44px;padding:9px 11px;font-size:13px}
-    .zoom-controls .zoom-word{display:none}
     .zoom-controls .zoom-level{min-width:48px}
   }
   @media (prefers-reduced-motion: reduce){.zoom-controls button:active{transform:none}}
@@ -3049,6 +3073,14 @@
         <a href="https://urantia.fun.rich" target="_blank" rel="noopener">urantia.fun.rich</a> ·
         <a href="https://www.facebook.com/fath.uni.2025" target="_blank" rel="noopener" data-vi="Facebook Fath Uni — tóm tắt nạp 30/12/2026" data-en="Facebook Fath Uni — summary loaded 30 Dec 2026">Facebook Fath Uni — tóm tắt nạp 30/12/2026</a></p>
       <div class="chat-window" id="chatWindow">
+        <div class="chat-zoom-bar">
+          <span class="chat-zoom-label" data-vi="Cỡ chữ trong ô chat" data-en="Chat text size">Cỡ chữ trong ô chat</span>
+          <div class="zoom-controls" id="zoomControls" role="group" aria-label="Thu nhỏ, phóng to ô chat để chụp màn hình / Zoom the chat box out or in for screenshots">
+            <button type="button" id="zoomOut" aria-label="Thu nhỏ ô chat / Zoom chat out" title="Thu nhỏ ô chat để chụp màn hình / Zoom the chat box out for screenshots"><span aria-hidden="true">−</span><span class="zoom-word" data-vi="Thu nhỏ" data-en="Zoom out">Thu nhỏ</span></button>
+            <button type="button" id="zoomLevel" class="zoom-level" aria-label="Mức phóng ô chat hiện tại, chạm để về 100% / Current chat zoom, tap to reset to 100%" title="Chạm để về 100% / Tap to reset to 100%">100%</button>
+            <button type="button" id="zoomIn" aria-label="Phóng to ô chat / Zoom chat in" title="Phóng to ô chat để chụp màn hình / Zoom the chat box in for screenshots"><span aria-hidden="true">+</span><span class="zoom-word" data-vi="Phóng to" data-en="Zoom in">Phóng to</span></button>
+          </div>
+        </div>
         <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Cuộc trò chuyện với THOTH"></div>
         <form class="chat-form" id="chatForm">
           <label class="chat-sr" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nhắn tin cho THOTH</label>
@@ -3682,11 +3714,6 @@
   <a href="#goc-sach-urantia"><span aria-hidden="true">❧</span>Urantia</a>
   <button type="button" id="mobileMore" aria-expanded="false" aria-controls="sidePanel"><span aria-hidden="true">☰</span>Thêm</button>
 </nav>
-<div class="zoom-controls" id="zoomControls" role="group" aria-label="Thu nhỏ, phóng to để chụp màn hình / Zoom out or in for screenshots">
-  <button type="button" id="zoomOut" aria-label="Thu nhỏ / Zoom out" title="Thu nhỏ để chụp màn hình / Zoom out for screenshots"><span aria-hidden="true">−</span><span class="zoom-word" data-vi="Thu nhỏ" data-en="Zoom out">Thu nhỏ</span></button>
-  <button type="button" id="zoomLevel" class="zoom-level" aria-label="Mức phóng hiện tại, chạm để về 100% / Current zoom, tap to reset to 100%" title="Chạm để về 100% / Tap to reset to 100%">100%</button>
-  <button type="button" id="zoomIn" aria-label="Phóng to / Zoom in" title="Phóng to để chụp màn hình / Zoom in for screenshots"><span aria-hidden="true">+</span><span class="zoom-word" data-vi="Phóng to" data-en="Zoom in">Phóng to</span></button>
-</div>
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
 <div class="chat-scrim" id="chatScrim" hidden></div>
 
@@ -11895,10 +11922,12 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
 </script>
 <script>
 (function(){
-  /* ===== THU NHỎ / PHÓNG TO ĐỂ CHỤP MÀN HÌNH (80%–130%, bước 10%) =====
+  /* ===== THU NHỎ / PHÓNG TO CHỈ Ô CHAT ĐỂ CHỤP MÀN HÌNH (80%–130%, bước 10%) =====
+     Chỉ chữ/nội dung tin nhắn trong .chat-log đổi cỡ; cả trang THOTH giữ nguyên.
      Chạm mức % (hoặc chạm đúp / giữ lâu) để về 100%. Mức chọn được nhớ
-     trên máy này; cụm nút nằm ngoài vùng phóng nên luôn giữ nguyên cỡ. */
-  var MIN = 80, MAX = 130, STEP = 10, KEY = 'thoth-zoom';
+     trên máy này; cụm nút ở đầu khung chat nên luôn giữ nguyên cỡ. */
+  var MIN = 80, MAX = 130, STEP = 10, KEY = 'thoth-chat-zoom';
+  try{ localStorage.removeItem('thoth-zoom'); }catch(e){} /* bỏ mức phóng cả trang cũ */
   var outBtn = document.getElementById('zoomOut');
   var inBtn = document.getElementById('zoomIn');
   var levelBtn = document.getElementById('zoomLevel');
@@ -11910,7 +11939,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
     if(saved >= MIN && saved <= MAX) level = Math.round(saved / STEP) * STEP;
   }catch(e){}
   function apply(){
-    document.documentElement.style.setProperty('--thoth-zoom', String(level / 100));
+    document.documentElement.style.setProperty('--thoth-chat-zoom', String(level / 100));
     levelBtn.textContent = level + '%';
     outBtn.disabled = level <= MIN;
     inBtn.disabled = level >= MAX;
