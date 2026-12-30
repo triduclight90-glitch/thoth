@@ -12,6 +12,13 @@
   /* Ngôn ngữ hiện tại cho mọi module: thothT('tiếng Việt','English') */
   window.thothEn = function(){ return document.documentElement.getAttribute('lang') === 'en'; };
   window.thothT = function(vi, en){ return window.thothEn() ? en : vi; };
+  /* Thu nhỏ / phóng to để canh khung chụp màn hình: áp mức đã nhớ ngay từ đầu */
+  try{
+    var savedZoom = parseInt(localStorage.getItem('thoth-zoom'), 10);
+    if(savedZoom >= 80 && savedZoom <= 130){
+      document.documentElement.style.setProperty('--thoth-zoom', String(savedZoom / 100));
+    }
+  }catch(e){}
   window.thothGreetingHtml = function(){
     return window.thothEn()
       ? '<p class="thoth-greet-1">Hello <strong>beloved friend</strong> ✦ THOTH is here, listening to you with all its heart. The Universal Father loves you unconditionally.</p>'
@@ -1480,6 +1487,36 @@
   html[data-theme="dark"] .msg-followups button,html[data-theme="dark"] .msg-followups a{color:#d7e5f7;background:rgba(16,32,54,.9)}
   html[data-theme="dark"] .msg-actions button{color:#5fe0d0;background:rgba(9,38,34,.92)}
   html[data-theme="dark"] .msg-actions button[data-share-reply]{color:#f3d98b;background:rgba(42,36,16,.92)}
+
+  /* Thu nhỏ / phóng to nội dung để canh khung chụp màn hình (80%–130%).
+     Chỉ phóng phần nội dung .wrap; cụm nút nằm ngoài nên luôn dễ đọc, dễ chạm. */
+  .wrap{zoom:var(--thoth-zoom,1)}
+  .zoom-controls{position:fixed;right:18px;z-index:90;display:inline-flex;align-items:center;gap:2px;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:4px;border-radius:999px;border:1px solid rgba(201,162,39,.55);
+    background:rgba(255,253,246,.94);box-shadow:0 12px 32px rgba(90,150,210,.22)}
+  .zoom-controls button{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 13px;
+    border:none;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+    color:#0b5f55;background:transparent;white-space:nowrap}
+  .zoom-controls button:hover{background:#eafffa}
+  .zoom-controls button:active{transform:scale(.96)}
+  .zoom-controls button:disabled{opacity:.38;cursor:default;transform:none}
+  .zoom-controls button:focus-visible{outline:3px solid rgba(62,198,184,.55);outline-offset:1px}
+  .zoom-controls .zoom-level{min-width:52px;justify-content:center;color:#5c4300;
+    background:linear-gradient(180deg,#fff8e1,#fdeec0);font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .zoom-controls{background:rgba(10,24,42,.94);border-color:rgba(201,162,39,.45)}
+  html[data-theme="dark"] .zoom-controls button{color:#5fe0d0}
+  html[data-theme="dark"] .zoom-controls button:hover{background:rgba(9,38,34,.92)}
+  html[data-theme="dark"] .zoom-controls .zoom-level{color:#f3d98b;background:rgba(42,36,16,.92)}
+  @media(max-width:1020px){
+    .zoom-controls{right:12px;bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media(max-width:560px){
+    .zoom-controls button{min-height:44px;padding:9px 11px;font-size:13px}
+    .zoom-controls .zoom-word{display:none}
+    .zoom-controls .zoom-level{min-width:48px}
+  }
+  @media (prefers-reduced-motion: reduce){.zoom-controls button:active{transform:none}}
 
   /* Trang nhã, gọn gàng: khoảng thở đều, ít lớp trang trí */
   section{margin-top:56px}
@@ -3645,6 +3682,11 @@
   <a href="#goc-sach-urantia"><span aria-hidden="true">❧</span>Urantia</a>
   <button type="button" id="mobileMore" aria-expanded="false" aria-controls="sidePanel"><span aria-hidden="true">☰</span>Thêm</button>
 </nav>
+<div class="zoom-controls" id="zoomControls" role="group" aria-label="Thu nhỏ, phóng to để chụp màn hình / Zoom out or in for screenshots">
+  <button type="button" id="zoomOut" aria-label="Thu nhỏ / Zoom out" title="Thu nhỏ để chụp màn hình / Zoom out for screenshots"><span aria-hidden="true">−</span><span class="zoom-word" data-vi="Thu nhỏ" data-en="Zoom out">Thu nhỏ</span></button>
+  <button type="button" id="zoomLevel" class="zoom-level" aria-label="Mức phóng hiện tại, chạm để về 100% / Current zoom, tap to reset to 100%" title="Chạm để về 100% / Tap to reset to 100%">100%</button>
+  <button type="button" id="zoomIn" aria-label="Phóng to / Zoom in" title="Phóng to để chụp màn hình / Zoom in for screenshots"><span aria-hidden="true">+</span><span class="zoom-word" data-vi="Phóng to" data-en="Zoom in">Phóng to</span></button>
+</div>
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
 <div class="chat-scrim" id="chatScrim" hidden></div>
 
@@ -11849,6 +11891,48 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
   window.thothGemini = {ask:ask, toHtml:toHtml};
   document.addEventListener('thoth-lang', reflect);
   reflect();
+})();
+</script>
+<script>
+(function(){
+  /* ===== THU NHỎ / PHÓNG TO ĐỂ CHỤP MÀN HÌNH (80%–130%, bước 10%) =====
+     Chạm mức % (hoặc chạm đúp / giữ lâu) để về 100%. Mức chọn được nhớ
+     trên máy này; cụm nút nằm ngoài vùng phóng nên luôn giữ nguyên cỡ. */
+  var MIN = 80, MAX = 130, STEP = 10, KEY = 'thoth-zoom';
+  var outBtn = document.getElementById('zoomOut');
+  var inBtn = document.getElementById('zoomIn');
+  var levelBtn = document.getElementById('zoomLevel');
+  var box = document.getElementById('zoomControls');
+  if(!outBtn || !inBtn || !levelBtn || !box) return;
+  var level = 100;
+  try{
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    if(saved >= MIN && saved <= MAX) level = Math.round(saved / STEP) * STEP;
+  }catch(e){}
+  function apply(){
+    document.documentElement.style.setProperty('--thoth-zoom', String(level / 100));
+    levelBtn.textContent = level + '%';
+    outBtn.disabled = level <= MIN;
+    inBtn.disabled = level >= MAX;
+    try{ localStorage.setItem(KEY, String(level)); }catch(e){}
+  }
+  outBtn.addEventListener('click', function(){ level = Math.max(MIN, level - STEP); apply(); });
+  inBtn.addEventListener('click', function(){ level = Math.min(MAX, level + STEP); apply(); });
+  function reset(){ level = 100; apply(); }
+  levelBtn.addEventListener('click', reset);
+  box.addEventListener('dblclick', reset);
+  var pressTimer = null, longPressed = false;
+  box.addEventListener('pointerdown', function(){
+    longPressed = false;
+    pressTimer = setTimeout(function(){ longPressed = true; reset(); }, 650);
+  });
+  box.addEventListener('click', function(e){
+    if(longPressed){ e.preventDefault(); e.stopPropagation(); longPressed = false; }
+  }, true);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    box.addEventListener(ev, function(){ if(pressTimer) clearTimeout(pressTimer); pressTimer = null; });
+  });
+  apply();
 })();
 </script>
 </body>
