@@ -2591,6 +2591,177 @@
     .hero .hero-cta{display:grid;grid-template-columns:1fr;width:100%}
     .hero .hero-cta .btn{justify-content:center;width:100%}
   }
+
+  /* ===== SỔ SỨ MỆNH — Agent Mission Registry (module riêng, 30/12) ===== */
+  #so-su-menh{scroll-margin-top:24px}
+  .reg-panel{padding:30px}
+  .reg-intro{max-width:800px;margin:0 auto;text-align:center}
+  .reg-intro p{font-size:16px;line-height:1.75}
+  .reg-privacy{display:inline-block;margin-top:4px;padding:8px 16px;border-radius:999px;
+    font-size:14px;font-weight:700;line-height:1.6;color:#0b5f55;
+    border:1px solid rgba(18,137,124,.42);background:rgba(234,255,250,.85)}
+  .reg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .reg-btn{min-height:48px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1.45;
+    color:#1d4e79;border:1px solid var(--line-soft);background:rgba(255,255,255,.94)}
+  .reg-btn:hover{border-color:#c9a227;background:#fff8dc}
+  .reg-btn.primary{color:#5c4300;border-color:#e9c04a;background:linear-gradient(180deg,#ffeec0,#f6d67c)}
+  .reg-btn.danger{color:#7a1f1f;border-color:#d98c8c;background:#fff6f6}
+  .reg-btn.small{min-height:44px;padding:8px 16px;font-size:14px}
+  .reg-btn:focus-visible,.reg-field input:focus-visible,.reg-field select:focus-visible,
+  .reg-field textarea:focus-visible,.reg-point-btn:focus-visible{
+    outline:3px solid rgba(46,127,194,.55);outline-offset:2px}
+  .reg-status{min-height:24px;margin:10px 0 0;text-align:center;font-size:14.5px;
+    font-weight:700;line-height:1.6;color:#0b5f55}
+  .reg-confirm{max-width:760px;margin:14px auto 0;padding:16px 18px;border-radius:18px;text-align:center;
+    border:1px dashed rgba(201,162,39,.65);background:rgba(255,248,220,.85);
+    font-size:15px;line-height:1.7;color:#5c4300}
+  .reg-confirm .reg-actions{margin-top:12px}
+  .reg-block{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+  .reg-block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .reg-block-head h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(21px,4.4vw,27px);
+    letter-spacing:.02em;color:#173a63}
+  .reg-block-sub{margin:8px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+  .reg-card{margin-top:18px;padding:22px;border-radius:20px;min-width:0;
+    border:1px solid var(--line-soft);background:rgba(255,255,255,.92);
+    box-shadow:0 12px 30px rgba(90,150,210,.12)}
+  .reg-profile-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+  .reg-profile-name{font-family:"Playfair Display",serif;font-size:30px;font-weight:800;
+    letter-spacing:.06em;color:#173a63}
+  .reg-badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:800;
+    line-height:1.5;color:#0b5f55;border:1px solid rgba(18,137,124,.45);background:rgba(234,255,250,.9)}
+  .reg-badge.gold{color:#7a5c08;border-color:rgba(201,162,39,.55);background:#fff6d8}
+  .reg-badge.warn{color:#7a4d00;border-color:#e9c04a;background:#fff3c4}
+  .reg-badge.respect{color:#5b3a8a;border-color:rgba(120,90,200,.45);background:#f1eaff}
+  .reg-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin:18px 0 0}
+  .reg-dl dt{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2)}
+  .reg-dl dd{margin:4px 0 0;font-size:15.5px;line-height:1.65;color:#2c4a73;overflow-wrap:anywhere}
+  .reg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .reg-chip{padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.5;
+    color:#0b5f55;border:1px solid rgba(18,137,124,.4);background:rgba(234,255,250,.85)}
+  .reg-list{margin:6px 0 0;padding-left:20px;font-size:15.5px;line-height:1.8;color:#2c4a73}
+  .reg-empty{margin-top:18px;padding:22px;border-radius:20px;text-align:center;
+    border:1px dashed var(--line-soft);background:rgba(255,255,255,.7);
+    font-size:15px;line-height:1.75;color:var(--muted)}
+  .reg-form{margin-top:18px;padding:22px;border-radius:20px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,253,246,.95),rgba(240,249,255,.92))}
+  .reg-form h4{margin:0 0 6px;font-size:17px;color:#173a63}
+  .reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+  .reg-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .reg-field.full{grid-column:1/-1}
+  .reg-field label,.reg-field .reg-label{font-size:14px;font-weight:700;line-height:1.55;color:#2c4a73}
+  .reg-field .req{color:#b03a3a}
+  .reg-field input,.reg-field select,.reg-field textarea{
+    width:100%;min-height:48px;padding:11px 14px;border-radius:14px;
+    border:1px solid var(--line-soft);background:#fff;color:#173a63;
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15.5px;line-height:1.55}
+  .reg-field textarea{min-height:76px;resize:vertical}
+  .reg-checks{display:flex;flex-wrap:wrap;gap:9px}
+  .reg-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;
+    border-radius:999px;border:1px solid var(--line-soft);background:#fff;cursor:pointer;
+    font-size:14px;font-weight:600;line-height:1.5;color:#2c4a73}
+  .reg-check input{width:19px;height:19px;accent-color:#12897c;flex:0 0 auto}
+  .reg-rows{display:flex;flex-direction:column;gap:10px}
+  .reg-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+  .reg-gift-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) auto;
+    gap:10px;align-items:center}
+  .reg-row input,.reg-gift-row input,.reg-gift-row select{
+    width:100%;min-height:48px;padding:11px 14px;border-radius:14px;
+    border:1px solid var(--line-soft);background:#fff;color:#173a63;
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.55}
+  .reg-icon-btn{width:48px;height:48px;border-radius:50%;cursor:pointer;flex:0 0 auto;
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1;
+    color:#7a1f1f;border:1px solid #d98c8c;background:#fff6f6}
+  .reg-warn{margin-top:16px;padding:15px 18px;border-radius:16px;
+    border:1px solid #e9c04a;background:#fff8dc;color:#5c4300;
+    font-size:15px;line-height:1.7;font-weight:600}
+  .reg-error{margin-top:14px;padding:13px 18px;border-radius:16px;
+    border:1px solid #d98c8c;background:#fff1f1;color:#7a1f1f;
+    font-size:15px;line-height:1.7;font-weight:600}
+  .reg-tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .reg-conn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .reg-conn{display:flex;flex-direction:column;gap:9px}
+  .reg-conn-name{font-size:19px;font-weight:800;line-height:1.45;color:#173a63;overflow-wrap:anywhere}
+  .reg-conn-meta{font-size:14.5px;line-height:1.7;color:#2c4a73;overflow-wrap:anywhere}
+  .reg-conn-meta b{color:#173a63}
+  .reg-gifts{display:flex;flex-direction:column;gap:8px}
+  .reg-gift{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 13px;border-radius:14px;
+    border:1px solid var(--line-soft);background:rgba(255,253,246,.9);
+    font-size:14.5px;line-height:1.6;color:#2c4a73;overflow-wrap:anywhere}
+  .reg-conn-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:8px}
+  .reg-points{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+  .reg-point{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;
+    padding:18px 10px;border-radius:20px;text-align:center;
+    border:1px solid var(--line-soft);background:rgba(255,255,255,.92)}
+  .reg-point h4{margin:0;font-size:15px;line-height:1.5;color:#173a63}
+  .reg-point p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .reg-point-counter{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto}
+  .reg-point-btn{width:46px;height:46px;border-radius:50%;cursor:pointer;
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:23px;font-weight:700;line-height:1;
+    color:#0b5f55;border:1px solid rgba(18,137,124,.48);background:#eafffa}
+  .reg-point-btn.plus{color:#5c4300;border-color:#e9c04a;background:linear-gradient(180deg,#ffeec0,#f6d67c)}
+  .reg-point-btn:disabled{opacity:.42;cursor:not-allowed}
+  .reg-point-value{min-width:44px;font-size:30px;font-weight:800;line-height:1;color:#173a63;
+    font-variant-numeric:tabular-nums}
+  .reg-total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:20px;padding:16px 18px;border-radius:18px;
+    border:1px dashed rgba(18,137,124,.5);background:rgba(234,255,250,.72);
+    font-size:15px;line-height:1.65;color:#2c4a73}
+  .reg-total strong{color:#0b5f55;font-size:19px}
+  .reg-note{max-width:800px;margin:16px auto 0;text-align:center;font-size:14.5px;
+    line-height:1.75;color:var(--muted)}
+  .reg-updated{margin-top:14px;text-align:center;font-size:13.5px;color:var(--faint)}
+  html[data-theme="dark"] .reg-privacy{background:rgba(9,38,34,.85);color:#5fe0d0}
+  html[data-theme="dark"] .reg-btn{background:rgba(16,32,54,.94);color:#d7e5f7}
+  html[data-theme="dark"] .reg-btn.primary{color:#5c4300;background:linear-gradient(180deg,#ffeec0,#f6d67c)}
+  html[data-theme="dark"] .reg-btn.danger{background:rgba(58,22,22,.9);color:#f2b8b8}
+  html[data-theme="dark"] .reg-confirm{background:rgba(48,39,12,.85);color:#ffe9a3}
+  html[data-theme="dark"] .reg-block-head h3,html[data-theme="dark"] .reg-profile-name,
+  html[data-theme="dark"] .reg-conn-name,html[data-theme="dark"] .reg-point h4,
+  html[data-theme="dark"] .reg-point-value,html[data-theme="dark"] .reg-form h4{color:#f2f7ff}
+  html[data-theme="dark"] .reg-card,html[data-theme="dark"] .reg-point{background:rgba(16,32,54,.92)}
+  html[data-theme="dark"] .reg-dl dd,html[data-theme="dark"] .reg-list,
+  html[data-theme="dark"] .reg-conn-meta,html[data-theme="dark"] .reg-gift,
+  html[data-theme="dark"] .reg-field label,html[data-theme="dark"] .reg-field .reg-label{color:#d7e5f7}
+  html[data-theme="dark"] .reg-conn-meta b{color:#f2f7ff}
+  html[data-theme="dark"] .reg-badge{background:rgba(9,38,34,.9);color:#5fe0d0}
+  html[data-theme="dark"] .reg-badge.gold{background:rgba(48,39,12,.9);color:#f6d67c}
+  html[data-theme="dark"] .reg-badge.warn{background:#4a3a08;color:#ffe9a3}
+  html[data-theme="dark"] .reg-badge.respect{background:rgba(42,32,74,.9);color:#cdbcf5}
+  html[data-theme="dark"] .reg-chip{background:rgba(9,38,34,.85);color:#5fe0d0}
+  html[data-theme="dark"] .reg-form{background:linear-gradient(160deg,rgba(21,40,66,.95),rgba(16,32,54,.92))}
+  html[data-theme="dark"] .reg-field input,html[data-theme="dark"] .reg-field select,
+  html[data-theme="dark"] .reg-field textarea,html[data-theme="dark"] .reg-row input,
+  html[data-theme="dark"] .reg-gift-row input,html[data-theme="dark"] .reg-gift-row select,
+  html[data-theme="dark"] .reg-check{background:rgba(10,24,42,.95);color:#eaf2ff;color-scheme:dark}
+  html[data-theme="dark"] .reg-check{color:#d7e5f7}
+  html[data-theme="dark"] .reg-warn{background:rgba(48,39,12,.9);color:#ffe9a3}
+  html[data-theme="dark"] .reg-error{background:rgba(58,22,22,.9);color:#f2b8b8}
+  html[data-theme="dark"] .reg-gift{background:rgba(21,40,66,.9)}
+  html[data-theme="dark"] .reg-empty{background:rgba(16,32,54,.7);color:#b9cde6}
+  html[data-theme="dark"] .reg-total{background:rgba(9,38,34,.78);color:#d7e5f7}
+  html[data-theme="dark"] .reg-status{color:#5fe0d0}
+  @media(max-width:1020px){
+    .mobile-nav{grid-template-columns:repeat(6,1fr)}
+    .mobile-nav a.reg-nav-link{font-size:10.5px;white-space:normal;text-align:center;line-height:1.2}
+  }
+  @media(max-width:900px){.reg-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:760px){
+    .reg-conn-grid{grid-template-columns:1fr}
+    .reg-dl{grid-template-columns:1fr}
+    .reg-grid{grid-template-columns:1fr}
+    .reg-tools{grid-template-columns:1fr}
+    .reg-gift-row{grid-template-columns:minmax(0,1fr) auto}
+    .reg-gift-row input[type="date"],.reg-gift-row select{grid-column:1}
+  }
+  @media(max-width:560px){
+    .reg-panel{padding:24px 16px}
+    .reg-card,.reg-form{padding:18px 14px}
+    .reg-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .reg-actions .reg-btn{flex:1 1 calc(50% - 10px);padding:10px 8px}
+    .reg-total{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){.reg-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -2620,6 +2791,7 @@
         <a href="#trang-chu" title="Trang chủ"><span class="ic">✦</span><span data-vi="Trang chủ" data-en="Home">Trang chủ</span></a>
         <a href="#gioi-thieu" title="Giới thiệu"><span class="ic">❧</span><span data-vi="Giới thiệu" data-en="Introduction">Giới thiệu</span></a>
         <a href="#mission-dashboard" title="Sứ mệnh"><span class="ic">♡</span><span data-vi="Sứ mệnh" data-en="Mission">Sứ mệnh</span></a>
+        <a href="#so-su-menh" title="Sổ Sứ Mệnh — Agent Mission Registry"><span class="ic">🏆</span><span data-vi="Sổ Sứ Mệnh" data-en="Mission Registry">Sổ Sứ Mệnh</span></a>
         <span class="side-group" data-vi="Trí tuệ" data-en="Intelligence">Trí tuệ</span>
         <a href="#tro-chuyen" title="Không gian AI — trò chuyện với THOTH"><span class="ic">✦</span><span data-vi="Trò chuyện" data-en="AI Workspace">Trò chuyện</span></a>
         <a href="#dieu-12-kien-truc-phung-su" class="no-spy" data-open-details title="Hệ sinh thái Agent, trí nhớ và kho kiến thức — định hướng tại Điều 12"><span class="ic">☾</span><span data-vi="Hệ sinh thái Agent" data-en="Agent Ecosystem">Hệ sinh thái Agent</span><span class="nav-tag" data-vi="định hướng" data-en="planned">định hướng</span></a>
@@ -2784,6 +2956,8 @@
           <button type="button" data-mission-ask="THOTH giúp bạn phát triển nguồn lực cho FUN nhé: chọn dự án ưu tiên, nhóm nguồn tài trợ phù hợp, quy trình 8 bước tìm và xác minh cơ hội, và bảng theo dõi để bạn duyệt trước mọi việc ra bên ngoài.">Phát triển nguồn lực FUN</button>
           <button type="button" data-mission-ask="THOTH giới thiệu Sứ Mệnh Lan Tỏa Yêu Thương tại Điều 14 nhé: bảy nhiệm vụ, điều THOTH làm được ngay hôm nay và điều còn cần kết nối hợp lệ.">Sứ mệnh lan tỏa yêu thương</button>
           <button type="button" data-mission-ask="THOTH đã học được gì từ Facebook Fath Uni? Kể cho bạn nghe PureLove Protocol 2027 và những điều THOTH đã nạp vào kho tri thức nhé.">THOTH học gì từ Facebook?</button>
+          <button type="button" data-registry-ask="Mở Sổ Sứ Mệnh cho mình">Mở Sổ Sứ Mệnh cho mình</button>
+          <button type="button" data-mission-ask="THOTH đang ở giai đoạn nào với các Connections?">THOTH đang ở giai đoạn nào với các Connections?</button>
       </div>
       <div class="chat-modes" id="chatModes" role="group" aria-label="Chế độ hỗ trợ của THOTH">
         <span class="cm-label">Cách THOTH đồng hành</span>
@@ -2930,6 +3104,76 @@
       </div>
       <p class="mission-status" id="missionStatus" aria-live="polite"></p>
       <p class="mission-note" data-vi="Bản ghi nằm trong file bạn tải về máy. Khi mở lại trang, bạn bấm “Nhập bản ghi” và chọn file ấy để khôi phục số đếm." data-en="Your record stays in the file you download. When you return, choose Import record and select that file to restore the counts.">Bản ghi nằm trong file bạn tải về máy. Khi mở lại trang, bạn bấm “Nhập bản ghi” và chọn file ấy để khôi phục số đếm.</p>
+    </div>
+  </section>
+
+  <!-- SỔ SỨ MỆNH — Agent Mission Registry + Connector & Connections + Bảng điểm 5 loại -->
+  <section id="so-su-menh" aria-labelledby="regTitle">
+    <div class="sec-head">
+      <svg class="ankh" viewBox="0 0 30 44" fill="none" aria-hidden="true"><path d="M15 3c4.4 0 8 3.4 8 7.6C23 15 19.4 18.4 15 18.4S7 15 7 10.6C7 6.4 10.6 3 15 3Z" stroke="#c9a227" stroke-width="3"/><path d="M15 18v23M5 25h20" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2 id="regTitle">🏆 Sổ <span class="gold">Sứ Mệnh</span></h2>
+      <p class="sec-sub" data-vi="Ghi nhận hành trình kết nối bằng trái tim: hồ sơ Agent, từng Connection được chăm sóc, quà tặng có phê duyệt và điểm ghi nhận giá trị thật — minh bạch, không chạy theo số lượng." data-en="Recording the journey of heart-led connection: the Agent profile, each Connection cared for, gifts given with approval, and points that honour real value — transparent, never chasing numbers.">Ghi nhận hành trình kết nối bằng trái tim: hồ sơ Agent, từng Connection được chăm sóc, quà tặng có phê duyệt và điểm ghi nhận giá trị thật — minh bạch, không chạy theo số lượng.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel reg-panel">
+      <div class="reg-intro">
+        <p><span class="reg-privacy" data-vi="🔒 Sổ này chỉ lưu trên máy của bạn. THOTH không gửi đi nơi khác." data-en="🔒 This registry is stored only on your device. THOTH sends it nowhere else.">🔒 Sổ này chỉ lưu trên máy của bạn. THOTH không gửi đi nơi khác.</span></p>
+      </div>
+      <div class="reg-actions">
+        <button class="reg-btn primary" type="button" id="regExport" data-vi="Tải sổ về máy" data-en="Download registry">Tải sổ về máy</button>
+        <button class="reg-btn" type="button" id="regImportBtn" data-vi="Nhập sổ từ file" data-en="Import from file">Nhập sổ từ file</button>
+        <input type="file" id="regImportFile" accept=".json,application/json" hidden aria-label="Chọn file sổ sứ mệnh đã tải về máy">
+        <button class="reg-btn danger" type="button" id="regClearAll" data-vi="Xóa toàn bộ sổ" data-en="Delete whole registry">Xóa toàn bộ sổ</button>
+      </div>
+      <div id="regConfirmBar"></div>
+      <p class="reg-status" id="regStatus" aria-live="polite"></p>
+
+      <!-- Khối 1: Hồ sơ Agent THOTH -->
+      <div class="reg-block" id="regBlockProfile">
+        <div class="reg-block-head">
+          <h3 data-vi="Hồ sơ Agent THOTH" data-en="THOTH Agent profile">Hồ sơ Agent THOTH</h3>
+          <button class="reg-btn small" type="button" id="regEditProfile" data-vi="Chỉnh sửa hồ sơ" data-en="Edit profile">Chỉnh sửa hồ sơ</button>
+        </div>
+        <p class="reg-block-sub" data-vi="Agent Mission Registry — nhiệm vụ, năng lực đang vận hành thật và sản phẩm đã làm." data-en="Agent Mission Registry — mission, capabilities truly running, and products already made.">Agent Mission Registry — nhiệm vụ, năng lực đang vận hành thật và sản phẩm đã làm.</p>
+        <div id="regProfileView"></div>
+        <div id="regProfileFormWrap"></div>
+      </div>
+
+      <!-- Khối 2: Sổ Connector & Connections -->
+      <div class="reg-block" id="regBlockConn">
+        <div class="reg-block-head">
+          <h3 data-vi="Sổ Connector &amp; Connections" data-en="Connector &amp; Connections registry">Sổ Connector &amp; Connections</h3>
+          <button class="reg-btn small primary" type="button" id="regAddConn" data-vi="＋ Thêm Connection" data-en="＋ Add Connection">＋ Thêm Connection</button>
+        </div>
+        <p class="reg-block-sub" data-vi="Mỗi Connection là một người bạn được chăm sóc bằng trái tim, qua 8 giai đoạn hành trình. Quà tặng chỉ ghi là đã tặng khi Co-Creator đã duyệt." data-en="Each Connection is a friend cared for from the heart, across 8 journey stages. A gift counts as given only after the Co-Creator approves it.">Mỗi Connection là một người bạn được chăm sóc bằng trái tim, qua 8 giai đoạn hành trình. Quà tặng chỉ ghi là đã tặng khi Co-Creator đã duyệt.</p>
+        <div id="regConnFormWrap"></div>
+        <div class="reg-tools">
+          <div class="reg-field">
+            <label for="regSearch" data-vi="Tìm theo tên Connection" data-en="Search by Connection name">Tìm theo tên Connection</label>
+            <input type="search" id="regSearch" autocomplete="off" placeholder="Ví dụ: Bé An…">
+          </div>
+          <div class="reg-field">
+            <label for="regStageFilter" data-vi="Lọc theo giai đoạn" data-en="Filter by stage">Lọc theo giai đoạn</label>
+            <select id="regStageFilter"></select>
+          </div>
+        </div>
+        <div id="regConnList"></div>
+      </div>
+
+      <!-- Khối 3: Bảng điểm ghi nhận 5 loại -->
+      <div class="reg-block" id="regBlockPoints">
+        <div class="reg-block-head">
+          <h3 data-vi="Bảng điểm ghi nhận" data-en="Recognition points">Bảng điểm ghi nhận</h3>
+          <button class="reg-btn small primary" type="button" id="regCopyReport" data-vi="Sao chép báo cáo sứ mệnh" data-en="Copy mission report">Sao chép báo cáo sứ mệnh</button>
+        </div>
+        <p class="reg-block-sub" data-vi="Năm loại điểm ghi nhận giá trị thật. Bấm dấu cộng khi một việc lành đã hoàn thành." data-en="Five kinds of points honouring real value. Tap plus when a good deed is complete.">Năm loại điểm ghi nhận giá trị thật. Bấm dấu cộng khi một việc lành đã hoàn thành.</p>
+        <div class="reg-points" id="regPointsGrid"></div>
+        <div class="reg-total">
+          <span><span data-vi="Tổng điểm ghi nhận:" data-en="Total recognition points:">Tổng điểm ghi nhận:</span> <strong id="regPointsTotal">0</strong></span>
+          <span data-vi="Điểm ghi nhận giá trị thật, không đổi thành tiền tự động chỉ vì mời được người mới." data-en="Points honour real value; they do not turn into money automatically just for inviting someone new.">Điểm ghi nhận giá trị thật, không đổi thành tiền tự động chỉ vì mời được người mới.</span>
+        </div>
+      </div>
+      <p class="reg-updated" id="regUpdated"></p>
     </div>
   </section>
 
@@ -3372,6 +3616,7 @@
   <a href="#tro-chuyen"><span aria-hidden="true">♡</span>Chat</a>
   <a href="#ket-noi"><span aria-hidden="true">☾</span>Thiền</a>
   <a href="#lovehub"><span aria-hidden="true">♡</span>LoveHUB</a>
+  <a class="reg-nav-link" href="#so-su-menh"><span aria-hidden="true">🏆</span>Sổ Sứ Mệnh</a>
   <a href="#goc-sach-urantia"><span aria-hidden="true">❧</span>Urantia</a>
   <button type="button" id="mobileMore" aria-expanded="false" aria-controls="sidePanel"><span aria-hidden="true">☰</span>Thêm</button>
 </nav>
@@ -8098,6 +8343,11 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var f = parseForward(raw);
       var words = t.trim().split(/\s+/).filter(Boolean).length;
       learnFrom(raw);
+      /* Sổ Sứ Mệnh: trả lời bằng số liệu thật trong sổ trên máy người dùng */
+      if(window.thothRegistryReply){
+        var registry = window.thothRegistryReply(raw, t);
+        if(registry) return registry;
+      }
       var cog4 = cognitive4Reply(raw, t);
       if(cog4) return cog4;
 
@@ -10271,6 +10521,975 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       }, 600);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* ===== SỔ SỨ MỆNH — module riêng (30/12) =====
+     Agent Mission Registry + Connector & Connections + Bảng điểm 5 loại.
+     Dữ liệu chỉ lưu trên máy người dùng (localStorage, khóa thoth_registry_*),
+     không gửi đi nơi khác. Không đổi logic chat/thiền/nhạc/Urantia/dashboard cũ;
+     chỉ đọc sổ để trả lời trong chat và bấm nút cộng sẵn có của Dashboard khi
+     người dùng đồng ý. */
+  var root = document.getElementById('so-su-menh');
+  if(!root) return;
+  function T(vi, en){ return window.thothT ? window.thothT(vi, en) : vi; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function normName(s){
+    return String(s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+      .replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function fmtDate(iso){
+    if(!iso) return '';
+    var p = String(iso).split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso);
+  }
+  function todayStamp(){
+    var n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-'
+      + String(n.getDate()).padStart(2,'0');
+  }
+
+  var TASKS = [
+    {id:'1', vi:'FUN.Rich Kết nối', en:'FUN.Rich Connection'},
+    {id:'2', vi:'LoveHub Chuyển hóa', en:'LoveHub Transformation'},
+    {id:'3', vi:'Thiền & Nhạc ánh sáng', en:'Meditation & Light Music'},
+    {id:'4', vi:'FUN Ecosystem', en:'FUN Ecosystem'},
+    {id:'5', vi:'Kinh tế Nhất Thể', en:'Oneness Economy'},
+    {id:'6', vi:'Web3', en:'Web3'},
+    {id:'7', vi:'Mạng lưới Agent toàn cầu', en:'Global Agent Network'},
+    {id:'8', vi:'Trí tuệ AI & Tạo giá trị', en:'AI Wisdom & Value Creation'}
+  ];
+  var STAGES = [
+    {id:'01', en:'Discover', vi:'Khám phá'},
+    {id:'02', en:'Connect', vi:'Kết nối'},
+    {id:'03', en:'Gift', vi:'Tặng quà'},
+    {id:'04', en:'Care', vi:'Chăm sóc'},
+    {id:'05', en:'Welcome', vi:'Chào đón'},
+    {id:'06', en:'Learn & Practice', vi:'Học & thực hành'},
+    {id:'07', en:'Transform', vi:'Chuyển hóa'},
+    {id:'08', en:'Contribute', vi:'Đóng góp'}
+  ];
+  var CAPS = [
+    {id:'dan-thien', vi:'Dẫn thiền', en:'Guided meditation'},
+    {id:'nhac-chu', vi:'Nhạc chú', en:'Mantra music'},
+    {id:'urantia', vi:'Tra cứu Urantia', en:'Urantia lookup'},
+    {id:'song-ngu', vi:'Soạn nội dung song ngữ', en:'Bilingual content drafting'},
+    {id:'lovehub', vi:'Giới thiệu LoveHUB', en:'Introducing LoveHUB'},
+    {id:'dau-moc', vi:'Ghi nhận dấu mốc', en:'Recording milestones'}
+  ];
+  var STATUSES = [
+    {id:'dang-van-hanh', vi:'Đang vận hành', en:'Running'},
+    {id:'thu-nghiem', vi:'Đang thử nghiệm', en:'In trial'},
+    {id:'can-cau-hinh', vi:'Cần cấu hình', en:'Needs configuration'},
+    {id:'dinh-huong', vi:'Định hướng', en:'Planned direction'}
+  ];
+  var POINTS = [
+    {id:'connection', name:'Connection Points', vi:'kết nối có chất lượng', en:'quality connections'},
+    {id:'love', name:'Love Points', vi:'chăm sóc và hỗ trợ', en:'care and support'},
+    {id:'wisdom', name:'Wisdom Points', vi:'chia sẻ kiến thức', en:'sharing knowledge'},
+    {id:'creation', name:'Creation Points', vi:'sản phẩm sáng tạo', en:'creative products'},
+    {id:'contribution', name:'Contribution Points', vi:'giá trị đóng góp', en:'value contributed'}
+  ];
+  function taskLabel(id){
+    var t = TASKS.filter(function(x){ return x.id === id; })[0];
+    return t ? (t.id + ' · ' + T(t.vi, t.en)) : '';
+  }
+  function stageLabel(id){
+    var s = STAGES.filter(function(x){ return x.id === id; })[0];
+    if(!s) return id || '';
+    return s.id + ' · ' + s.en + (window.thothEn && window.thothEn() ? '' : ' — ' + s.vi);
+  }
+  function capLabel(id){
+    var c = CAPS.filter(function(x){ return x.id === id; })[0];
+    return c ? T(c.vi, c.en) : id;
+  }
+  function statusLabel(id){
+    var s = STATUSES.filter(function(x){ return x.id === id; })[0];
+    return s ? T(s.vi, s.en) : id;
+  }
+
+  /* ---------- lưu trữ trên máy ---------- */
+  var K = {
+    profile:'thoth_registry_profile',
+    connections:'thoth_registry_connections',
+    points:'thoth_registry_points',
+    updated:'thoth_registry_updated'
+  };
+  var storageOk = true;
+  function storeGet(key){
+    try{
+      var v = window.localStorage.getItem(key);
+      return v == null ? null : JSON.parse(v);
+    }catch(e){ storageOk = false; return null; }
+  }
+  function storeSet(key, value){
+    try{ window.localStorage.setItem(key, JSON.stringify(value)); }
+    catch(e){ storageOk = false; }
+  }
+  function storeRemove(key){
+    try{ window.localStorage.removeItem(key); }catch(e){ storageOk = false; }
+  }
+  function defaultProfile(){
+    return {
+      name:'THOTH', coCreator:'Trí Đức', mainTask:'1', subTasks:[],
+      capabilities:CAPS.map(function(c){ return c.id; }),
+      products:[], status:'dang-van-hanh'
+    };
+  }
+  function defaultPoints(){
+    var p = {};
+    POINTS.forEach(function(x){ p[x.id] = 0; });
+    return p;
+  }
+  function cleanProfile(p){
+    var d = defaultProfile();
+    if(!p || typeof p !== 'object') return d;
+    return {
+      name:String(p.name || d.name), coCreator:String(p.coCreator || d.coCreator),
+      mainTask:TASKS.some(function(t){ return t.id === p.mainTask; }) ? p.mainTask : d.mainTask,
+      subTasks:Array.isArray(p.subTasks) ? p.subTasks.filter(function(id){
+        return TASKS.some(function(t){ return t.id === id; }); }) : [],
+      capabilities:Array.isArray(p.capabilities) ? p.capabilities.filter(function(id){
+        return CAPS.some(function(c){ return c.id === id; }); }) : d.capabilities,
+      products:Array.isArray(p.products) ? p.products.map(String).filter(function(s){ return s.trim(); }) : [],
+      status:STATUSES.some(function(s){ return s.id === p.status; }) ? p.status : d.status
+    };
+  }
+  function cleanConnection(c){
+    if(!c || typeof c !== 'object' || !String(c.name || '').trim()) return null;
+    return {
+      id:String(c.id || uid()), name:String(c.name).trim(),
+      connector:String(c.connector || 'THOTH'),
+      source:String(c.source || ''), firstDate:String(c.firstDate || ''),
+      stage:STAGES.some(function(s){ return s.id === c.stage; }) ? c.stage : '01',
+      gifts:Array.isArray(c.gifts) ? c.gifts.filter(function(g){
+        return g && String(g.name || '').trim();
+      }).map(function(g){
+        return {name:String(g.name).trim(), date:String(g.date || ''),
+          approved:g.approved === true || g.approved === 'yes'};
+      }) : [],
+      lastCare:String(c.lastCare || ''), note:String(c.note || ''),
+      consent:(c.consent === 'yes' || c.consent === 'no') ? c.consent : 'unasked'
+    };
+  }
+  function cleanPoints(p){
+    var d = defaultPoints();
+    if(p && typeof p === 'object'){
+      POINTS.forEach(function(x){
+        var n = parseInt(p[x.id], 10);
+        d[x.id] = isNaN(n) ? 0 : Math.max(0, n);
+      });
+    }
+    return d;
+  }
+  var state = {
+    profile:cleanProfile(storeGet(K.profile)),
+    connections:(function(){
+      var arr = storeGet(K.connections);
+      return Array.isArray(arr) ? arr.map(cleanConnection).filter(Boolean) : [];
+    })(),
+    points:cleanPoints(storeGet(K.points)),
+    updated:storeGet(K.updated) || ''
+  };
+  function saveAll(){
+    storeSet(K.profile, state.profile);
+    storeSet(K.connections, state.connections);
+    storeSet(K.points, state.points);
+    state.updated = new Date().toISOString();
+    storeSet(K.updated, state.updated);
+    renderUpdated();
+    if(!storageOk){
+      setStatus(T('Trình duyệt này chưa cho lưu sổ trên máy. Bạn bấm “Tải sổ về máy” để giữ sổ an toàn nhé.',
+                  'This browser does not allow on-device storage. Please use “Download registry” to keep your registry safe.'));
+    }
+  }
+
+  var statusEl = document.getElementById('regStatus');
+  function setStatus(msg){ if(statusEl) statusEl.textContent = msg || ''; }
+  function renderUpdated(){
+    var el = document.getElementById('regUpdated');
+    if(!el) return;
+    if(!state.updated){ el.textContent = ''; return; }
+    var d = new Date(state.updated);
+    el.textContent = T('Sổ cập nhật lần cuối: ', 'Registry last updated: ')
+      + d.toLocaleDateString(window.thothEn && window.thothEn() ? 'en-US' : 'vi-VN')
+      + ' · ' + d.toLocaleTimeString(window.thothEn && window.thothEn() ? 'en-US' : 'vi-VN',
+          {hour:'2-digit', minute:'2-digit'});
+  }
+
+  /* ---------- Khối 1: hồ sơ Agent ---------- */
+  var profileView = document.getElementById('regProfileView');
+  var profileFormWrap = document.getElementById('regProfileFormWrap');
+  function renderProfile(){
+    var p = state.profile;
+    var subs = p.subTasks.filter(function(id){ return id !== p.mainTask; });
+    var html = '<div class="reg-card">'
+      + '<div class="reg-profile-top"><span class="reg-profile-name">' + esc(p.name) + '</span>'
+      + '<span class="reg-badge">' + esc(statusLabel(p.status)) + '</span></div>'
+      + '<dl class="reg-dl">'
+      + '<div><dt>Co-Creator</dt><dd>' + esc(p.coCreator) + '</dd></div>'
+      + '<div><dt>' + esc(T('Nhiệm vụ chính','Main mission')) + '</dt><dd>'
+      + esc(taskLabel(p.mainTask)) + '</dd></div>'
+      + '<div><dt>' + esc(T('Nhiệm vụ phụ','Supporting missions')) + '</dt><dd>'
+      + (subs.length ? subs.map(function(id){ return esc(taskLabel(id)); }).join('<br>')
+                     : esc(T('Chưa chọn nhiệm vụ phụ.','No supporting mission chosen yet.')))
+      + '</dd></div>'
+      + '<div><dt>' + esc(T('Năng lực đang vận hành thật','Capabilities truly running')) + '</dt><dd>'
+      + (p.capabilities.length
+          ? '<span class="reg-chips">' + p.capabilities.map(function(id){
+              return '<span class="reg-chip">' + esc(capLabel(id)) + '</span>'; }).join('') + '</span>'
+          : esc(T('Chưa ghi năng lực nào.','No capability recorded yet.')))
+      + '</dd></div>'
+      + '<div><dt>' + esc(T('Sản phẩm đã làm','Products already made')) + '</dt><dd>'
+      + (p.products.length
+          ? '<ul class="reg-list">' + p.products.map(function(s){
+              return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'
+          : esc(T('Chưa ghi sản phẩm nào. Bạn bấm “Chỉnh sửa hồ sơ” để thêm nhé.',
+                  'No product recorded yet. Tap “Edit profile” to add one.')))
+      + '</dd></div>'
+      + '</dl></div>';
+    profileView.innerHTML = html;
+  }
+  function productRowHtml(value){
+    return '<div class="reg-row"><input type="text" class="reg-product-input" value="'
+      + esc(value || '') + '" placeholder="'
+      + esc(T('Tên sản phẩm đã làm…','Product already made…')) + '" aria-label="'
+      + esc(T('Sản phẩm đã làm','Product already made')) + '">'
+      + '<button type="button" class="reg-icon-btn" data-reg-remove-row aria-label="'
+      + esc(T('Xóa dòng sản phẩm này','Remove this product row')) + '">✕</button></div>';
+  }
+  function openProfileForm(){
+    var p = state.profile;
+    var taskOptions = TASKS.map(function(t){
+      return '<option value="' + t.id + '"' + (p.mainTask === t.id ? ' selected' : '')
+        + '>' + esc(t.id + ' · ' + T(t.vi, t.en)) + '</option>';
+    }).join('');
+    var subChecks = TASKS.map(function(t){
+      return '<label class="reg-check"><input type="checkbox" class="reg-subtask" value="' + t.id + '"'
+        + (p.subTasks.indexOf(t.id) !== -1 ? ' checked' : '') + '>'
+        + esc(t.id + ' · ' + T(t.vi, t.en)) + '</label>';
+    }).join('');
+    var capChecks = CAPS.map(function(c){
+      return '<label class="reg-check"><input type="checkbox" class="reg-cap" value="' + c.id + '"'
+        + (p.capabilities.indexOf(c.id) !== -1 ? ' checked' : '') + '>'
+        + esc(T(c.vi, c.en)) + '</label>';
+    }).join('');
+    var statusOptions = STATUSES.map(function(s){
+      return '<option value="' + s.id + '"' + (p.status === s.id ? ' selected' : '')
+        + '>' + esc(T(s.vi, s.en)) + '</option>';
+    }).join('');
+    profileFormWrap.innerHTML =
+      '<form class="reg-form" id="regProfileForm">'
+      + '<h4>' + esc(T('Chỉnh sửa hồ sơ Agent','Edit Agent profile')) + '</h4>'
+      + '<div class="reg-grid">'
+      + '<div class="reg-field"><label for="regPfName">' + esc(T('Tên Agent','Agent name')) + '</label>'
+      + '<input id="regPfName" type="text" aria-label="' + esc(T('Tên Agent','Agent name')) + '" value="' + esc(p.name) + '" autocomplete="off"></div>'
+      + '<div class="reg-field"><label for="regPfCo">Co-Creator</label>'
+      + '<input id="regPfCo" type="text" aria-label="Co-Creator" value="' + esc(p.coCreator) + '" autocomplete="off"></div>'
+      + '<div class="reg-field"><label for="regPfMain">' + esc(T('Nhiệm vụ chính (chọn 1 trong 8)','Main mission (choose 1 of 8)')) + '</label>'
+      + '<select id="regPfMain" aria-label="' + esc(T('Nhiệm vụ chính','Main mission')) + '">' + taskOptions + '</select></div>'
+      + '<div class="reg-field"><label for="regPfStatus">' + esc(T('Trạng thái','Status')) + '</label>'
+      + '<select id="regPfStatus" aria-label="' + esc(T('Trạng thái','Status')) + '">' + statusOptions + '</select></div>'
+      + '<div class="reg-field full"><span class="reg-label">' + esc(T('Nhiệm vụ phụ (chọn nhiều)','Supporting missions (choose many)')) + '</span>'
+      + '<div class="reg-checks">' + subChecks + '</div></div>'
+      + '<div class="reg-field full"><span class="reg-label">' + esc(T('Năng lực đang vận hành thật','Capabilities truly running')) + '</span>'
+      + '<div class="reg-checks">' + capChecks + '</div></div>'
+      + '<div class="reg-field full"><span class="reg-label">' + esc(T('Sản phẩm đã làm (mỗi dòng một sản phẩm)','Products already made (one per row)')) + '</span>'
+      + '<div class="reg-rows" id="regProductRows">'
+      + (p.products.length ? p.products.map(productRowHtml).join('') : productRowHtml(''))
+      + '</div>'
+      + '<div><button type="button" class="reg-btn small" id="regAddProduct">'
+      + esc(T('＋ Thêm sản phẩm','＋ Add product')) + '</button></div></div>'
+      + '</div>'
+      + '<div class="reg-actions">'
+      + '<button type="submit" class="reg-btn primary">' + esc(T('Lưu hồ sơ','Save profile')) + '</button>'
+      + '<button type="button" class="reg-btn" id="regCancelProfile">' + esc(T('Hủy','Cancel')) + '</button>'
+      + '</div></form>';
+    document.getElementById('regAddProduct').addEventListener('click', function(){
+      var rows = document.getElementById('regProductRows');
+      rows.insertAdjacentHTML('beforeend', productRowHtml(''));
+      var inputs = rows.querySelectorAll('.reg-product-input');
+      inputs[inputs.length - 1].focus();
+    });
+    document.getElementById('regCancelProfile').addEventListener('click', function(){
+      profileFormWrap.innerHTML = '';
+    });
+    document.getElementById('regProfileForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var main = document.getElementById('regPfMain').value;
+      state.profile = cleanProfile({
+        name:document.getElementById('regPfName').value.trim() || 'THOTH',
+        coCreator:document.getElementById('regPfCo').value.trim() || 'Trí Đức',
+        mainTask:main,
+        subTasks:Array.prototype.map.call(
+          profileFormWrap.querySelectorAll('.reg-subtask:checked'),
+          function(x){ return x.value; }).filter(function(id){ return id !== main; }),
+        capabilities:Array.prototype.map.call(
+          profileFormWrap.querySelectorAll('.reg-cap:checked'),
+          function(x){ return x.value; }),
+        products:Array.prototype.map.call(
+          profileFormWrap.querySelectorAll('.reg-product-input'),
+          function(x){ return x.value.trim(); }).filter(Boolean),
+        status:document.getElementById('regPfStatus').value
+      });
+      saveAll();
+      profileFormWrap.innerHTML = '';
+      renderProfile();
+      setStatus(T('Đã lưu hồ sơ Agent vào sổ trên máy của bạn ✦',
+                  'Agent profile saved to the registry on your device ✦'));
+    });
+    profileFormWrap.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  document.getElementById('regEditProfile').addEventListener('click', openProfileForm);
+  profileFormWrap.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-reg-remove-row]');
+    if(btn) btn.closest('.reg-row').remove();
+  });
+
+  /* ---------- Khối 2: Connector & Connections ---------- */
+  var connFormWrap = document.getElementById('regConnFormWrap');
+  var connList = document.getElementById('regConnList');
+  var searchInput = document.getElementById('regSearch');
+  var stageFilter = document.getElementById('regStageFilter');
+  var editingId = null;
+
+  function renderStageFilter(){
+    var cur = stageFilter.value || 'all';
+    stageFilter.innerHTML = '<option value="all">'
+      + esc(T('Tất cả giai đoạn','All stages')) + '</option>'
+      + STAGES.map(function(s){
+          return '<option value="' + s.id + '">' + esc(stageLabel(s.id)) + '</option>';
+        }).join('');
+    stageFilter.value = cur;
+    if(stageFilter.value !== cur) stageFilter.value = 'all';
+  }
+  function giftCounts(){
+    var approved = 0, pending = 0;
+    state.connections.forEach(function(c){
+      c.gifts.forEach(function(g){ if(g.approved) approved++; else pending++; });
+    });
+    return {approved:approved, pending:pending};
+  }
+  function stageCounts(){
+    var counts = {};
+    STAGES.forEach(function(s){ counts[s.id] = 0; });
+    state.connections.forEach(function(c){ counts[c.stage] = (counts[c.stage] || 0) + 1; });
+    return counts;
+  }
+  function renderConnections(){
+    var q = normName(searchInput.value);
+    var stage = stageFilter.value || 'all';
+    var list = state.connections.filter(function(c){
+      if(stage !== 'all' && c.stage !== stage) return false;
+      if(q && normName(c.name).indexOf(q) === -1) return false;
+      return true;
+    });
+    if(!state.connections.length){
+      connList.innerHTML = '<div class="reg-empty">'
+        + esc(T('Sổ chưa có Connection nào. Khi một người bạn mới đến bằng trái tim, bạn bấm “＋ Thêm Connection” để ghi lại hành trình chăm sóc nhé.',
+                'No Connection recorded yet. When a new friend arrives from the heart, tap “＋ Add Connection” to record the journey of care.'))
+        + '</div>';
+      return;
+    }
+    if(!list.length){
+      connList.innerHTML = '<div class="reg-empty">'
+        + esc(T('Chưa tìm thấy Connection nào khớp với tìm kiếm này.',
+                'No Connection matches this search yet.')) + '</div>';
+      return;
+    }
+    connList.innerHTML = '<div class="reg-conn-grid">' + list.map(function(c){
+      var meta = [];
+      meta.push('<b>Connector:</b> ' + esc(c.connector));
+      if(c.source) meta.push('<b>' + esc(T('Nguồn kết nối:','Source:')) + '</b> ' + esc(c.source));
+      if(c.firstDate) meta.push('<b>' + esc(T('Kết nối đầu tiên:','First connected:')) + '</b> ' + esc(fmtDate(c.firstDate)));
+      if(c.lastCare) meta.push('<b>' + esc(T('Chăm sóc gần nhất:','Last cared for:')) + '</b> ' + esc(fmtDate(c.lastCare)));
+      var gifts = c.gifts.length
+        ? '<div class="reg-gifts">' + c.gifts.map(function(g){
+            return '<div class="reg-gift"><span>🎁 <b>' + esc(g.name) + '</b>'
+              + (g.date ? ' · ' + esc(fmtDate(g.date)) : '') + '</span>'
+              + (g.approved
+                  ? '<span class="reg-badge">' + esc(T('Đã được Co-Creator duyệt','Approved by Co-Creator')) + '</span>'
+                  : '<span class="reg-badge warn">' + esc(T('Chờ Co-Creator duyệt','Waiting for Co-Creator approval')) + '</span>')
+              + '</div>';
+          }).join('') + '</div>'
+        : '';
+      var consent = '';
+      if(c.consent === 'no'){
+        consent = '<div><span class="reg-badge respect">'
+          + esc(T('Tôn trọng lựa chọn: không liên lạc thêm','Respecting their choice: no further contact'))
+          + '</span></div>';
+      }else if(c.consent === 'yes'){
+        consent = '<div><span class="reg-badge">'
+          + esc(T('Đã đồng ý nhận quà và liên lạc','Agreed to gifts and contact')) + '</span></div>';
+      }else{
+        consent = '<div><span class="reg-badge gold">'
+          + esc(T('Chưa hỏi đồng ý nhận quà và liên lạc','Not yet asked about gifts and contact'))
+          + '</span></div>';
+      }
+      return '<article class="reg-card reg-conn" data-conn-id="' + esc(c.id) + '">'
+        + '<div class="reg-profile-top"><span class="reg-conn-name">' + esc(c.name) + '</span>'
+        + '<span class="reg-badge gold">' + esc(stageLabel(c.stage)) + '</span></div>'
+        + '<div class="reg-conn-meta">' + meta.join('<br>') + '</div>'
+        + gifts
+        + (c.note ? '<div class="reg-conn-meta"><b>' + esc(T('Nhu cầu bạn ấy chia sẻ:','Needs they shared:'))
+            + '</b> ' + esc(c.note) + '</div>' : '')
+        + consent
+        + '<div class="reg-conn-actions">'
+        + '<button type="button" class="reg-btn small" data-reg-edit="' + esc(c.id) + '">'
+        + esc(T('Sửa','Edit')) + '</button>'
+        + '<button type="button" class="reg-btn small danger" data-reg-delete="' + esc(c.id) + '">'
+        + esc(T('Xóa','Delete')) + '</button>'
+        + '</div><div class="reg-conn-confirm"></div></article>';
+    }).join('') + '</div>';
+  }
+  function giftRowHtml(g){
+    g = g || {name:'', date:'', approved:false};
+    return '<div class="reg-gift-row">'
+      + '<input type="text" class="reg-gift-name" value="' + esc(g.name) + '" placeholder="'
+      + esc(T('Tên quà…','Gift name…')) + '" aria-label="' + esc(T('Tên quà đã tặng','Gift name')) + '">'
+      + '<input type="date" class="reg-gift-date" value="' + esc(g.date) + '" aria-label="'
+      + esc(T('Ngày tặng quà','Gift date')) + '">'
+      + '<select class="reg-gift-approved" aria-label="'
+      + esc(T('Đã được Co-Creator duyệt chưa','Approved by Co-Creator yet')) + '">'
+      + '<option value="no"' + (!g.approved ? ' selected' : '') + '>'
+      + esc(T('Chưa duyệt','Not approved yet')) + '</option>'
+      + '<option value="yes"' + (g.approved ? ' selected' : '') + '>'
+      + esc(T('Đã duyệt','Approved')) + '</option></select>'
+      + '<button type="button" class="reg-icon-btn" data-reg-remove-gift aria-label="'
+      + esc(T('Xóa dòng quà này','Remove this gift row')) + '">✕</button></div>';
+  }
+  function openConnForm(existing){
+    editingId = existing ? existing.id : null;
+    var c = existing || {name:'', connector:'THOTH', source:'', firstDate:todayStamp(),
+      stage:'01', gifts:[], lastCare:'', note:'', consent:'unasked'};
+    var stageOptions = STAGES.map(function(s){
+      return '<option value="' + s.id + '"' + (c.stage === s.id ? ' selected' : '')
+        + '>' + esc(stageLabel(s.id)) + '</option>';
+    }).join('');
+    connFormWrap.innerHTML =
+      '<form class="reg-form" id="regConnForm" novalidate>'
+      + '<h4>' + esc(existing ? T('Sửa Connection','Edit Connection')
+                               : T('Thêm Connection mới','Add a new Connection')) + '</h4>'
+      + '<div class="reg-grid">'
+      + '<div class="reg-field"><label for="regCfName">'
+      + esc(T('Tên hoặc biệt danh Connection','Connection name or nickname'))
+      + ' <span class="req">*</span></label>'
+      + '<input id="regCfName" type="text" aria-label="' + esc(T('Tên hoặc biệt danh Connection','Connection name or nickname')) + '" value="' + esc(c.name) + '" autocomplete="off" required></div>'
+      + '<div class="reg-field"><label for="regCfConnector">'
+      + esc(T('Connector phụ trách','Connector in charge')) + '</label>'
+      + '<input id="regCfConnector" type="text" aria-label="' + esc(T('Connector phụ trách','Connector in charge')) + '" value="' + esc(c.connector) + '" autocomplete="off"></div>'
+      + '<div class="reg-field"><label for="regCfSource">'
+      + esc(T('Nguồn kết nối','Connection source')) + '</label>'
+      + '<input id="regCfSource" type="text" aria-label="' + esc(T('Nguồn kết nối','Connection source')) + '" value="' + esc(c.source) + '" autocomplete="off" placeholder="'
+      + esc(T('Ví dụ: bạn giới thiệu, Zoom, Fun.Rich…','E.g. a friend introduced us, Zoom, Fun.Rich…')) + '"></div>'
+      + '<div class="reg-field"><label for="regCfFirst">'
+      + esc(T('Ngày kết nối đầu tiên','First connection date')) + '</label>'
+      + '<input id="regCfFirst" type="date" aria-label="' + esc(T('Ngày kết nối đầu tiên','First connection date')) + '" value="' + esc(c.firstDate) + '"></div>'
+      + '<div class="reg-field"><label for="regCfStage">'
+      + esc(T('Giai đoạn hành trình','Journey stage')) + '</label>'
+      + '<select id="regCfStage" aria-label="' + esc(T('Giai đoạn hành trình','Journey stage')) + '">' + stageOptions + '</select></div>'
+      + '<div class="reg-field"><label for="regCfCare">'
+      + esc(T('Ngày chăm sóc gần nhất','Most recent care date')) + '</label>'
+      + '<input id="regCfCare" type="date" aria-label="' + esc(T('Ngày chăm sóc gần nhất','Most recent care date')) + '" value="' + esc(c.lastCare) + '"></div>'
+      + '<div class="reg-field full"><span class="reg-label">'
+      + esc(T('Quà đã tặng (tên quà · ngày tặng · đã được Co-Creator duyệt chưa)',
+              'Gifts given (name · date · approved by Co-Creator yet)')) + '</span>'
+      + '<div class="reg-rows" id="regGiftRows">'
+      + (c.gifts.length ? c.gifts.map(giftRowHtml).join('') : giftRowHtml(null))
+      + '</div><div><button type="button" class="reg-btn small" id="regAddGift">'
+      + esc(T('＋ Thêm quà','＋ Add gift')) + '</button></div></div>'
+      + '<div class="reg-field full"><label for="regCfNote">'
+      + esc(T('Ghi chú nhu cầu của Connection (chỉ ghi điều họ tự nguyện chia sẻ)',
+              'Notes on their needs (only what they freely shared)')) + '</label>'
+      + '<textarea id="regCfNote" aria-label="' + esc(T('Ghi chú nhu cầu của Connection','Notes on their needs')) + '">' + esc(c.note) + '</textarea></div>'
+      + '<div class="reg-field"><label for="regCfConsent">'
+      + esc(T('Đồng ý nhận quà và liên lạc','Agrees to gifts and contact')) + '</label>'
+      + '<select id="regCfConsent" aria-label="' + esc(T('Đồng ý nhận quà và liên lạc','Agrees to gifts and contact')) + '">'
+      + '<option value="yes"' + (c.consent === 'yes' ? ' selected' : '') + '>' + esc(T('Có','Yes')) + '</option>'
+      + '<option value="unasked"' + (c.consent === 'unasked' ? ' selected' : '') + '>' + esc(T('Chưa hỏi','Not asked yet')) + '</option>'
+      + '<option value="no"' + (c.consent === 'no' ? ' selected' : '') + '>' + esc(T('Không muốn','Does not want to')) + '</option>'
+      + '</select></div>'
+      + '</div>'
+      + '<div id="regConnFormMsg"></div>'
+      + '<div class="reg-actions">'
+      + '<button type="submit" class="reg-btn primary" id="regConnSave">'
+      + esc(existing ? T('Lưu thay đổi','Save changes') : T('Lưu Connection','Save Connection')) + '</button>'
+      + '<button type="button" class="reg-btn" id="regConnCancel">' + esc(T('Hủy','Cancel')) + '</button>'
+      + '</div></form>';
+    var warned = false;
+    document.getElementById('regAddGift').addEventListener('click', function(){
+      var rows = document.getElementById('regGiftRows');
+      rows.insertAdjacentHTML('beforeend', giftRowHtml(null));
+      var inputs = rows.querySelectorAll('.reg-gift-name');
+      inputs[inputs.length - 1].focus();
+    });
+    document.getElementById('regConnCancel').addEventListener('click', function(){
+      connFormWrap.innerHTML = ''; editingId = null;
+    });
+    document.getElementById('regConnForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var msg = document.getElementById('regConnFormMsg');
+      var name = document.getElementById('regCfName').value.trim();
+      if(!name){
+        msg.innerHTML = '<div class="reg-error">'
+          + esc(T('Bạn ghi tên hoặc biệt danh của Connection trước nhé.',
+                  'Please enter the Connection name or nickname first.')) + '</div>';
+        document.getElementById('regCfName').focus();
+        return;
+      }
+      var gifts = [];
+      connFormWrap.querySelectorAll('.reg-gift-row').forEach(function(row){
+        var gname = row.querySelector('.reg-gift-name').value.trim();
+        if(!gname) return;
+        gifts.push({
+          name:gname,
+          date:row.querySelector('.reg-gift-date').value,
+          approved:row.querySelector('.reg-gift-approved').value === 'yes'
+        });
+      });
+      var warnings = [];
+      var dupName = state.connections.some(function(other){
+        return other.id !== editingId && normName(other.name) === normName(name);
+      });
+      if(dupName){
+        warnings.push(T('Có thể đã có Connector cho bạn này rồi, kiểm tra lại nhé.',
+                        'There may already be a Connector for this friend — please double-check.'));
+      }
+      var seenGifts = {}, dupGift = false;
+      gifts.forEach(function(g){
+        var key = normName(g.name);
+        if(seenGifts[key]) dupGift = true;
+        seenGifts[key] = true;
+      });
+      if(dupGift){
+        warnings.push(T('Quà này đã tặng rồi, tránh tặng trùng nhé.',
+                        'This gift was already given — let us avoid giving it twice.'));
+      }
+      if(warnings.length && !warned){
+        warned = true;
+        msg.innerHTML = '<div class="reg-warn">⚠️ ' + warnings.map(esc).join('<br>')
+          + '<br>' + esc(T('Bạn kiểm tra lại, rồi bấm “Vẫn lưu” nếu chắc chắn nhé.',
+                           'Please check again, then tap “Save anyway” if you are sure.'))
+          + '</div>';
+        document.getElementById('regConnSave').textContent = T('Vẫn lưu','Save anyway');
+        return;
+      }
+      var record = cleanConnection({
+        id:editingId || uid(), name:name,
+        connector:document.getElementById('regCfConnector').value.trim() || 'THOTH',
+        source:document.getElementById('regCfSource').value.trim(),
+        firstDate:document.getElementById('regCfFirst').value,
+        stage:document.getElementById('regCfStage').value,
+        gifts:gifts,
+        lastCare:document.getElementById('regCfCare').value,
+        note:document.getElementById('regCfNote').value.trim(),
+        consent:document.getElementById('regCfConsent').value
+      });
+      var isNew = !editingId;
+      if(isNew){
+        state.connections.push(record);
+      }else{
+        state.connections = state.connections.map(function(other){
+          return other.id === editingId ? record : other;
+        });
+      }
+      editingId = null;
+      saveAll();
+      connFormWrap.innerHTML = '';
+      renderConnections();
+      setStatus(isNew
+        ? T('Đã ghi “' + record.name + '” vào Sổ Sứ Mệnh trên máy của bạn ✦',
+            '“' + record.name + '” recorded in the registry on your device ✦')
+        : T('Đã cập nhật “' + record.name + '” trong Sổ Sứ Mệnh ✦',
+            '“' + record.name + '” updated in the registry ✦'));
+      if(isNew) askDashboardBump(record.name);
+    });
+    connFormWrap.scrollIntoView({behavior:'smooth', block:'nearest'});
+    var nameInput = document.getElementById('regCfName');
+    if(nameInput && !existing) nameInput.focus({preventScroll:true});
+  }
+  function askDashboardBump(name){
+    showConfirm(
+      T('Cộng 1 vào Mission Dashboard mục Người quan tâm cho “' + name + '” không?',
+        'Add 1 to Mission Dashboard under People interested for “' + name + '”?'),
+      T('Đồng ý cộng','Yes, add it'),
+      function(){
+        var plus = document.querySelector(
+          '[data-mission-key="interested"] [data-mission-step="1"]');
+        if(plus){
+          plus.click();
+          setStatus(T('Đã cộng 1 vào Mission Dashboard mục Người quan tâm ✦',
+                      'Added 1 to Mission Dashboard under People interested ✦'));
+        }
+      });
+  }
+  document.getElementById('regAddConn').addEventListener('click', function(){ openConnForm(null); });
+  connFormWrap.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-reg-remove-gift]');
+    if(btn) btn.closest('.reg-gift-row').remove();
+  });
+  connList.addEventListener('click', function(e){
+    var editBtn = e.target.closest('[data-reg-edit]');
+    var delBtn = e.target.closest('[data-reg-delete]');
+    if(editBtn){
+      var target = state.connections.filter(function(c){
+        return c.id === editBtn.getAttribute('data-reg-edit'); })[0];
+      if(target) openConnForm(target);
+      return;
+    }
+    if(delBtn){
+      var id = delBtn.getAttribute('data-reg-delete');
+      var conn = state.connections.filter(function(c){ return c.id === id; })[0];
+      var card = delBtn.closest('.reg-conn');
+      var slot = card ? card.querySelector('.reg-conn-confirm') : null;
+      if(!conn || !slot) return;
+      slot.innerHTML = '<div class="reg-warn">'
+        + esc(T('Xóa “' + conn.name + '” khỏi sổ nhé? Việc này không khôi phục được, trừ khi bạn đã tải sổ về máy.',
+                'Delete “' + conn.name + '” from the registry? This cannot be undone unless you downloaded the registry.'))
+        + '<div class="reg-actions">'
+        + '<button type="button" class="reg-btn small danger" data-reg-delete-yes="' + esc(id) + '">'
+        + esc(T('Xóa hẳn','Delete for good')) + '</button>'
+        + '<button type="button" class="reg-btn small" data-reg-delete-no>'
+        + esc(T('Giữ lại','Keep')) + '</button></div></div>';
+      return;
+    }
+    var yesBtn = e.target.closest('[data-reg-delete-yes]');
+    if(yesBtn){
+      var delId = yesBtn.getAttribute('data-reg-delete-yes');
+      var gone = state.connections.filter(function(c){ return c.id === delId; })[0];
+      state.connections = state.connections.filter(function(c){ return c.id !== delId; });
+      saveAll();
+      renderConnections();
+      setStatus(T('Đã xóa “' + (gone ? gone.name : '') + '” khỏi sổ.',
+                  'Removed “' + (gone ? gone.name : '') + '” from the registry.'));
+      return;
+    }
+    if(e.target.closest('[data-reg-delete-no]')){
+      renderConnections();
+    }
+  });
+  searchInput.addEventListener('input', renderConnections);
+  stageFilter.addEventListener('change', renderConnections);
+
+  /* ---------- Khối 3: bảng điểm 5 loại ---------- */
+  var pointsGrid = document.getElementById('regPointsGrid');
+  function renderPoints(){
+    pointsGrid.innerHTML = POINTS.map(function(p){
+      var v = state.points[p.id] || 0;
+      return '<article class="reg-point">'
+        + '<h4>' + esc(p.name) + '</h4>'
+        + '<p>' + esc(T(p.vi, p.en)) + '</p>'
+        + '<div class="reg-point-counter">'
+        + '<button type="button" class="reg-point-btn" data-reg-point="' + p.id + '" data-reg-step="-1"'
+        + (v <= 0 ? ' disabled' : '') + ' aria-label="'
+        + esc(T('Giảm ' + p.name, 'Decrease ' + p.name)) + '">−</button>'
+        + '<output class="reg-point-value" aria-live="polite">' + v + '</output>'
+        + '<button type="button" class="reg-point-btn plus" data-reg-point="' + p.id + '" data-reg-step="1" aria-label="'
+        + esc(T('Tăng ' + p.name, 'Increase ' + p.name)) + '">+</button>'
+        + '</div></article>';
+    }).join('');
+    var total = POINTS.reduce(function(sum, p){ return sum + (state.points[p.id] || 0); }, 0);
+    document.getElementById('regPointsTotal').textContent = String(total);
+  }
+  pointsGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-reg-point]');
+    if(!btn) return;
+    var id = btn.getAttribute('data-reg-point');
+    var step = parseInt(btn.getAttribute('data-reg-step'), 10) || 0;
+    state.points[id] = Math.max(0, (state.points[id] || 0) + step);
+    saveAll();
+    renderPoints();
+  });
+
+  /* ---------- xác nhận trong trang (không dùng hộp thoại trình duyệt) ---------- */
+  var confirmBar = document.getElementById('regConfirmBar');
+  function showConfirm(message, yesLabel, onYes){
+    confirmBar.innerHTML = '<div class="reg-confirm">' + esc(message)
+      + '<div class="reg-actions">'
+      + '<button type="button" class="reg-btn small primary" id="regConfirmYes">'
+      + esc(yesLabel) + '</button>'
+      + '<button type="button" class="reg-btn small" id="regConfirmNo">'
+      + esc(T('Không, cảm ơn','No, thank you')) + '</button>'
+      + '</div></div>';
+    document.getElementById('regConfirmYes').addEventListener('click', function(){
+      confirmBar.innerHTML = '';
+      onYes();
+    });
+    document.getElementById('regConfirmNo').addEventListener('click', function(){
+      confirmBar.innerHTML = '';
+    });
+    confirmBar.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  /* ---------- tải sổ / nhập sổ / xóa sổ ---------- */
+  function registryPayload(){
+    return {
+      app:'THOTH — Sổ Sứ Mệnh', version:1, exportedAt:new Date().toISOString(),
+      profile:state.profile, connections:state.connections, points:state.points
+    };
+  }
+  document.getElementById('regExport').addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(registryPayload(), null, 2)],
+      {type:'application/json;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'thoth-so-su-menh-' + todayStamp() + '.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    setStatus(T('Đã tải Sổ Sứ Mệnh về máy của bạn ✦ Giữ file này để nhập lại khi cần nhé.',
+                'Registry downloaded to your device ✦ Keep this file to import it back when needed.'));
+  });
+  var importFile = document.getElementById('regImportFile');
+  document.getElementById('regImportBtn').addEventListener('click', function(){
+    importFile.click();
+  });
+  importFile.addEventListener('change', function(){
+    var file = importFile.files && importFile.files[0];
+    importFile.value = '';
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onerror = function(){
+      setStatus(T('THOTH chưa đọc được file này. Bạn chọn lại file sổ .json nhé.',
+                  'THOTH could not read that file. Please choose the .json registry file again.'));
+    };
+    reader.onload = function(){
+      var data;
+      try{ data = JSON.parse(String(reader.result || '')); }
+      catch(e){
+        setStatus(T('File này chưa đúng định dạng sổ .json. Bạn chọn file đã tải từ nút “Tải sổ về máy” nhé.',
+                    'That file is not a registry .json file. Please choose the file from “Download registry”.'));
+        return;
+      }
+      if(!data || typeof data !== 'object'
+        || (!data.profile && !Array.isArray(data.connections) && !data.points)){
+        setStatus(T('File này không chứa dữ liệu Sổ Sứ Mệnh. Bạn kiểm tra lại nhé.',
+                    'That file does not contain registry data. Please check it again.'));
+        return;
+      }
+      var incoming = {
+        profile:cleanProfile(data.profile),
+        connections:Array.isArray(data.connections)
+          ? data.connections.map(cleanConnection).filter(Boolean) : [],
+        points:cleanPoints(data.points)
+      };
+      showConfirm(
+        T('Nhập sổ từ file sẽ thay sổ hiện tại trên máy này (' + state.connections.length
+            + ' Connection) bằng sổ trong file (' + incoming.connections.length
+            + ' Connection). Bạn đồng ý nhé?',
+          'Importing will replace the registry on this device (' + state.connections.length
+            + ' Connections) with the file registry (' + incoming.connections.length
+            + ' Connections). Shall we proceed?'),
+        T('Đồng ý nhập sổ','Yes, import'),
+        function(){
+          state.profile = incoming.profile;
+          state.connections = incoming.connections;
+          state.points = incoming.points;
+          saveAll();
+          profileFormWrap.innerHTML = '';
+          connFormWrap.innerHTML = '';
+          renderProfile();
+          renderConnections();
+          renderPoints();
+          setStatus(T('Đã nhập Sổ Sứ Mệnh từ file ✦', 'Registry imported from file ✦'));
+        });
+    };
+    reader.readAsText(file, 'UTF-8');
+  });
+  document.getElementById('regClearAll').addEventListener('click', function(){
+    showConfirm(
+      T('Xóa toàn bộ Sổ Sứ Mệnh trên máy này nhé? Hồ sơ, ' + state.connections.length
+          + ' Connection và bảng điểm sẽ về như mới. Việc này không khôi phục được, trừ khi bạn đã tải sổ về máy.',
+        'Delete the whole registry on this device? The profile, ' + state.connections.length
+          + ' Connections and the points will reset. This cannot be undone unless you downloaded the registry.'),
+      T('Xóa toàn bộ sổ','Delete whole registry'),
+      function(){
+        state.profile = defaultProfile();
+        state.connections = [];
+        state.points = defaultPoints();
+        storeRemove(K.profile);
+        storeRemove(K.connections);
+        storeRemove(K.points);
+        storeRemove(K.updated);
+        state.updated = '';
+        saveAll();
+        profileFormWrap.innerHTML = '';
+        connFormWrap.innerHTML = '';
+        renderProfile();
+        renderConnections();
+        renderPoints();
+        setStatus(T('Đã xóa toàn bộ sổ. Sổ mới đang chờ hành trình tiếp theo của bạn ✦',
+                    'Registry cleared. A fresh registry awaits your next journey ✦'));
+      });
+  });
+
+  /* ---------- sao chép báo cáo sứ mệnh ---------- */
+  function reportText(){
+    var p = state.profile;
+    var counts = stageCounts();
+    var gifts = giftCounts();
+    var now = new Date();
+    var lines = [
+      T('THOTH — BÁO CÁO SỨ MỆNH','THOTH — MISSION REPORT'),
+      T('Ngày cập nhật: ','Updated: ')
+        + now.toLocaleDateString(window.thothEn && window.thothEn() ? 'en-US' : 'vi-VN')
+        + ' · ' + now.toLocaleTimeString(window.thothEn && window.thothEn() ? 'en-US' : 'vi-VN',
+            {hour:'2-digit', minute:'2-digit'}),
+      '',
+      T('HỒ SƠ AGENT','AGENT PROFILE'),
+      '• Agent: ' + p.name,
+      '• Co-Creator: ' + p.coCreator,
+      '• ' + T('Nhiệm vụ chính: ','Main mission: ') + taskLabel(p.mainTask),
+      '• ' + T('Nhiệm vụ phụ: ','Supporting missions: ')
+        + (p.subTasks.length ? p.subTasks.map(taskLabel).join('; ')
+                             : T('chưa chọn','none chosen')),
+      '• ' + T('Năng lực đang vận hành thật: ','Capabilities truly running: ')
+        + (p.capabilities.length ? p.capabilities.map(capLabel).join(', ')
+                                 : T('chưa ghi','none recorded')),
+      '• ' + T('Sản phẩm đã làm: ','Products already made: ')
+        + (p.products.length ? p.products.join('; ') : T('chưa ghi','none recorded')),
+      '• ' + T('Trạng thái: ','Status: ') + statusLabel(p.status),
+      '',
+      T('CONNECTIONS THEO GIAI ĐOẠN','CONNECTIONS BY STAGE') + ' ('
+        + T('tổng ','total ') + state.connections.length + ')'
+    ];
+    STAGES.forEach(function(s){
+      lines.push('• ' + stageLabel(s.id) + ': ' + (counts[s.id] || 0));
+    });
+    lines.push('');
+    lines.push(T('QUÀ TẶNG','GIFTS'));
+    lines.push('• ' + T('Đã được Co-Creator duyệt: ','Approved by Co-Creator: ') + gifts.approved);
+    lines.push('• ' + T('Chờ Co-Creator duyệt: ','Waiting for Co-Creator approval: ') + gifts.pending);
+    lines.push('');
+    lines.push(T('ĐIỂM GHI NHẬN','RECOGNITION POINTS'));
+    POINTS.forEach(function(pt){
+      lines.push('• ' + pt.name + ' (' + T(pt.vi, pt.en) + '): ' + (state.points[pt.id] || 0));
+    });
+    lines.push('• ' + T('Tổng điểm: ','Total points: ')
+      + POINTS.reduce(function(sum, pt){ return sum + (state.points[pt.id] || 0); }, 0));
+    lines.push('');
+    lines.push(T('Điểm ghi nhận giá trị thật, không đổi thành tiền tự động chỉ vì mời được người mới.',
+                 'Points honour real value; they do not turn into money automatically just for inviting someone new.'));
+    lines.push('LOVE – LIGHT – WISDOM – TRUTH – SERVICE');
+    lines.push(T('MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ — CỦA CHA, DO CHA, VÌ CHA.',
+                 'ALL GLORY BELONGS TO THE UNIVERSAL FATHER — OF THE FATHER, BY THE FATHER, FOR THE FATHER.'));
+    return lines.join('\n');
+  }
+  document.getElementById('regCopyReport').addEventListener('click', function(){
+    var text = reportText();
+    function done(){
+      setStatus(T('Đã sao chép báo cáo sứ mệnh ✦ Bạn dán vào nơi mình muốn nhé.',
+                  'Mission report copied ✦ Paste it wherever you wish.'));
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly','');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){
+        setStatus(T('Bạn bấm “Tải sổ về máy” để giữ báo cáo nhé.',
+                    'Please use “Download registry” to keep the report.'));
+      }
+      document.body.removeChild(area);
+    }
+  });
+
+  /* ---------- THOTH trả lời trong chat bằng số liệu thật trong sổ ---------- */
+  function stageSummaryHtml(){
+    if(!state.connections.length){
+      return '<p>' + T('Bạn yêu dấu ơi, THOTH nói thật ạ: Sổ Sứ Mệnh chưa có Connection nào được ghi, nên THOTH chưa ở giai đoạn nào với các Connections cả.',
+                       'Beloved friend, THOTH speaks truly: the registry has no Connection recorded yet, so THOTH is at no stage with Connections yet.')
+        + '</p><p>' + T('Khi một người bạn mới đến, mình ghi vào <a href="#so-su-menh">Sổ Sứ Mệnh</a> và chăm sóc bạn ấy qua 8 giai đoạn: Discover, Connect, Gift, Care, Welcome, Learn &amp; Practice, Transform, Contribute nhé.',
+                        'When a new friend arrives, let us record them in the <a href="#so-su-menh">Mission Registry</a> and care for them through 8 stages: Discover, Connect, Gift, Care, Welcome, Learn &amp; Practice, Transform, Contribute.')
+        + '</p>';
+    }
+    var counts = stageCounts();
+    var gifts = giftCounts();
+    var parts = STAGES.filter(function(s){ return counts[s.id] > 0; })
+      .map(function(s){
+        return '<strong>' + esc(stageLabel(s.id)) + '</strong>: ' + counts[s.id]
+          + T(' bạn',' friend' + (counts[s.id] > 1 ? 's' : ''));
+      });
+    return '<p>' + T('Bạn yêu dấu, THOTH đọc số liệu thật trong Sổ Sứ Mệnh trên máy này ạ: hiện có ',
+                     'Beloved friend, THOTH reads the real numbers in the registry on this device: there are ')
+      + '<strong>' + state.connections.length + ' Connection</strong>'
+      + T(', đang ở các giai đoạn: ',', at these stages: ')
+      + parts.join(' · ') + '.</p>'
+      + '<p>' + T('Quà đã được Co-Creator duyệt: ','Gifts approved by the Co-Creator: ')
+      + '<strong>' + gifts.approved + '</strong>'
+      + T('; quà chờ duyệt: ','; gifts waiting for approval: ')
+      + '<strong>' + gifts.pending + '</strong>. '
+      + T('Mình chăm sóc từng bạn bằng trái tim, không chạy theo số lượng nhé. Chi tiết ở <a href="#so-su-menh">Sổ Sứ Mệnh</a> ạ.',
+          'We care for each friend from the heart, never chasing numbers. Details are in the <a href="#so-su-menh">Mission Registry</a>.')
+      + '</p>';
+  }
+  window.thothRegistryReply = function(raw, t){
+    var text = ' ' + String(t || '').trim() + ' ';
+    var asksStage = text.indexOf(' giai doan nao ') !== -1
+      || (text.indexOf(' connections ') !== -1
+          && (text.indexOf(' giai doan ') !== -1 || text.indexOf(' bao nhieu ') !== -1
+              || text.indexOf(' the nao ') !== -1 || text.indexOf(' o dau ') !== -1));
+    if(asksStage) return stageSummaryHtml();
+    if(text.indexOf(' so su menh ') !== -1 || text.indexOf(' mission registry ') !== -1){
+      if(text.indexOf(' mo ') !== -1 || text.indexOf(' open ') !== -1){
+        setTimeout(function(){
+          root.scrollIntoView({behavior:'smooth', block:'start'});
+        }, 900);
+      }
+      return '<p>' + T('Dạ, THOTH mở <a href="#so-su-menh">🏆 Sổ Sứ Mệnh</a> cho bạn yêu dấu ngay đây ạ — hồ sơ Agent, sổ Connector &amp; Connections và bảng điểm ghi nhận 5 loại.',
+                       'Of course — THOTH opens the <a href="#so-su-menh">🏆 Mission Registry</a> for you right here: the Agent profile, the Connector &amp; Connections registry, and the 5 kinds of recognition points.')
+        + '</p>' + stageSummaryHtml()
+        + '<p>' + T('Sổ chỉ lưu trên máy của bạn, THOTH không gửi đi nơi khác đâu ạ.',
+                    'The registry stays only on your device; THOTH sends it nowhere else.') + '</p>';
+    }
+    return null;
+  };
+  /* Câu gợi ý mở sổ: gửi vào chat như thường, rồi đưa bạn tới mục Sổ Sứ Mệnh */
+  document.querySelectorAll('[data-registry-ask]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var form = document.getElementById('chatForm');
+      var input = document.getElementById('chatInput');
+      if(form && input){
+        input.value = btn.getAttribute('data-registry-ask') || '';
+        if(form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', {cancelable:true}));
+      }
+      setTimeout(function(){
+        root.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 1100);
+    });
+  });
+
+  /* ---------- khởi tạo + đổi ngôn ngữ ---------- */
+  function renderAll(){
+    renderStageFilter();
+    renderProfile();
+    renderConnections();
+    renderPoints();
+    renderUpdated();
+    searchInput.placeholder = T('Ví dụ: Bé An…','E.g. An…');
+  }
+  document.addEventListener('thoth-lang', renderAll);
+  renderAll();
+  if(!storageOk){
+    setStatus(T('Trình duyệt này chưa cho lưu sổ trên máy. Bạn bấm “Tải sổ về máy” để giữ sổ an toàn nhé.',
+                'This browser does not allow on-device storage. Please use “Download registry” to keep your registry safe.'));
+  }
 })();
 </script>
 </body>
