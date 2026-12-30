@@ -3331,10 +3331,10 @@
             <span class="volume-val" id="musicVolumeVal">85%</span>
           </div>
         </div>
-        <div class="progress-wrap" id="musicProgress" hidden>
+        <div class="progress-wrap" id="musicProgress">
           <span class="progress-time" id="musicCurTime">0:00</span>
           <input type="range" id="musicSeek" min="0" max="1000" step="1" value="0" aria-label="Tua bài đang nghe">
-          <span class="progress-time" id="musicDurTime">0:00</span>
+          <span class="progress-time" id="musicDurTime">4:10</span>
         </div>
         <div class="music-toggles">
           <button class="chip" type="button" id="musicLoop" aria-pressed="true">↻ Lặp lại nhạc</button>
@@ -3356,9 +3356,9 @@
              base64 vao file nua de index.html nhe, day len GitHub duoc.
              JS doc src tu hai the nay; neu duong dan goc khong tai duoc thi
              tu thu du phong trong thu muc assets/ nhu truoc. -->
-        <audio id="songFile7" src="nhac-chu-7.mp3" preload="none" hidden aria-hidden="true"></audio>
-        <audio id="songFile28" src="nhac-chu-28.mp3" preload="none" hidden aria-hidden="true"></audio>
-        <audio id="mantraAudio" preload="metadata" playsinline controls aria-label="Trình phát nhạc chú dự phòng"></audio>
+        <audio id="songFile7" src="nhac-chu-7.mp3" preload="metadata" hidden aria-hidden="true"></audio>
+        <audio id="songFile28" src="nhac-chu-28.mp3" preload="metadata" hidden aria-hidden="true"></audio>
+        <audio id="mantraAudio" src="nhac-chu-7.mp3" preload="metadata" playsinline controls aria-label="Trình phát nhạc chú dự phòng"></audio>
       </div>
 
       <div class="breath-stage">
@@ -9331,9 +9331,9 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var list = [primary, file, 'assets/' + file, '/assets/' + file];
       return list.filter(function(u, i){ return list.indexOf(u) === i; });
     }
-    function makeSong(name, id, file){
+    function makeSong(name, id, file, knownDuration){
       var primary = songSrc(id, file);
-      return {name:name, file:file, candidates:songCandidates(primary, file), candIdx:0, blobUrl:null};
+      return {name:name, file:file, candidates:songCandidates(primary, file), candIdx:0, readyCandIdx:null, knownDuration:knownDuration, blobUrl:null};
     }
     /* Nguồn thật sự đưa vào trình phát: Blob đã tạo từ lần tải trọn file
        thành công luôn được ưu tiên; chưa có Blob thì dùng đường dẫn ứng
@@ -9343,13 +9343,13 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       return song.candidates[song.candIdx];
     }
     var SONGS = [
-      makeSong('Bài nhạc chú 7', 'songFile7', 'nhac-chu-7.mp3'),
-      makeSong('Bài nhạc chú 28', 'songFile28', 'nhac-chu-28.mp3')
+      makeSong('Bài nhạc chú 7', 'songFile7', 'nhac-chu-7.mp3', 250),
+      makeSong('Bài nhạc chú 28', 'songFile28', 'nhac-chu-28.mp3', 167)
     ];
     var songIndex = 0;
     var audioFadeTimer = null, audioFadeFactor = 1, seeking = false;
     var songLoading = false, songWatchdog = null, songWatchdogWaits = 0, songEverPlayed = false, songAttempt = 0;
-    var songBlobTried = false, songFetchingBlob = false;
+    var songBlobTried = false, songFetchingBlob = false, pendingNative = false;
     function isSong(){ return track === 'song'; }
     function currentName(){ var n = isSong() ? SONGS[songIndex].name : TRACKS[track].name; return window.thothEn() ? n.replace('Bài nhạc chú','Mantra song') : n; }
     function fmtTime(sec){
@@ -9357,6 +9357,16 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       sec = Math.round(sec);
       var m = Math.floor(sec / 60), s = sec % 60;
       return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    /* Tổng thời lượng hiện ngay từ đầu (bài 7: 4:10, bài 28: 2:47),
+       không chờ metadata tải xong mới thôi hiện 0:00. Metadata thật
+       về tới nơi thì dùng số thật của file. */
+    function effectiveDuration(){
+      if(audio && isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+      return SONGS[songIndex].knownDuration;
+    }
+    function showDuration(){
+      if(durTimeEl) durTimeEl.textContent = fmtTime(effectiveDuration());
     }
     /* hợp âm đệm cho nhạc chú: Rê – Si thứ – Sol – La */
     var CHORDS_MANTRA = [
@@ -9524,18 +9534,49 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           : window.thothT('Chạm để nghe','Tap to listen');
       });
       if(progressWrap) progressWrap.hidden = !isSong();
+      if(isSong()) showDuration();
       loopBtn.setAttribute('aria-pressed', loop ? 'true' : 'false');
       syncBtn.setAttribute('aria-pressed', sync ? 'true' : 'false');
     }
     function loadSong(){
-      if(!audio) return;
+      if(!audio) return false;
       var song = SONGS[songIndex];
       var src = resolvedSongSrc(song);
       if(audio.getAttribute('src') !== src){
         audio.src = src;
-      } else if(audio.error){
+        return true;
+      }
+      return false;
+    }
+    /* Tải trước metadata của bài đang chọn để biết thời lượng và phát
+       ngay khi bấm. Nguồn đang tải tốt thì để yên, không load() lại
+       làm trình phát chớp về 0:00. Nguồn lỗi thì lặng lẽ thử nguồn
+       dự phòng kế tiếp, không hiện trình phát hỏng. */
+    function ensurePreload(mode){
+      if(!audio) return;
+      audio.preload = mode || 'metadata';
+      if(audio.error && advanceCandidate()) return;
+      var changed = loadSong();
+      if(changed || audio.networkState === 0){
         try{ audio.load(); }catch(e){}
       }
+    }
+    /* Hai thẻ songFile7/28 tải trước metadata cả hai bài; đường dẫn gốc
+       không có file (bản xem thử) thì tự chuyển sang assets/ để vẫn
+       tải trước được, trên thoth.fun.rich vẫn dùng file ở gốc repo. */
+    function preloadSongFiles(){
+      SONGS.forEach(function(song){
+        var el = document.getElementById(song.file === 'nhac-chu-7.mp3' ? 'songFile7' : 'songFile28');
+        if(!el) return;
+        el.preload = 'metadata';
+        var toAssets = function(){
+          if(el.getAttribute('src') === 'assets/' + song.file) return;
+          el.src = 'assets/' + song.file;
+          try{ el.load(); }catch(e){}
+        };
+        el.addEventListener('error', toAssets);
+        if(el.error) toAssets();
+      });
     }
     /* Chuyển sang đường dẫn dự phòng kế tiếp của bài đang chọn.
        Trả về true nếu còn đường dẫn để thử. */
@@ -9547,17 +9588,27 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       try{ audio.load(); }catch(e){}
       return true;
     }
-    function showNativePlayer(){
+    function revealNativePlayer(){
+      pendingNative = false;
       if(!audio) return;
-      /* Nguồn hiện tại đã lỗi (ví dụ đường dẫn cuối cùng không có file):
-         đưa trình phát dự phòng về đường dẫn đầu tiên, đừng để nó kẹt ở
-         đường dẫn hỏng. Nguồn đang tải tốt thì giữ nguyên, không tải lại. */
-      if(audio.error) SONGS[songIndex].candIdx = 0;
-      loadSong();
-      if(audio.error){ try{ audio.load(); }catch(e){} }
-      audio.preload = 'auto';
       audio.classList.add('show-native');
       if(fallbackBtn) fallbackBtn.setAttribute('aria-pressed', 'true');
+    }
+    function showNativePlayer(){
+      if(!audio) return;
+      if(fallbackBtn) fallbackBtn.setAttribute('aria-pressed', 'true');
+      audio.preload = 'auto';
+      /* Đã có metadata: hiện ngay. Chưa có thì giữ ẩn tới khi metadata
+         về (loadedmetadata/canplay mới hiện), để người nghe không thấy
+         trình phát chớp "Unable to play media" / 0:00 trong lúc tải.
+         Nguồn lỗi được thử nguồn dự phòng lặng lẽ qua sự kiện error. */
+      if(audio.readyState >= 1){ revealNativePlayer(); return; }
+      pendingNative = true;
+      if(audio.error && advanceCandidate()) return;
+      var changed = loadSong();
+      if(changed || audio.networkState === 0){
+        try{ audio.load(); }catch(e){}
+      }
     }
     function clearWatchdog(){
       if(songWatchdog){ clearTimeout(songWatchdog); songWatchdog = null; }
@@ -9594,13 +9645,17 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       songLoading = false;
       var failedName = SONGS[songIndex].name;
       showNativePlayer();
+      if(pendingNative){
+        pendingNative = false;
+        if(fallbackBtn) fallbackBtn.setAttribute('aria-pressed', 'false');
+      }
       track = 'mantra';
       playing = false; paused = false;
       startMusic();
       updateUI();
       statusEl.innerHTML = playing
-        ? 'Chưa tải được file <b>' + failedName + '</b> từ máy chủ — THOTH đang phát <b>nhạc chú tĩnh lặng dự phòng</b> ngay trong trang. Cả nhà thử nút phát trong trình phát bên dưới, hoặc chạm “Nghe trực tiếp” nhé.'
-        : 'Chưa tải được file <b>' + failedName + '</b> từ máy chủ — cả nhà bấm nút phát trong trình phát dự phòng, hoặc chạm “Nghe trực tiếp” ngay bên dưới nhé.';
+        ? 'Chưa tải được file <b>' + failedName + '</b> từ máy chủ — THOTH đang phát <b>nhạc chú tĩnh lặng dự phòng</b> ngay trong trang. Cả nhà chạm “Nghe trực tiếp” trong mục “Chưa nghe được tiếng?” nhé.'
+        : 'Chưa tải được file <b>' + failedName + '</b> từ máy chủ — cả nhà chạm “Nghe trực tiếp” trong mục “Chưa nghe được tiếng?” nhé.';
     }
     function handlePlayFailure(attempt, err){
       if(attempt !== songAttempt || !playing || paused || !isSong()) return;
@@ -9710,7 +9765,11 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       if(audioFadeTimer){ clearInterval(audioFadeTimer); audioFadeTimer = null; }
       /* Phát mới (không phải tiếp tục sau tạm dừng): thử lại từ đường dẫn đầu,
          kể cả đường tải trọn file về máy. */
-      if(!paused){ SONGS[songIndex].candIdx = 0; songBlobTried = false; }
+      if(!paused){
+        var readyIdx = SONGS[songIndex].readyCandIdx;
+        SONGS[songIndex].candIdx = (readyIdx != null) ? readyIdx : 0;
+        songBlobTried = false;
+      }
       loadSong();
       audioFadeFactor = 1;
       audio.muted = false;
@@ -9825,14 +9884,20 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var wasPlaying = playing && !paused;
       if(playing || paused) stopMusic(false);
       track = newTrack;
-      if(idx != null){ songIndex = idx; SONGS[songIndex].candIdx = 0; songBlobTried = false; }
+      if(idx != null){
+        songIndex = idx;
+        var readyIdx = SONGS[songIndex].readyCandIdx;
+        SONGS[songIndex].candIdx = (readyIdx != null) ? readyIdx : 0;
+        songBlobTried = false;
+      }
       clearMantra();
       userPaused = false;
       if(isSong()){
-        loadSong();
         if(seekEl) seekEl.value = 0;
         if(curTimeEl) curTimeEl.textContent = '0:00';
-        if(durTimeEl) durTimeEl.textContent = (audio && isFinite(audio.duration) && audio.duration > 0) ? fmtTime(audio.duration) : '0:00';
+        showDuration();
+        if(!(wasPlaying || autoplay)) ensurePreload('metadata');
+        else loadSong();
       }
       updateUI();
       if(wasPlaying || autoplay) startMusic();
@@ -9889,14 +9954,24 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         if(isSong() && playing && !paused && !songLoading){ songLoading = true; updateUI(); }
       });
       audio.addEventListener('loadedmetadata', function(){
-        if(durTimeEl) durTimeEl.textContent = fmtTime(audio.duration);
+        if(isFinite(audio.duration) && audio.duration > 0){
+          SONGS[songIndex].knownDuration = audio.duration;
+          if(!SONGS[songIndex].blobUrl) SONGS[songIndex].readyCandIdx = SONGS[songIndex].candIdx;
+        }
+        showDuration();
+        if(pendingNative) revealNativePlayer();
+      });
+      audio.addEventListener('canplay', function(){
+        if(!SONGS[songIndex].blobUrl) SONGS[songIndex].readyCandIdx = SONGS[songIndex].candIdx;
+        showDuration();
+        if(pendingNative) revealNativePlayer();
       });
       audio.addEventListener('timeupdate', function(){
         if(!isSong()) return;
         if(curTimeEl) curTimeEl.textContent = fmtTime(audio.currentTime);
-        if(durTimeEl && isFinite(audio.duration) && audio.duration > 0) durTimeEl.textContent = fmtTime(audio.duration);
-        if(seekEl && !seeking && audio.duration > 0){
-          seekEl.value = Math.round(audio.currentTime / audio.duration * 1000);
+        showDuration();
+        if(seekEl && !seeking && effectiveDuration() > 0){
+          seekEl.value = Math.round(audio.currentTime / effectiveDuration() * 1000);
         }
         if(playing && !paused) showMantra(Math.floor(audio.currentTime / 8) % 8);
       });
@@ -9911,9 +9986,16 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       });
       audio.addEventListener('error', function(){
         if(!isSong() || !audio.getAttribute('src')) return;
-        /* Lỗi khi chỉ tải trước / đang tạm dừng: im lặng, không mở trình
-           phát dự phòng, không báo lỗi trước khi người nghe bấm Phát.
-           Lần bấm Phát sau sẽ thử lại từ đường dẫn đầu tiên. */
+        /* Lỗi khi chỉ tải trước: lặng lẽ thử nguồn dự phòng kế tiếp
+           (gốc repo -> assets/) để metadata vẫn về và tổng thời lượng
+           đúng, không hiện trình phát hỏng, không báo lỗi trước khi
+           người nghe bấm Phát. Đang tạm dừng giữa bài thì để yên,
+           không đổi nguồn làm mất vị trí đang nghe. */
+        if(!playing && !paused && audio.currentTime === 0){
+          if(advanceCandidate()) return;
+          if(pendingNative) revealNativePlayer();
+          return;
+        }
         if(!playing || paused) return;
         /* Đường dẫn này không tải được (ví dụ file nhạc chưa có trong assets/
            trên máy chủ): tự thử đường dẫn dự phòng kế tiếp trước khi báo lỗi. */
@@ -9931,19 +10013,20 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
     if(seekEl){
       seekEl.addEventListener('input', function(){
         seeking = true;
-        if(audio && audio.duration > 0 && curTimeEl){
-          curTimeEl.textContent = fmtTime(seekEl.value / 1000 * audio.duration);
+        if(audio && effectiveDuration() > 0 && curTimeEl){
+          curTimeEl.textContent = fmtTime(seekEl.value / 1000 * effectiveDuration());
         }
       });
       seekEl.addEventListener('change', function(){
         seeking = false;
-        if(audio && audio.duration > 0){
-          audio.currentTime = seekEl.value / 1000 * audio.duration;
+        if(audio && effectiveDuration() > 0){
+          audio.currentTime = seekEl.value / 1000 * effectiveDuration();
         }
       });
     }
     if(fallbackBtn) fallbackBtn.addEventListener('click', function(){
-      if(audio && audio.classList.contains('show-native')){
+      if(audio && (audio.classList.contains('show-native') || pendingNative)){
+        pendingNative = false;
         audio.classList.remove('show-native');
         fallbackBtn.setAttribute('aria-pressed', 'false');
       } else {
@@ -9959,10 +10042,8 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
     if(audio && 'IntersectionObserver' in window){
       var preloadObs = new IntersectionObserver(function(entries){
         entries.forEach(function(en){
-          if(en.isIntersecting && !songEverPlayed && !playing && !audio.error && !audio.classList.contains('show-native')){
-            loadSong();
-            audio.preload = 'auto';
-            try{ audio.load(); }catch(e){}
+          if(en.isIntersecting && !songEverPlayed && !playing && !audio.classList.contains('show-native')){
+            ensurePreload('auto');
             preloadObs.disconnect();
           }
         });
@@ -10006,6 +10087,8 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         if(startedByBreath){ startedByBreath = false; pausedByBreath = false; stopMusic(false); }
       }
     };
+    preloadSongFiles();
+    ensurePreload('metadata');
     updateUI();
     document.addEventListener('thoth-lang', updateUI);
   })();
