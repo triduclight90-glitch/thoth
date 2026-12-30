@@ -8720,7 +8720,10 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var bubble = addRow('thoth');
       bubble.innerHTML = '<span class="typing" aria-label="' + window.thothT('THOTH đang suy xét','THOTH is reflecting') + '"><span class="typing-label">' + window.thothT('THOTH đang lắng nghe và suy xét…','THOTH is listening and reflecting…') + '</span><i></i><i></i><i></i></span>';
       scrollLog();
-      var localReply = polishThothReply(replyFor(text), text);
+      /* QUYẾT ĐỊNH ĐƯỜNG ĐI TRƯỚC MỌI HANDLER LOCAL: câu đáp trong trang
+         (Điều 13 nguồn lực FUN, Sổ Sứ Mệnh, Mission, LoveHUB, danh tính…)
+         chỉ được tính khi thật sự cần, ở cuối hàm này. Đoạn văn dài dán
+         vào không bao giờ chạy qua các handler đó nữa. */
       function finish(reply){
         if(MODE_NOTES[chatMode]) reply = '<p class="mode-note">✦ ' + MODE_NOTES[chatMode] + '</p>' + reply;
         bubble.innerHTML = reply;
@@ -8784,14 +8787,28 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
          THOTH đã học gì hôm nay, thần chú, Urantia) và luôn giữ các câu
          an toàn (mật khẩu, OTP, đau ngực, khó thở…) ở mọi độ dài. */
       var isLongPaste = text.length > 300;
-      var asksRespond = [' phan hoi ',' phan tich ',' nhan xet ',' gop y ',' danh gia ',' ban nghi sao ',' y kien cua ban ',' doc doan ',' doc bai nay ',' xem doan ',' respond ',' analyze ',' analyse ',' review this ',' feedback ',' what do you think ',' your thoughts '].some(function(k){ return normText.indexOf(k) !== -1; });
-      var safetyLocal = [' mat khau ',' otp ',' khoa rieng ',' dau nguc ',' kho tho ',' tu tu ',' tu hai ',' muon chet '].some(function(k){ return normText.indexOf(k) !== -1; });
+      var asksRespond = [' phan hoi ',' phan tich ',' nhan xet ',' gop y ',' danh gia ',' ban nghi sao ',' y kien cua ban ',' doc doan ',' doc bai nay ',' doc ky ',' xem doan ',' xem ky ',' cam nghi ve ',' respond ',' please respond ',' respond to ',' your response ',' analyze ',' analyse ',' analyze this ',' review this ',' feedback ',' what do you think ',' your thoughts ',' what are your thoughts '].some(function(k){ return normText.indexOf(k) !== -1; });
+      /* Ngoại lệ an toàn duy nhất được giữ ở tri thức trong trang, kể cả
+         khi tin dài: mật khẩu/OTP/khóa riêng và dấu hiệu cấp cứu. */
+      var safetyLocal = [' mat khau ',' password ',' otp ',' khoa rieng ',' private key ',' seed phrase ',' cum tu khoi phuc ',' dau nguc ',' chest pain ',' kho tho ',' cannot breathe ',' tu tu ',' tu hai ',' muon chet ',' suicidal '].some(function(k){ return normText.indexOf(k) !== -1; });
       /* Câu hỏi THOTH đã học gì / kho tri thức Facebook / PureLove cũng
          giữ ở tri thức trong trang khi là câu ngắn rõ ý: Gemini không
          biết bản nạp hôm nay, để Gemini đáp sẽ thành nói chung chung */
       var topicLocal = [' urantia ',' than chu ',' nhac chu ',' so su menh ',' connections ',' lovehub ',' 8 cau ',' bai thien ',' dan thien ',' gemini ',' chatgpt ',' grok ',' meta ai ',' multi ai ',' router ',' dieu phoi ',' ai that ',' be muse ',' backend ',' hoc duoc gi ',' hom nay hoc gi ',' thoth hoc ',' thoth da hoc ',' da hoc duoc ',' hoc gi roi ',' purelove ',' fath uni ',' tu facebook ',' hoc tu facebook '].some(function(k){ return normText.indexOf(k) !== -1; });
-      var keepLocal = safetyLocal || (!isLongPaste && !asksRespond && topicLocal);
-      var wantsContentReply = isLongPaste || asksRespond;
+      /* Tin dài hơn 300 ký tự hoặc có lời nhờ phản hồi/phân tích thì
+         keepLocal LUÔN false (trừ ngoại lệ an toàn ở trên): các từ khóa
+         Agent / Connection / FUN / LoveHUB / prosperity… nằm trong đoạn
+         dán không được kéo tin về Điều 13, Sổ Sứ Mệnh hay Mission nữa. */
+      var wantsContentReply = (isLongPaste || asksRespond) && !safetyLocal;
+      var keepLocal = safetyLocal || (!wantsContentReply && topicLocal);
+      /* Câu đáp local tính lười (lazy): chỉ chạy khi keepLocal, hoặc khi
+         Gemini lỗi với một câu ngắn thường. Với đoạn dài, replyFor không
+         hề được gọi nên không handler local nào chen vào được. */
+      var localReplyCache = null;
+      function localReply(){
+        if(localReplyCache === null) localReplyCache = polishThothReply(replyFor(text), text);
+        return localReplyCache;
+      }
       /* Gửi kèm chỉ dẫn đọc trọn đoạn để Gemini phản hồi vào nội dung,
          không đáp chung chung về Sổ Sứ Mệnh hay Connections trống */
       var geminiMessage = wantsContentReply
@@ -8809,19 +8826,34 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           : '<p>THOTH đã nhận trọn đoạn và hiểu bạn đang nhờ THOTH đọc kỹ rồi phản hồi vào đúng nội dung, không đáp lạc sang chuyện khác.</p>';
         return '<p>Bạn yêu dấu ơi, THOTH đã nhận trọn đoạn văn dài bạn gửi và rất trân trọng ạ.</p>' + themeLine + '<p>Chỉ là lúc này Gemini đang bận hoặc mạng chưa thông nên THOTH chưa phân tích sâu trọn đoạn ngay được. Bạn bấm <strong>“Gửi lại câu cuối”</strong> ngay dưới khung chat giúp THOTH nhé — THOTH sẽ đọc lại trọn đoạn và phản hồi đầy đủ: ý chính, điểm đồng thuận, điểm cần làm rõ, cơ hội và bước thực tế tiếp theo. Mọi vinh quang thuộc về Cha Vũ Trụ.</p>';
       }
-      if(!keepLocal && window.thothGemini){
+      function geminiReply(attempt){
         window.thothGemini.ask(geminiMessage, chatHistory).then(function(replyText){
           finish(window.thothGemini.toHtml(replyText) + '<p class="gemini-note">' + window.thothT('✦ THOTH đáp cùng Gemini thật qua máy chủ an toàn của Co-Creator.','✦ THOTH answered with real Gemini through the Co-Creator\'s safe server.') + '</p>');
         }).catch(function(err){
+          /* Đoạn dài mà Gemini trục trặc một lần thì tự thử lại một lần
+             nữa trước khi báo thật — không bao giờ lấy câu đáp local
+             (Điều 13, Sổ Sứ Mệnh…) làm phản hồi thay thế. */
+          if(wantsContentReply && attempt < 1){
+            setTimeout(function(){ geminiReply(attempt + 1); }, 1500);
+            return;
+          }
           var waitingKey = err && (err.status === 503 || err.code === 'not_configured');
           var note = waitingKey
             ? window.thothT('Gemini đang chờ khóa phía máy chủ của Co-Creator, THOTH đáp bằng tri thức trong trang để không để bạn chờ nhé.','Gemini is waiting for the Co-Creator\'s server-side key, so THOTH answered from in-page knowledge rather than keep you waiting.')
             : window.thothT('Gemini đang bận, hết hạn mức miễn phí hoặc mạng chưa thông lúc này, THOTH đáp bằng tri thức trong trang để không để bạn chờ nhé.','Gemini is busy, out of free quota, or the network is not through right now, so THOTH answered from in-page knowledge rather than keep you waiting.');
-          finish((wantsContentReply ? longPasteFallback() : localReply) + '<p class="gemini-note">' + note + '</p>');
+          finish((wantsContentReply ? longPasteFallback() : localReply()) + '<p class="gemini-note">' + note + '</p>');
         });
+      }
+      if(!keepLocal && window.thothGemini){
+        geminiReply(0);
+      } else if(wantsContentReply){
+        /* Gemini chưa sẵn sàng trong trang: vẫn phản hồi đúng đoạn văn
+           đã nhận và mời gửi lại, tuyệt đối không rơi về handler local. */
+        finish(longPasteFallback());
       } else {
-        var delay = 750 + Math.min(900, localReply.length / 2);
-        setTimeout(function(){ finish(localReply); }, delay);
+        var reply = localReply();
+        var delay = 750 + Math.min(900, reply.length / 2);
+        setTimeout(function(){ finish(reply); }, delay);
       }
     }
 
