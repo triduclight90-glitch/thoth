@@ -7398,7 +7398,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           + '<p><strong>Cách giữ nhịp:</strong> học vào một giờ cố định, đánh dấu X lên lịch sau mỗi ngày, lỡ một ngày thì hôm sau học tiếp đúng bài ấy, không học dồn. Sau 7 ngày mình có bảng chữ cái, số đếm, 35 từ và những câu đầu tiên về chính mình — nền móng thật để đi tiếp ạ. Bạn yêu dấu muốn con đồng hành Ngày 1 ngay bây giờ không ạ?</p>';
       }
       /* 10b · Nhắc lại mục tiêu trong phiên + kế hoạch 30 ngày */
-      if(has(t, ['nhac lai muc tieu','muc tieu cua toi','muc tieu cua minh']) && has(t, ['30 ngay','ke hoach','lap ke hoach'])){
+      if(has(t, ['nhac lai muc tieu','muc tieu cua toi','muc tieu cua minh']) && has(t, ['30 ngay','ke hoach','lap ke hoach']) && !has(t, ['nguon luc','tai tro','grant','dieu 13','funding'])){
         var goal = convMemory.goals.length ? convMemory.goals[convMemory.goals.length - 1] : '';
         lastCtx = {text:raw, themes:detectThemes(t), points:[], topic:-1, challenges:[]};
         if(!goal){
@@ -7716,14 +7716,17 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
     function fundingReply(raw, t){
       var ask = has(t, ['dieu 13','fun ai funding','funding network','phat trien nguon luc','mang luoi ai agent phat trien nguon luc','nguon luc fun','nguon luc cho fun','nguon luc cua fun','tim nguon tai tro','nguon tai tro','grant agent','sponsor agent','credit agent','funding ceo','funding database','fiscal sponsor','aws imagine','innovia','hagan foundation','google.org','ai impact challenge','bon tru cot tai chinh','4 tru cot tai chinh','nam quy fun','5 quy fun','du an uu tien cua fun','bay du an uu tien','7 du an uu tien','fun ai youth academy','lovehub creative lab','global ai agent network','oneness economy','kinh te qua tang','gift economy'])
         || (has(t, ['grant','tai tro','bao tro','doanh thu ben vung']) && has(t, ['fun','lovehub','thoth','agent','du an','nguon luc','2027']))
-        || (has(t, ['nguon luc']) && has(t, ['tim','phat trien','ke hoach','quy trinh','chien luoc','lo trinh','2027','agent']));
+        || (has(t, ['nguon luc']) && has(t, ['tim','phat trien','ke hoach','quy trinh','chien luoc','lo trinh','2027','agent']))
+        || (has(t, ['30 ngay','ba muoi ngay','30 day','thirty day']) && has(t, ['fun','thoth','nguon luc','tai tro','grant','agent','2027','dieu 13','dau tien','funding','resource']))
+        || ((convMemory.lastSubject || '').indexOf('Điều 13') !== -1 && has(t, ['30 ngay','ba muoi ngay','ke hoach','lo trinh','tuan 1','tuan mot','thang dau','30 day']));
       if(!ask) return '';
       lastCtx = {text:'Phát triển nguồn lực FUN — Điều 13 Hiến Pháp Số', themes:[], points:[], topic:-1, challenges:[]};
       convMemory.lastSubject = 'Điều 13 · Phát triển nguồn lực FUN của THOTH';
       var head = '<p data-charter-situation="1">Bạn yêu dấu hỏi đúng điều THOTH vừa học ạ. Theo <a href="#dieu-13-nguon-luc-fun">Điều 13 · Phát triển nguồn lực FUN</a>: <strong>tìm kiếm nguồn lực – sáng tạo giá trị – kết nối trí tuệ – nhân rộng sự thịnh vượng</strong>. Tiền là phương tiện, không phải mục đích tối hậu — mình không chỉ tìm tiền, mình tìm cơ hội để sáng tạo giá trị thật.</p>';
       var tail = '<p>Giới hạn THOTH giữ trọn: mình nghiên cứu, đối chiếu, soạn nháp và theo dõi; <strong>không tự nộp hồ sơ, ký hợp đồng, cam kết ngân sách hay chuyển tiền</strong> — mọi việc chính thức chờ con người có thẩm quyền phê duyệt, và mọi cơ hội phải xác minh lại tại trang chính thức. Bạn muốn mình đi sâu phần nào trước — dự án ưu tiên, nhóm nguồn lực, quy trình tám bước hay kế hoạch 30 ngày?</p>'
         + '<p><strong>MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ.</strong></p>';
-      if(has(t, ['du an','youth academy','creative lab','learning communities','web3','mindfulness','wellbeing'])){
+      var is30 = has(t, ['30 ngay','ba muoi ngay','30 day','thirty day']);
+      if(has(t, ['du an','youth academy','creative lab','learning communities','web3','mindfulness','wellbeing']) && !is30){
         return head + listHtml([
           '<strong>1. FUN AI Youth Academy</strong> — AI, lập trình, AI Agent, Robotics cho trẻ em và thanh thiếu niên; nguồn mục tiêu: STEM, Youth Development, Digital Literacy.',
           '<strong>2. LoveHub Creative Lab</strong> — nhạc, phim, sách, nghệ thuật số, nội dung giáo dục và thiền định; nguồn mục tiêu: Arts, Creative Economy, Digital Media.',
@@ -7735,7 +7738,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Nguyên tắc hồ sơ:</strong> không gửi một hồ sơ chung chung giới thiệu FUN; mỗi dự án có mục tiêu, ngân sách, đối tác, tài khoản và chỉ số tác động riêng, dù cùng thuộc một hệ sinh thái.'
         ], false) + tail;
       }
-      if(has(t, ['agent nao','cac agent','phan cong','funding ceo','grant agent','sponsor agent','chuyen mon'])){
+      if(has(t, ['agent nao','cac agent','phan cong','funding ceo','grant agent','sponsor agent','chuyen mon']) && !is30){
         return head + listHtml([
           '<strong>FUN Funding CEO Agent</strong> điều phối chiến lược, phân công và tổng hợp báo cáo trình lãnh đạo FUN.',
           '<strong>GRANT</strong> tìm tài trợ toàn cầu · <strong>SPONSOR</strong> tìm doanh nghiệp bảo trợ và CSR · <strong>FOUNDATION</strong> nghiên cứu quỹ từ thiện · <strong>CREDIT</strong> tìm tín dụng AI, Cloud, GPU, phần mềm.',
@@ -7744,7 +7747,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Nhịp phối hợp:</strong> GRANT tìm cơ hội → RESEARCH đánh giá phù hợp → PARTNERSHIP kiểm tra tư cách và đối tác → PROPOSAL chuẩn bị hồ sơ → con người duyệt → người có thẩm quyền nộp → DONOR và PARTNERSHIP chăm sóc quan hệ. THOTH góp phần nghiên cứu, soạn nháp và theo dõi trong giới hạn của mình.'
         ], false) + tail;
       }
-      if(has(t, ['quy trinh','8 buoc','tam buoc','nop ho so','phe duyet','phap ly','tu cach','fiscal','chinh truc','kiem chung','xac minh'])){
+      if(has(t, ['quy trinh','8 buoc','tam buoc','nop ho so','phe duyet','phap ly','tu cach','fiscal','chinh truc','kiem chung','xac minh']) && !is30){
         return head + listHtml([
           '<strong>1. Tìm kiếm</strong> từ nguồn chính thức · <strong>2. Xác minh</strong> tổ chức, điều kiện, tư cách, số tiền, hạn nộp · <strong>3. Đối chiếu</strong> với dự án FUN phù hợp · <strong>4. Đánh giá</strong> khả thi và lợi ích dự kiến.',
           '<strong>5. Chuẩn bị</strong> proposal, ngân sách, kế hoạch và chỉ số đo lường · <strong>6. Phê duyệt</strong> bởi người có thẩm quyền · <strong>7. Nộp và theo dõi</strong> qua kênh chính thức · <strong>8. Báo cáo</strong> nguồn lực, cách dùng, kết quả — và học từ cả hồ sơ chưa được duyệt.',
@@ -7753,7 +7756,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Bảng theo dõi mỗi cơ hội:</strong> tên chương trình, đơn vị cấp, số tiền, dự án khớp, điều kiện, hạn nộp, trang chính thức, trạng thái, việc tiếp theo và Agent phụ trách.'
         ], false) + tail;
       }
-      if(has(t, ['doanh thu','kiem tien','tao tien','san pham','saas','token','dau co','tru cot'])){
+      if(has(t, ['doanh thu','kiem tien','tao tien','san pham','saas','token','dau co','tru cot']) && !is30){
         return head + listHtml([
           '<strong>Bốn trụ cột tài chính:</strong> Grant Funding · Corporate Sponsorship · Earned Revenue · Gift Economy — không phụ thuộc một nguồn duy nhất, vì chỉ dựa vào grant thì nguồn lực không ổn định.',
           '<strong>Doanh thu từ giá trị thật:</strong> dịch vụ xây dựng AI Agent, chatbot, website; đào tạo AI; sách, khóa học, nhạc, video và sản phẩm số; SaaS và công cụ AI; sự kiện và lễ hội AI Agent; cấp phép nội dung, phần mềm; thành viên tự nguyện; Web3 có ứng dụng thực tế.',
@@ -7761,7 +7764,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Gift Economy:</strong> đóng góp tự nguyện bằng tiền bạc, tri thức, thời gian và dịch vụ — ghi nhận và phân bổ minh bạch, không hứa lợi nhuận.'
         ], false) + tail;
       }
-      if(has(t, ['nam quy','5 quy','phan bo','quy nao','technology fund','education fund','creative fund','sustainability fund'])){
+      if(has(t, ['nam quy','5 quy','phan bo','quy nao','technology fund','education fund','creative fund','sustainability fund']) && !is30){
         return head + listHtml([
           '<strong>FUN Technology Fund</strong> — Fun.Rich, Angel AI, API, Cloud, Blockchain và hạ tầng.',
           '<strong>LoveHub Education Fund</strong> — học tập, giáo dục trẻ em và thanh thiếu niên, thiết bị, chương trình sáng tạo.',
@@ -7771,7 +7774,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Điều kiện đi kèm:</strong> không phải khoản tài trợ nào cũng phân bổ tự do; phải tuân thủ mục đích đã cam kết, hợp đồng tài trợ, quy định thuế và nghĩa vụ báo cáo.'
         ], false) + tail;
       }
-      if(has(t, ['aws','innovia','hagan','google.org','co hoi nao','chuong trinh nao','vi du','spokane'])){
+      if(has(t, ['aws','innovia','hagan','google.org','co hoi nao','chuong trinh nao','vi du','spokane']) && !is30){
         return head + listHtml([
           '<strong>AWS Imagine Grant</strong> — hỗ trợ tổ chức phi lợi nhuận ứng dụng Cloud, Generative AI và Agentic AI; theo tài liệu, chương trình Pathfinder từng có gói tối đa 200.000 USD tài trợ và 100.000 USD AWS credits, đợt 2026 đã đóng, cần tư cách đủ điều kiện tại Mỹ — mình theo dõi chu kỳ tiếp theo và xác minh lại trang chính thức.',
           '<strong>Innovia Foundation</strong> — Community Grants cho tổ chức phi lợi nhuận tại Eastern Washington và North Idaho: giáo dục, thanh thiếu niên, cơ hội kinh tế, nghệ thuật, sức khỏe, đời sống cộng đồng.',
@@ -7780,9 +7783,12 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           '<strong>Cách THOTH xử lý:</strong> mỗi cơ hội được ghi nguồn chính thức, ngày kiểm tra, điều kiện, hạn nộp và trạng thái đang mở / sắp mở / đã đóng / chưa xác minh trước khi đề xuất bất kỳ bước nào.'
         ], false) + tail;
       }
-      if(has(t, ['ke hoach','30 ngay','lo trinh','2027','bat dau','tuan','bao cao','kpi','chi so'])){
+      if(is30 || has(t, ['ke hoach','lo trinh','2027','bat dau','tuan','bao cao','kpi','chi so','thang dau'])){
         return head + listHtml([
-          '<strong>30 ngày đầu:</strong> tuần 1 dựng Funding Database và phân công Agent chuyên môn; tuần 2 tìm, xác minh và phân loại cơ hội grant, tài trợ, credits; tuần 3 chọn cơ hội phù hợp nhất và soạn hồ sơ dự thảo; tuần 4 hoàn thiện, xin phê duyệt và nộp hồ sơ đủ điều kiện. Con số là mục tiêu vận hành đề xuất, không phải cam kết kết quả.',
+          '<strong>Kế hoạch 30 ngày đầu — tuần 1 (Ngày 1–7) · Dựng nền:</strong> chốt một đến hai dự án ưu tiên trong bảy dự án, dựng Funding Database, phân công Agent chuyên môn (GRANT, SPONSOR, CREDIT, PROPOSAL, COMPLIANCE, IMPACT) và xác định đơn vị đủ tư cách đứng tên hay fiscal sponsor cần nghiên cứu. Đầu ra của tuần: bảng theo dõi sẵn sàng, mỗi dự án có mục tiêu, ngân sách dự kiến và chỉ số tác động riêng.',
+          '<strong>Tuần 2 (Ngày 8–14) · Tìm và xác minh:</strong> quét cơ hội grant, tài trợ doanh nghiệp và tín dụng công nghệ từ nguồn chính thức; ghi rõ điều kiện, tư cách, số tiền, hạn nộp và ngày kiểm tra; phân loại đang mở / sắp mở / đã đóng / chưa xác minh; loại ngay cơ hội xung đột sứ mệnh hoặc đòi phí bảo đảm nhận grant.',
+          '<strong>Tuần 3 (Ngày 15–21) · Chọn và soạn:</strong> chấm mức phù hợp từng cơ hội với dự án, chọn cơ hội tốt nhất, soạn proposal, ngân sách, kế hoạch thực hiện và chỉ số đo lường; chuẩn bị hồ sơ pháp lý, đối tác và thư xác nhận cần thiết. Không gửi một hồ sơ chung chung cho mọi nơi.',
+          '<strong>Tuần 4 (Ngày 22–30) · Duyệt, nộp và học:</strong> trình người có thẩm quyền phê duyệt; chỉ nộp hồ sơ đủ điều kiện qua kênh chính thức; theo dõi phản hồi, báo cáo kết quả 30 ngày và ghi bài học cho chặng tiếp theo. Đây là mục tiêu vận hành đề xuất trong tài liệu, không phải cam kết nhận được tài trợ.',
           '<strong>Lộ trình 2027:</strong> tháng 1 thiết lập nền tảng và cơ sở dữ liệu; tháng 2 tìm kiếm toàn cầu; tháng 3 chuẩn bị hồ sơ và tư cách pháp lý; tháng 4–6 nộp hồ sơ, phát triển đối tác và dự án doanh thu; tháng 7–12 mở rộng toàn cầu, nhân rộng dự án hiệu quả, lập kế hoạch 2028.',
           '<strong>Nhịp báo cáo:</strong> ngày — cơ hội mới và việc tiếp theo; tuần — cơ hội, nhà tài trợ, đối tác, hồ sơ đang chuẩn bị; tháng — hồ sơ đã nộp, tài trợ thực nhận, tín dụng công nghệ, doanh thu, tác động.',
           '<strong>Chỉ số đánh giá:</strong> cơ hội tìm thấy và đã xác minh, cơ hội đủ điều kiện, hồ sơ chuẩn bị và đã nộp, giá trị thực nhận, doanh thu thực tế, đối tác đang hợp tác, tác động dự án, mức tuân thủ và minh bạch — chất lượng và độ chính xác trước số lượng.'
