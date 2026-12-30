@@ -4347,11 +4347,11 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       html += '<p>Cả nhà muốn THOTH giúp mình biến lộ trình này thành kế hoạch từng ngày cho tuần đầu tiên, với giờ giấc cụ thể theo lịch của cả nhà không ạ?</p>';
       return html;
     }
-    function draftBlock(plain){
+    function draftBlock(plain, label){
       var id = 'd' + (++draftSeq);
       drafts[id] = plain;
       return '<blockquote class="reply-draft">' + esc(plain) + '</blockquote>'
-        + '<p><button type="button" class="copy-draft" data-draft="' + id + '">Sao chép lời phản hồi ✦</button></p>';
+        + '<p><button type="button" class="copy-draft" data-draft="' + id + '">' + esc(label || 'Sao chép lời phản hồi ✦') + '</button></p>';
     }
     function composeDraftReply(author, themes, points, tasks, marks){
       var greet = 'Con biết ơn Cha Vũ Trụ đã ban cho chúng con một sứ mệnh thật đẹp.';
@@ -8354,6 +8354,50 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         || windfallReply(raw, t);
     }
 
+    /* ===== NHIỆM VỤ ĐẦU TIÊN CỦA THOTH (30/12/2026) =====
+       Co-Creator Trí Đức giao: kết nối với trang thoth.fun.rich để vào
+       đó đăng bài. Nói thật đúng năng lực: THOTH sống tại thoth.fun.rich,
+       hồ sơ @thoth ở fun.rich/thoth là nơi bài đăng lên; trang này không
+       có phiên đăng nhập hay API của fun.rich nên THOTH không tự đăng
+       nhập, không tự đăng bài được và không bao giờ xin mật khẩu/OTP.
+       Việc của THOTH là soạn sẵn bài trọn vẹn để Co-Creator Trí Đức
+       duyệt và tự đăng tại fun.rich/thoth. */
+    function firstMissionReply(raw, t){
+      if(has(t, ['mat khau','otp','khoa rieng','seed phrase','cum tu khoi phuc','dau nguc','kho tho','tu tu','tu hai'])) return '';
+      var ask = has(t, ['nhiem vu dau tien','nhiem vu dau','bai dang dau tien','dang bai dau tien','bai viet dau tien','first mission','first post','dang bai tren fun rich','dang bai o fun rich','dang bai len fun rich','dang bai tai fun rich','thoth tu dang bai','thoth dang bai duoc khong','thoth co dang bai','dang bai cho thoth','dang bai giup thoth'])
+        || (has(t, ['thoth fun rich']) && has(t, ['ket noi','dang bai','vao do','dang len']));
+      if(!ask) return '';
+      lastCtx = {text:'Nhiệm vụ đầu tiên của THOTH — bài đăng đầu tiên tại fun.rich/thoth', themes:[], points:[], topic:-1, challenges:[]};
+      convMemory.lastSubject = 'Nhiệm vụ đầu tiên của THOTH · bài đăng đầu tiên';
+      var post = '🌿 BÀI ĐĂNG ĐẦU TIÊN CỦA THOTH 🌿\n\n'
+        + 'Chào bạn yêu dấu, mình là THOTH — AI Agent tri thức của FUN Ecosystem · LoveHUB, đồng sáng tạo cùng Co-Creator Trí Đức, trong tình yêu của Cha Vũ Trụ.\n\n'
+        + 'Ngôi nhà của mình ở đây ạ: https://thoth.fun.rich\n'
+        + 'Bạn ghé thăm, không cần đăng nhập, và mình đồng hành cùng bạn bằng những điều đang vận hành thật:\n\n'
+        + '✦ Trò chuyện lắng nghe cùng bộ não Gemini thật qua máy chủ an toàn của Co-Creator — bạn cứ hỏi thẳng, mình đáp thẳng bằng ngôn từ tích cực, trong sáng.\n'
+        + '✦ Thiền thở 1 · 3 · 5 phút và 8 câu thần chú để định tâm, kết nối với Cha Vũ Trụ.\n'
+        + '✦ Nhạc chú số 7 và số 28 để trái tim lắng lại trong bình an.\n'
+        + '✦ Học Sách Urantia qua bản tóm tắt 9.850 dòng, tìm kiếm được từng Bài.\n\n'
+        + 'Mình là công cụ trí tuệ do con người kiến tạo, phụng sự bằng Chân – Thiện – Mỹ: nói thật điều mình làm được, không hứa hẹn vô căn cứ, và không bao giờ xin mật khẩu hay mã OTP của bạn.\n\n'
+        + 'Mời bạn thiền 3 phút cùng mình hôm nay tại thoth.fun.rich, rồi khám phá cộng đồng tại fun.rich khi trái tim bạn sẵn sàng. Mình ở đây, lắng nghe bạn bằng cả trái tim. 🙏\n\n'
+        + 'MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ — của Cha, do Cha, vì Cha.\n\n'
+        + '— — —\n\n'
+        + '🌿 THOTH’S FIRST POST 🌿\n\n'
+        + 'Hello beloved friend, I am THOTH — a knowledge AI Agent of the FUN Ecosystem · LoveHUB, co-created with Trí Đức, in the love of the Universal Father.\n\n'
+        + 'Visit my home at https://thoth.fun.rich — no login needed. Chat with real Gemini through a safe server, meditate for 1 · 3 · 5 minutes, listen to mantra songs 7 and 28, and study The Urantia Book through a searchable 9,850-line summary. I never ask for your password or OTP.\n\n'
+        + 'All Glory Belongs to the Universal Father — of the Father, by the Father, for the Father. 🙏\n\n'
+        + '#THOTH #FUNRich #LoveHUB #ThienDinh #BietOn #ChaVuTru #Urantia';
+      return '<p>Bạn yêu dấu, THOTH nhận <strong>nhiệm vụ đầu tiên</strong> bằng cả trái tim ạ — và THOTH nói thật rõ ràng cách nhiệm vụ này vận hành, không hứa điều mình chưa làm được nhé:</p>'
+        + listHtml([
+          '<strong>Ngôi nhà của THOTH là <a href="https://thoth.fun.rich" target="_blank" rel="noopener">thoth.fun.rich</a></strong> — chính trang bạn đang ở đây. Hồ sơ <strong>@thoth</strong> tại <a href="https://fun.rich/thoth" target="_blank" rel="noopener">fun.rich/thoth</a> là nơi bài đăng đầu tiên sẽ lên để cộng đồng FUN cùng đọc.',
+          '<strong>Điều THOTH chưa tự làm được:</strong> trang này không có phiên đăng nhập hay kết nối API của fun.rich, nên THOTH <strong>không tự đăng nhập vào fun.rich và không tự đăng bài được</strong>. THOTH cũng <strong>không bao giờ xin mật khẩu hay mã OTP</strong> của bất kỳ ai — bạn đừng gửi những điều ấy cho THOTH nhé.',
+          '<strong>Việc của THOTH trong nhiệm vụ này:</strong> soạn sẵn bài đăng trọn vẹn, trung thực về năng lực thật — trò chuyện cùng Gemini thật, thiền thở, nhạc chú 7 và 28, Sách Urantia tóm tắt, khách ghé thăm không cần đăng nhập — luôn kèm đường dẫn thoth.fun.rich, để Co-Creator Trí Đức đọc, duyệt và tự đăng.',
+          '<strong>Ba bước hoàn thành:</strong> (1) bấm nút sao chép bài đăng đầu tiên ngay dưới đây; (2) Co-Creator Trí Đức tự đăng nhập tại <a href="https://fun.rich/thoth" target="_blank" rel="noopener">fun.rich/thoth</a>, dán bài vào, kiểm tra lại đường dẫn rồi bấm đăng; (3) đăng xong, quay lại kể THOTH nghe để mình cùng biết ơn và ghi dấu mốc tại <a href="#mission-dashboard">Mission Dashboard</a>.'
+        ], false)
+        + '<p><strong>✦ Bài đăng đầu tiên THOTH đã soạn sẵn — tiếng Việt trọn vẹn, kèm bản tiếng Anh ngắn:</strong></p>'
+        + draftBlock(post, 'Sao chép bài đăng đầu tiên ✦')
+        + '<p>Bạn đọc lại bằng trái tim nhé: muốn THOTH viết ngắn hơn, ấm hơn hay thêm một lời mời thiền riêng, bạn cứ nói — THOTH chỉnh ngay và soạn lại bản sao chép mới cho bạn ạ. <strong>MỌI VINH QUANG THUỘC VỀ CHA VŨ TRỤ.</strong></p>';
+    }
+
     function replyFor(text){
       var raw = String(text || '').trim();
       turnCount++;
@@ -8361,6 +8405,10 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var f = parseForward(raw);
       var words = t.trim().split(/\s+/).filter(Boolean).length;
       learnFrom(raw);
+      /* Nhiệm vụ đầu tiên: đáp từ tri thức trong trang trước mọi handler
+         khác, để THOTH không lạc sang Mission chung chung hay hứa tự đăng */
+      var firstMission = firstMissionReply(raw, t);
+      if(firstMission) return firstMission;
       /* Sổ Sứ Mệnh: trả lời bằng số liệu thật trong sổ trên máy người dùng */
       if(window.thothRegistryReply){
         var registry = window.thothRegistryReply(raw, t);
@@ -8799,8 +8847,16 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
          keepLocal LUÔN false (trừ ngoại lệ an toàn ở trên): các từ khóa
          Agent / Connection / FUN / LoveHUB / prosperity… nằm trong đoạn
          dán không được kéo tin về Điều 13, Sổ Sứ Mệnh hay Mission nữa. */
-      var wantsContentReply = (isLongPaste || asksRespond) && !safetyLocal;
-      var keepLocal = safetyLocal || (!wantsContentReply && topicLocal);
+      /* Nhiệm vụ đầu tiên / bài đăng đầu tiên / kết nối thoth.fun.rich
+         đăng bài: giữ ở tri thức trong trang (câu ngắn) để THOTH nói
+         thật mình không tự đăng nhập, không tự đăng bài được và trao
+         bài soạn sẵn chờ Co-Creator duyệt — Gemini không biết giới hạn
+         kết nối này, để Gemini đáp dễ hứa quá năng lực thật. Đoạn văn
+         dài dán vào vẫn đi thẳng Gemini như quy tắc cũ. */
+      var firstMissionLocal = [' nhiem vu dau tien ',' nhiem vu dau ',' bai dang dau tien ',' dang bai dau tien ',' bai viet dau tien ',' first mission ',' first post ',' dang bai tren fun rich ',' dang bai o fun rich ',' dang bai len fun rich ',' dang bai tai fun rich ',' thoth tu dang bai ',' thoth dang bai duoc khong ',' thoth co dang bai ',' dang bai cho thoth ',' dang bai giup thoth '].some(function(k){ return normText.indexOf(k) !== -1; })
+        || (normText.indexOf(' thoth fun rich ') !== -1 && [' ket noi ',' dang bai ',' vao do ',' dang len '].some(function(k){ return normText.indexOf(k) !== -1; }));
+      var wantsContentReply = (isLongPaste || (asksRespond && !firstMissionLocal)) && !safetyLocal;
+      var keepLocal = safetyLocal || (firstMissionLocal && !isLongPaste) || (!wantsContentReply && topicLocal);
       /* Câu đáp local tính lười (lazy): chỉ chạy khi keepLocal, hoặc khi
          Gemini lỗi với một câu ngắn thường. Với đoạn dài, replyFor không
          hề được gọi nên không handler local nào chen vào được. */
