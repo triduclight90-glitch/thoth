@@ -1449,6 +1449,15 @@
   .msg-followups{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:13px;border-top:1px dashed rgba(201,162,39,.4)}
   .msg-followups button,.msg-followups a{display:inline-flex;align-items:center;text-decoration:none;min-height:38px;padding:7px 14px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;color:#2c4a73;border:1px solid var(--line-soft);background:#f4faff}
   .msg-followups button:hover,.msg-followups a:hover{border-color:#e9c04a;color:#5c4300}
+  /* Sao chép / Chia sẻ dưới mỗi câu trả lời THOTH: nhỏ, trang nhã, chạm dễ trên điện thoại */
+  .msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .msg-actions button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;color:#0b5f55;border:1px solid rgba(62,198,184,.55);background:#eafffa;transition:border-color .2s ease,background .2s ease}
+  .msg-actions button[data-share-reply]{color:#5c4300;border-color:rgba(201,162,39,.55);background:linear-gradient(180deg,#fff8e1,#fdeec0)}
+  .msg-actions button:hover{border-color:#e9c04a}
+  .msg-actions button:active{transform:scale(.97)}
+  .msg-actions button:focus-visible{outline:3px solid rgba(62,198,184,.55);outline-offset:2px}
+  @media(max-width:560px){.msg-actions button{min-height:44px;padding:9px 18px;font-size:14px}}
+  @media (prefers-reduced-motion: reduce){.msg-actions button{transition:none}.msg-actions button:active{transform:none}}
   @media(max-width:900px){.angel-quick{grid-template-columns:1fr 1fr}}
   @media(max-width:760px){
     .angel-flow{grid-template-columns:1fr;gap:6px}
@@ -1469,6 +1478,8 @@
   html[data-theme="dark"] .chat-modes button{color:#5fe0d0;background:rgba(16,32,54,.92)}
   html[data-theme="dark"] .chat-modes button[aria-pressed="true"]{color:#5c4300;background:linear-gradient(180deg,#ffeec0,#f6d67c)}
   html[data-theme="dark"] .msg-followups button,html[data-theme="dark"] .msg-followups a{color:#d7e5f7;background:rgba(16,32,54,.9)}
+  html[data-theme="dark"] .msg-actions button{color:#5fe0d0;background:rgba(9,38,34,.92)}
+  html[data-theme="dark"] .msg-actions button[data-share-reply]{color:#f3d98b;background:rgba(42,36,16,.92)}
 
   /* Trang nhã, gọn gàng: khoảng thở đều, ít lớp trang trí */
   section{margin-top:56px}
@@ -8727,9 +8738,54 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       bubble.appendChild(p);
       scrollLog();
     }
+    /* Sao chép / Chia sẻ từng câu trả lời: thấy hay là lan tỏa được ngay.
+       Link luôn là thoth.fun.rich cố định, không đọc địa chỉ trang hiện tại. */
+    var THOTH_URL = 'https://thoth.fun.rich';
+    function replyPlainText(bubble){
+      var clone = bubble.cloneNode(true);
+      clone.querySelectorAll('.msg-actions,.msg-followups,.mode-note,.gemini-note,button').forEach(function(x){ x.remove(); });
+      return clone.innerText.replace(/\n{3,}/g, '\n\n').trim();
+    }
+    function copyReplyText(text, btn, doneLabel){
+      var oldLabel = btn.textContent;
+      function done(){
+        btn.textContent = doneLabel;
+        setTimeout(function(){ btn.textContent = oldLabel; }, 2400);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(err){}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else fallback();
+    }
+    function addReplyActions(bubble){
+      if(!bubble || bubble.querySelector('.msg-actions')) return;
+      var actions = document.createElement('div');
+      actions.className = 'msg-actions';
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.setAttribute('data-copy-reply', '1');
+      copyBtn.setAttribute('aria-label', window.thothT('Sao chép câu trả lời này kèm link thoth.fun.rich', 'Copy this reply with the thoth.fun.rich link'));
+      copyBtn.textContent = '⧉ ' + window.thothT('Sao chép', 'Copy');
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.setAttribute('data-share-reply', '1');
+      shareBtn.setAttribute('aria-label', window.thothT('Chia sẻ câu trả lời này', 'Share this reply'));
+      shareBtn.textContent = '↗ ' + window.thothT('Chia sẻ', 'Share');
+      actions.appendChild(copyBtn);
+      actions.appendChild(shareBtn);
+      bubble.appendChild(actions);
+    }
     function addThoth(html){
       var bubble = addRow('thoth');
       bubble.innerHTML = html;
+      addReplyActions(bubble);
       scrollLog();
     }
     var busy = false;
@@ -8791,7 +8847,6 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
          ['Khám phá fun.rich', '', 'https://fun.rich'],
          ['Tìm hiểu LoveHUB', 'LoveHUB là gì, THOTH giới thiệu cho mình nhé', ''],
          ['Nghe THOTH đọc', '', 'speak'],
-         ['Sao chép câu trả lời', '', ''],
          ['Hữu ích ✓', '', 'feedback-good'],
          ['Chưa đúng — góp ý', '', 'feedback-fix']].forEach(function(pair){
           var b;
@@ -8805,11 +8860,11 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
             if(pair[2] === 'speak') b.setAttribute('data-speak-answer', '1');
             else if(pair[2] && pair[2].indexOf('feedback-') === 0) b.setAttribute('data-feedback', pair[2]);
             else if(pair[1]) b.setAttribute('data-ask', pair[1]);
-            else b.setAttribute('data-copy-answer', '1');
           }
           b.textContent = pair[0];
           fu.appendChild(b);
         });
+        addReplyActions(bubble);
         bubble.appendChild(fu);
         scrollLog();
         busy = false;
@@ -8951,19 +9006,32 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         window.speechSynthesis.speak(utter);
         return;
       }
-      var btn = e.target.closest('button[data-draft], button[data-copy-answer]');
-      if(!btn) return;
-      var plain;
-      if(btn.hasAttribute('data-copy-answer')){
-        var bubbleEl = btn.closest('.msg-bubble');
-        var clone = bubbleEl.cloneNode(true);
-        var fuEl = clone.querySelector('.msg-followups');
-        if(fuEl) fuEl.remove();
-        clone.querySelectorAll('button').forEach(function(x){ x.remove(); });
-        plain = clone.innerText.trim();
-      } else {
-        plain = drafts[btn.getAttribute('data-draft')] || '';
+      var copyReplyBtn = e.target.closest('button[data-copy-reply]');
+      if(copyReplyBtn){
+        var copyPlain = replyPlainText(copyReplyBtn.closest('.msg-bubble'));
+        copyReplyText(copyPlain + '\n\n— THOTH · ' + THOTH_URL, copyReplyBtn,
+          window.thothT('Đã sao chép ✦', 'Copied ✦'));
+        return;
       }
+      var shareReplyBtn = e.target.closest('button[data-share-reply]');
+      if(shareReplyBtn){
+        var sharePlain = replyPlainText(shareReplyBtn.closest('.msg-bubble'));
+        var excerpt = sharePlain.length > 280
+          ? sharePlain.slice(0, 280).replace(/\s+\S*$/, '') + '…'
+          : sharePlain;
+        function shareFallback(){
+          copyReplyText(sharePlain + '\n\n— THOTH · ' + THOTH_URL, shareReplyBtn,
+            window.thothT('Đã sao chép để chia sẻ ✦', 'Copied for sharing ✦'));
+        }
+        if(navigator.share){
+          navigator.share({title:'THOTH', text:excerpt, url:THOTH_URL})
+            .catch(function(err){ if(!err || err.name !== 'AbortError') shareFallback(); });
+        } else shareFallback();
+        return;
+      }
+      var btn = e.target.closest('button[data-draft]');
+      if(!btn) return;
+      var plain = drafts[btn.getAttribute('data-draft')] || '';
       var oldLabel = btn.textContent;
       function done(){ btn.textContent = window.thothT('Đã sao chép ✦','Copied ✦'); setTimeout(function(){ btn.textContent = oldLabel; }, 2200); }
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -9113,7 +9181,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         var holder = document.createElement('div');
         holder.innerHTML = window.thothGreetingHtml();
         var bubble = g1.closest('.msg-bubble');
-        if(bubble){ bubble.innerHTML = holder.innerHTML; }
+        if(bubble){ bubble.innerHTML = holder.innerHTML; addReplyActions(bubble); }
       }
       setChatStatus(window.thothT('THOTH đang ở đây, lắng nghe bạn yêu dấu','THOTH is here, listening to you, beloved friend'));
     });
