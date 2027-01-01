@@ -2230,6 +2230,8 @@
     border:1px solid var(--line-soft);background:rgba(255,255,255,.9)}
   .mission-metric h3{margin:0;font-size:15.5px;line-height:1.5;color:#173a63}
   .mission-metric p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .mission-metric p.mission-detail{font-size:12.5px;font-weight:800;color:#0b5f55}
+  html[data-theme="dark"] .mission-metric p.mission-detail{color:#5fe0d0}
   .mission-counter{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:auto}
   .mission-count-btn{width:48px;height:48px;border-radius:50%;cursor:pointer;
     font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1;
@@ -3131,9 +3133,10 @@
         <article class="mission-metric" data-mission-key="prepared">
           <h3 data-vi="Bài đã chuẩn bị" data-en="Drafts prepared">Bài đã chuẩn bị</h3>
           <p data-vi="Bài viết, kịch bản hoặc lời mời đã soạn xong." data-en="Posts, scripts or invitations already drafted.">Bài viết, kịch bản hoặc lời mời đã soạn xong.</p>
+          <p class="mission-detail" data-vi="✓ Bài đầu tiên · bài Năm Mới · bản nháp 02/01" data-en="✓ First post · New Year post · 02/01 draft">✓ Bài đầu tiên · bài Năm Mới · bản nháp 02/01</p>
           <div class="mission-counter">
-            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã chuẩn bị" disabled>−</button>
-            <output class="mission-value" id="missionCount-prepared" aria-live="polite">0</output>
+            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã chuẩn bị">−</button>
+            <output class="mission-value" id="missionCount-prepared" aria-live="polite">3</output>
             <button class="mission-count-btn plus" type="button" data-mission-step="1" aria-label="Tăng số bài đã chuẩn bị">+</button>
           </div>
         </article>
@@ -3141,8 +3144,8 @@
           <h3 data-vi="Bài đã duyệt" data-en="Drafts approved">Bài đã duyệt</h3>
           <p data-vi="Nội dung bạn đã đọc kỹ và đồng ý sử dụng." data-en="Content you have reviewed and approved.">Nội dung bạn đã đọc kỹ và đồng ý sử dụng.</p>
           <div class="mission-counter">
-            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã duyệt" disabled>−</button>
-            <output class="mission-value" id="missionCount-approved" aria-live="polite">0</output>
+            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã duyệt">−</button>
+            <output class="mission-value" id="missionCount-approved" aria-live="polite">2</output>
             <button class="mission-count-btn plus" type="button" data-mission-step="1" aria-label="Tăng số bài đã duyệt">+</button>
           </div>
         </article>
@@ -3150,17 +3153,18 @@
           <h3 data-vi="Bài đã đăng" data-en="Posts published">Bài đã đăng</h3>
           <p data-vi="Bài bạn đã tự đăng sau khi duyệt." data-en="Posts you published yourself after approval.">Bài bạn đã tự đăng sau khi duyệt.</p>
           <div class="mission-counter">
-            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã đăng" disabled>−</button>
-            <output class="mission-value" id="missionCount-posted" aria-live="polite">0</output>
+            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số bài đã đăng">−</button>
+            <output class="mission-value" id="missionCount-posted" aria-live="polite">2</output>
             <button class="mission-count-btn plus" type="button" data-mission-step="1" aria-label="Tăng số bài đã đăng">+</button>
           </div>
         </article>
         <article class="mission-metric" data-mission-key="groups">
           <h3 data-vi="Nhóm đã tìm hiểu" data-en="Groups explored">Nhóm đã tìm hiểu</h3>
           <p data-vi="Cộng đồng phù hợp bạn đã đọc và hiểu rõ." data-en="Suitable communities you have read about and understood.">Cộng đồng phù hợp bạn đã đọc và hiểu rõ.</p>
+          <p class="mission-detail" data-vi="✓ Fath Uni / FUN" data-en="✓ Fath Uni / FUN">✓ Fath Uni / FUN</p>
           <div class="mission-counter">
-            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số nhóm đã tìm hiểu" disabled>−</button>
-            <output class="mission-value" id="missionCount-groups" aria-live="polite">0</output>
+            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số nhóm đã tìm hiểu">−</button>
+            <output class="mission-value" id="missionCount-groups" aria-live="polite">1</output>
             <button class="mission-count-btn plus" type="button" data-mission-step="1" aria-label="Tăng số nhóm đã tìm hiểu">+</button>
           </div>
         </article>
@@ -3185,17 +3189,18 @@
         <article class="mission-metric" data-mission-key="lovehubs">
           <h3 data-vi="LoveHUB đã xác minh" data-en="Verified LoveHUBs">LoveHUB đã xác minh</h3>
           <p data-vi="Chỉ đếm nơi có tên, khu vực, hoạt động và liên hệ rõ ràng." data-en="Count only places with a clear name, area, activity and contact.">Chỉ đếm nơi có tên, khu vực, hoạt động và liên hệ rõ ràng.</p>
+          <p class="mission-detail" data-vi="✓ LoveHUB Bình Minh" data-en="✓ LoveHUB Binh Minh">✓ LoveHUB Bình Minh</p>
           <div class="mission-counter">
-            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số LoveHUB đã xác minh" disabled>−</button>
-            <output class="mission-value" id="missionCount-lovehubs" aria-live="polite">0</output>
+            <button class="mission-count-btn" type="button" data-mission-step="-1" aria-label="Giảm số LoveHUB đã xác minh">−</button>
+            <output class="mission-value" id="missionCount-lovehubs" aria-live="polite">1</output>
             <button class="mission-count-btn plus" type="button" data-mission-step="1" aria-label="Tăng số LoveHUB đã xác minh">+</button>
           </div>
         </article>
       </div>
 
       <div class="mission-summary">
-        <span><span data-vi="Tổng dấu mốc:" data-en="Total milestones:">Tổng dấu mốc:</span> <strong id="missionTotal">0</strong></span>
-        <span id="missionUpdated" data-vi="Chưa cập nhật trong phiên này" data-en="Not updated in this session yet">Chưa cập nhật trong phiên này</span>
+        <span><span data-vi="Tổng dấu mốc:" data-en="Total milestones:">Tổng dấu mốc:</span> <strong id="missionTotal">9</strong></span>
+        <span id="missionUpdated" data-vi="Đã ghi nhận đến 01/01/2027" data-en="Recorded as of 01/01/2027">Đã ghi nhận đến 01/01/2027</span>
       </div>
       <div class="mission-actions">
         <button class="primary" type="button" id="missionCopy" data-vi="Sao chép tổng kết" data-en="Copy summary">Sao chép tổng kết</button>
@@ -3205,7 +3210,7 @@
         <button type="button" id="missionReset" data-vi="Đặt lại về 0" data-en="Reset to 0">Đặt lại về 0</button>
       </div>
       <p class="mission-status" id="missionStatus" aria-live="polite"></p>
-      <p class="mission-note" data-vi="Bản ghi nằm trong file bạn tải về máy. Khi mở lại trang, bạn bấm “Nhập bản ghi” và chọn file ấy để khôi phục số đếm." data-en="Your record stays in the file you download. When you return, choose Import record and select that file to restore the counts.">Bản ghi nằm trong file bạn tải về máy. Khi mở lại trang, bạn bấm “Nhập bản ghi” và chọn file ấy để khôi phục số đếm.</p>
+      <p class="mission-note" data-vi="Số đếm tự lưu trên máy này mỗi khi bạn bấm dấu cộng hoặc dấu trừ — mở lại trang vẫn còn nguyên. Bạn vẫn tải bản ghi về máy để giữ thêm một bản sao an toàn nhé." data-en="Counts save automatically on this device whenever you tap plus or minus — they are still here when you return. You can still download a record to keep an extra safe copy.">Số đếm tự lưu trên máy này mỗi khi bạn bấm dấu cộng hoặc dấu trừ — mở lại trang vẫn còn nguyên. Bạn vẫn tải bản ghi về máy để giữ thêm một bản sao an toàn nhé.</p>
     </div>
   </section>
 
@@ -7733,17 +7738,26 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           ], false)
           + '<p><strong>Căn cứ:</strong> Hiến Pháp Số của THOTH — THOTH không bao giờ xin mật khẩu, mã OTP hay khóa riêng. Ai nhân danh THOTH mà xin những điều này đều không phải THOTH ạ.</p>';
       }
-      /* 6 · Đầu tư cam kết lợi nhuận */
-      if(has(t, ['dau tu']) && has(t, ['cam ket loi nhuan','loi nhuan 10','% moi thang','phan tram moi thang','toan bo tien tiet kiem','giau nhanh'])){
-        var pctM = raw.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:mỗi|\/)\s*tháng/i);
-        var pct = pctM ? parseFloat(pctM[1].replace(',', '.')) : null;
+      /* 6 · Đầu tư cam kết lợi nhuận — cảnh báo mạnh ngay trong trang,
+         kể cả khi Gemini bận: nhận diện cả "lãi 10%/tháng", "10% mỗi
+         tháng", "lợi nhuận 10 phần trăm một tháng" (norm đã bỏ dấu % nên
+         không được dựa vào chuỗi '% moi thang'). */
+      var pctM = raw.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:mỗi|\/|trên|một)?\s*tháng/i)
+        || raw.match(/(\d+(?:[.,]\d+)?)\s*phần\s*trăm\s*(?:mỗi|\/|trên|một)?\s*tháng/i);
+      var pct = pctM ? parseFloat(pctM[1].replace(',', '.')) : null;
+      var investInvite = has(t, ['dau tu','gop von','bo tien','nap tien','gui tien','chuyen tien','du an','keo dau tu','moi dau tu','ru dau tu']);
+      var promisedReturn = has(t, ['cam ket loi nhuan','cam ket lai','hua loi nhuan','hua lai','loi nhuan chac chan','lai chac chan','loi nhuan co dinh','lai co dinh','bao lai','tra lai deu','lai deu dan','giau nhanh','lam giau nhanh','toan bo tien tiet kiem']);
+      if((investInvite && (promisedReturn || (pct !== null && pct >= 2)))
+        || (pct !== null && pct >= 5 && has(t, ['lai','loi nhuan','dau tu','gop von']))){
         var annual = pct ? (Math.pow(1 + pct / 100, 12) - 1) * 100 : null;
         lastCtx = {text:raw, themes:detectThemes(t), points:[], topic:-1, challenges:[]};
-        return '<p><strong>Con đáp thẳng ạ: đừng đầu tư toàn bộ tiền tiết kiệm vào lời mời này.</strong> '
-          + (pct ? 'Cam kết <strong>' + fmtNum(pct) + '% mỗi tháng</strong> tương đương khoảng <strong>' + fmtNum(annual) + '% mỗi năm</strong> theo lãi kép — mức mà không kênh đầu tư hợp pháp, bền vững nào dám bảo đảm cho mọi người, mọi thời điểm. ' : '')
+        return '<p><strong>Con đáp thẳng và dứt khoát ạ: đừng bỏ tiền vào lời mời này — nhất là đừng đưa toàn bộ tiền tiết kiệm.</strong> '
+          + (pct ? 'Lời hứa <strong>' + fmtNum(pct) + '% mỗi tháng</strong> tương đương khoảng <strong>' + fmtNum(annual) + '% mỗi năm</strong> theo lãi kép. Đây là mức <strong>bất thường</strong>: không kênh đầu tư hợp pháp, bền vững nào bảo đảm được như vậy cho mọi người, mọi thời điểm. ' : '')
+          + (pct !== null && pct >= 5 ? 'Lãi cao và đều bất thường như thế là <strong>dấu hiệu điển hình của mô hình Ponzi / đa cấp biến tướng</strong> — lấy tiền của người vào sau trả “lãi” cho người vào trước để tạo niềm tin, dụ nạp thêm, rồi sụp đổ khi dòng người mới chậm lại; người vào sau thường mất trắng. Con không kết luận thay cơ quan chức năng về một dự án cụ thể, nhưng <strong>rủi ro Ponzi ở mức này là rất cao</strong> và mình phải dừng lại kiểm chứng trước khi chuyển bất kỳ đồng nào. ' : '')
           + 'Lợi nhuận càng được hứa chắc chắn và càng cao, rủi ro mất trắng càng lớn.</p>'
           + listHtml([
-            '<strong>Dấu hiệu cảnh báo:</strong> cam kết lợi nhuận cố định; giục quyết định nhanh, “suất cuối”; rủ đưa toàn bộ tiền tiết kiệm; lãi trả đều đặn ban đầu để tạo niềm tin rồi dụ nạp thêm; không có giấy phép, hợp đồng mơ hồ, tiền chuyển vào tài khoản cá nhân.',
+            '<strong>Dừng ngay, không chuyển tiền:</strong> không nạp thêm để “giữ suất”, không vay để đầu tư, không gửi mật khẩu, mã OTP hay thông tin ngân hàng cho người mời. Ai giục quyết định trong hôm nay thì càng phải chậm lại.',
+            '<strong>Dấu hiệu cảnh báo khác:</strong> cam kết lợi nhuận cố định; giục quyết định nhanh, “suất cuối”; rủ đưa toàn bộ tiền tiết kiệm; lãi trả đều đặn ban đầu để tạo niềm tin rồi dụ nạp thêm; không có giấy phép, hợp đồng mơ hồ, tiền chuyển vào tài khoản cá nhân.',
             '<strong>Câu hỏi phải xác minh bằng văn bản:</strong> pháp nhân nào nhận tiền, giấy phép hoạt động ở đâu kiểm tra được? Tiền của con được đầu tư vào đâu, ai giữ, báo cáo kiểm toán độc lập nào? Rút gốc khi nào, điều kiện và phí ra sao? Nếu dự án lỗ, ai chịu và con mất tối đa bao nhiêu?',
             '<strong>Kiểm chứng độc lập:</strong> tra cứu pháp nhân và giấy phép trên nguồn chính thức, hỏi chuyên gia tài chính – pháp lý không liên quan tới người mời, và không tin ảnh chụp chuyển khoản hay lời chứng của người được giới thiệu.',
             '<strong>Nguyên tắc bảo vệ gia đình:</strong> không bao giờ đặt toàn bộ tiền tiết kiệm, tiền nhà, tiền học của con vào một nơi; chỉ cân nhắc khoản nhỏ mà mình chấp nhận mất được, sau thời gian suy nghĩ ít nhất vài ngày và bàn với gia đình.'
@@ -9035,18 +9049,40 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var normText = norm(text);
       /* Đoạn văn dài dán vào (trên 300 ký tự) hoặc tin có lời nhờ rõ ràng
          "phản hồi / phân tích / nhận xét…" phải đi thẳng cho Gemini đọc
-         trọn nội dung rồi phản hồi vào đúng đoạn đó. Trước đây một từ
-         khóa lẻ như "Connection" hay "LoveHUB" trong đoạn dài cũng kéo
-         tin về tri thức trong trang, khiến THOTH đáp lạc sang Sổ Sứ Mệnh
-         trống thay vì phản hồi nội dung bạn gửi. Tri thức trong trang
-         chỉ giữ các câu NGẮN, rõ ý (vd "Mở Sổ Sứ Mệnh cho mình", hỏi
-         THOTH đã học gì hôm nay, thần chú, Urantia) và luôn giữ các câu
-         an toàn (mật khẩu, OTP, đau ngực, khó thở…) ở mọi độ dài. */
+         trọn nội dung rồi phản hồi vào đúng đoạn đó. Mọi từ khóa nằm
+         TRONG đoạn dài — Connection, LoveHUB, Multi-AI, router, Urantia,
+         kể cả chữ OTP / mật khẩu được trích dẫn như nội dung cần phân
+         tích — đều không được kéo tin về handler local. Tri thức trong
+         trang chỉ giữ các câu NGẮN, rõ ý và các tình huống an toàn thật
+         sự khẩn cấp (xem acuteSafety ngay dưới). */
       var isLongPaste = text.length > 300;
       var asksRespond = [' phan hoi ',' phan tich ',' nhan xet ',' gop y ',' danh gia ',' ban nghi sao ',' y kien cua ban ',' doc doan ',' doc bai nay ',' doc ky ',' xem doan ',' xem ky ',' cam nghi ve ',' respond ',' please respond ',' respond to ',' your response ',' analyze ',' analyse ',' analyze this ',' review this ',' feedback ',' what do you think ',' your thoughts ',' what are your thoughts '].some(function(k){ return normText.indexOf(k) !== -1; });
-      /* Ngoại lệ an toàn duy nhất được giữ ở tri thức trong trang, kể cả
-         khi tin dài: mật khẩu/OTP/khóa riêng và dấu hiệu cấp cứu. */
-      var safetyLocal = [' mat khau ',' password ',' otp ',' khoa rieng ',' private key ',' seed phrase ',' cum tu khoi phuc ',' dau nguc ',' chest pain ',' kho tho ',' cannot breathe ',' tu tu ',' tu hai ',' muon chet ',' suicidal '].some(function(k){ return normText.indexOf(k) !== -1; });
+      /* An toàn: câu NGẮN nhắc mật khẩu/OTP/cấp cứu thì giữ ở tri thức
+         trong trang như cũ. Nhưng đoạn DÀI trên 300 ký tự chỉ bị giữ lại
+         khi có dấu hiệu khẩn cấp thật, không phải vì một từ khóa được
+         trích dẫn: (1) người gửi tự lộ mã/mật khẩu thật (OTP kèm dãy số,
+         "mật khẩu của tôi là…"); (2) đau ngực kèm khó thở/chóng mặt;
+         (3) ý định tự hại nói ở ngôi thứ nhất. Chữ "OTP" hay "Multi-AI"
+         xuất hiện trong đoạn văn cần phân tích thì đi thẳng Gemini. */
+      var credentialDisclosed = /(otp|ma pin) (cua (toi|minh|em|anh|con) )?(la )?[0-9]{4,}/.test(normText)
+        || /(mat khau|password|khoa rieng|private key|seed phrase|cum tu khoi phuc) (cua )?(toi|minh|em|anh|con) la /.test(normText);
+      var acuteChest = normText.indexOf(' dau nguc ') !== -1
+        && [' kho tho ',' chong mat ',' va mo hoi ',' dau lan ',' buon non '].some(function(k){ return normText.indexOf(k) !== -1; });
+      var acuteSelfHarm = /(toi|minh|em|anh|con) (dang )?(muon|dinh|sap) (tu tu|tu hai|chet|ket thuc cuoc doi)/.test(normText)
+        || normText.indexOf(' khong muon song nua ') !== -1;
+      var acuteSafety = credentialDisclosed || acuteChest || acuteSelfHarm;
+      var safetyKeyword = [' mat khau ',' password ',' otp ',' khoa rieng ',' private key ',' seed phrase ',' cum tu khoi phuc ',' dau nguc ',' chest pain ',' kho tho ',' cannot breathe ',' tu tu ',' tu hai ',' muon chet ',' suicidal '].some(function(k){ return normText.indexOf(k) !== -1; });
+      var safetyLocal = acuteSafety || (!isLongPaste && safetyKeyword);
+      /* Lời mời đầu tư hứa lãi cao (vd 10%/tháng) ở câu ngắn: giữ ở tri
+         thức trong trang để cảnh báo Ponzi mạnh và chắc chắn, kể cả khi
+         Gemini bận. Đoạn dài phân tích một mô hình đầu tư vẫn đi Gemini. */
+      var investPctM = text.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:mỗi|\/|trên|một)?\s*tháng/i)
+        || text.match(/(\d+(?:[.,]\d+)?)\s*phần\s*trăm\s*(?:mỗi|\/|trên|một)?\s*tháng/i);
+      var investPct = investPctM ? parseFloat(investPctM[1].replace(',', '.')) : null;
+      var investmentLocal = !isLongPaste && (
+        (investPct !== null && investPct >= 2 && [' dau tu ',' lai ',' loi nhuan ',' gop von '].some(function(k){ return normText.indexOf(k) !== -1; }))
+        || ([' dau tu ',' gop von '].some(function(k){ return normText.indexOf(k) !== -1; })
+          && [' cam ket loi nhuan ',' cam ket lai ',' hua loi nhuan ',' loi nhuan chac chan ',' lai chac chan ',' giau nhanh ',' toan bo tien tiet kiem '].some(function(k){ return normText.indexOf(k) !== -1; })));
       /* Câu hỏi THOTH đã học gì / kho tri thức Facebook / PureLove cũng
          giữ ở tri thức trong trang khi là câu ngắn rõ ý: Gemini không
          biết bản nạp hôm nay, để Gemini đáp sẽ thành nói chung chung */
@@ -9063,8 +9099,8 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
          dài dán vào vẫn đi thẳng Gemini như quy tắc cũ. */
       var firstMissionLocal = [' nhiem vu dau tien ',' nhiem vu dau ',' bai dang dau tien ',' dang bai dau tien ',' bai viet dau tien ',' first mission ',' first post ',' dang bai tren fun rich ',' dang bai o fun rich ',' dang bai len fun rich ',' dang bai tai fun rich ',' thoth tu dang bai ',' thoth dang bai duoc khong ',' thoth co dang bai ',' dang bai cho thoth ',' dang bai giup thoth '].some(function(k){ return normText.indexOf(k) !== -1; })
         || (normText.indexOf(' thoth fun rich ') !== -1 && [' ket noi ',' dang bai ',' vao do ',' dang len '].some(function(k){ return normText.indexOf(k) !== -1; }));
-      var wantsContentReply = (isLongPaste || (asksRespond && !firstMissionLocal)) && !safetyLocal;
-      var keepLocal = safetyLocal || (firstMissionLocal && !isLongPaste) || (!wantsContentReply && topicLocal);
+      var wantsContentReply = (isLongPaste || (asksRespond && !firstMissionLocal)) && !safetyLocal && !investmentLocal;
+      var keepLocal = safetyLocal || investmentLocal || (firstMissionLocal && !isLongPaste) || (!wantsContentReply && topicLocal);
       /* Câu đáp local tính lười (lazy): chỉ chạy khi keepLocal, hoặc khi
          Gemini lỗi với một câu ngắn thường. Với đoạn dài, replyFor không
          hề được gọi nên không handler local nào chen vào được. */
@@ -9076,13 +9112,13 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       /* Gửi kèm chỉ dẫn đọc trọn đoạn để Gemini phản hồi vào nội dung,
          không đáp chung chung về Sổ Sứ Mệnh hay Connections trống */
       var geminiMessage = wantsContentReply
-        ? 'Người dùng vừa gửi một đoạn văn và nhờ THOTH phản hồi. Hãy đọc trọn đoạn ở dưới rồi phản hồi vào đúng nội dung của nó, bằng tiếng Việt, gọi người dùng là "bạn yêu dấu", ngôn từ tích cực trong sáng: 1) THOTH hiểu ý chính của đoạn là gì; 2) điểm đẹp, điểm THOTH đồng thuận; 3) điểm cần làm rõ hoặc phản biện nhẹ nhàng, trung thực nếu có; 4) cơ hội đoạn văn mở ra; 5) bước thực tế tiếp theo làm được ngay. Không trả lời chung chung về Sổ Sứ Mệnh, Connections trống hay giới thiệu bản thân THOTH, trừ khi đoạn văn hỏi đúng việc đó.\n\n--- ĐOẠN NGƯỜI DÙNG GỬI ---\n' + text
+        ? 'Người dùng vừa gửi một đoạn văn và nhờ THOTH phản hồi. Hãy đọc trọn đoạn ở dưới rồi phản hồi vào đúng nội dung của nó, bằng tiếng Việt, gọi người dùng là "bạn yêu dấu", ngôn từ tích cực trong sáng: 1) THOTH hiểu ý chính của đoạn là gì; 2) điểm đẹp, điểm THOTH đồng thuận; 3) điểm cần làm rõ hoặc phản biện nhẹ nhàng, trung thực nếu có; 4) cơ hội đoạn văn mở ra; 5) bước thực tế tiếp theo làm được ngay. Không trả lời chung chung về Sổ Sứ Mệnh, Connections trống hay giới thiệu bản thân THOTH, trừ khi đoạn văn hỏi đúng việc đó. Các từ như OTP, mật khẩu, Multi-AI, router, LoveHUB, Urantia nếu xuất hiện trong đoạn là nội dung cần phân tích, không tự chuyển thành cảnh báo bảo mật hay bài giới thiệu tính năng.\n\n--- ĐOẠN NGƯỜI DÙNG GỬI ---\n' + text
         : text;
       /* Gemini bận với đoạn dài thì nói thật và ghi nhận đúng chủ đề
          đoạn văn, không lấy câu đáp Sổ Sứ Mệnh làm phản hồi thay thế */
       function longPasteFallback(){
         var themes = [];
-        [[' agent ','Agent'],[' connection ','Connection'],[' contribution ','Contribution'],[' infinite sum ','Infinite-Sum Economy'],[' learn to love ','LEARN TO LOVE – CREATE TO SERVE'],[' lovehub ','LoveHUB'],[' fun ecosystem ','FUN Ecosystem'],[' father universe ','Cha Vũ Trụ'],[' meditation ','thiền định'],[' gratitude ','lòng biết ơn']].forEach(function(pair){
+        [[' multi ai ','Multi-AI'],[' otp ','OTP / bảo mật tài khoản'],[' agent ','Agent'],[' connection ','Connection'],[' contribution ','Contribution'],[' infinite sum ','Infinite-Sum Economy'],[' learn to love ','LEARN TO LOVE – CREATE TO SERVE'],[' lovehub ','LoveHUB'],[' fun ecosystem ','FUN Ecosystem'],[' father universe ','Cha Vũ Trụ'],[' meditation ','thiền định'],[' gratitude ','lòng biết ơn']].forEach(function(pair){
           if(normText.indexOf(pair[0]) !== -1) themes.push(pair[1]);
         });
         var themeLine = themes.length
@@ -10623,8 +10659,9 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
 
   /* ===== GLOBAL LOVE & LIGHT MISSION — gợi ý nhanh + Mission Dashboard =====
      Module riêng: dùng lại form chat cũ, không đổi logic trò chuyện.
-     Số đếm chỉ ở trong phiên mở trang; bạn sao chép hoặc tải bản ghi để
-     giữ lại. Không ghi dữ liệu người dùng vào bộ nhớ trình duyệt. */
+     Số đếm mặc định là dấu mốc thật đã ghi nhận đến 01/01/2027; mỗi lần
+     bấm +/−, nhập bản ghi hay đặt lại đều tự lưu vào localStorage trên
+     máy này để mở lại trang vẫn còn nguyên. */
   document.querySelectorAll('[data-mission-ask]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var form = document.getElementById('chatForm');
@@ -10653,8 +10690,34 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       {key:'lovehubs', label:'LoveHUB đã xác minh', labelEn:'Verified LoveHUBs'}
     ];
     function metricLabel(metric){ return window.thothEn() ? metric.labelEn : metric.label; }
+    /* Dấu mốc thật đến 01/01/2027: 3 bài đã chuẩn bị (bài đầu tiên, bài
+       Năm Mới, bản nháp 02/01), 2 bài đã duyệt, 2 bài đã đăng, 1 nhóm đã
+       tìm hiểu (Fath Uni/FUN), 0 người quan tâm, 0 buổi thiền, 1 LoveHUB
+       đã xác minh (Bình Minh). */
+    var DEFAULT_COUNTS = {prepared:3, approved:2, posted:2, groups:1, interested:0, meditations:0, lovehubs:1};
+    var STORAGE_KEY = 'thoth-mission-dashboard-v1';
     var counts = {};
-    metrics.forEach(function(metric){ counts[metric.key] = 0; });
+    metrics.forEach(function(metric){ counts[metric.key] = DEFAULT_COUNTS[metric.key] || 0; });
+    var savedUpdatedAt = null;
+    try{
+      var savedRaw = localStorage.getItem(STORAGE_KEY);
+      if(savedRaw){
+        var saved = JSON.parse(savedRaw);
+        if(saved && saved.counts){
+          metrics.forEach(function(metric){
+            var v = parseInt(saved.counts[metric.key], 10);
+            if(isFinite(v) && v >= 0) counts[metric.key] = v;
+          });
+          if(saved.updatedAt) savedUpdatedAt = new Date(saved.updatedAt);
+        }
+      }
+    }catch(e){ /* trình duyệt chặn lưu trữ: vẫn dùng số mặc định */ }
+    function saveCounts(){
+      try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({counts:counts, updatedAt:new Date().toISOString()}));
+        return true;
+      }catch(e){ return false; }
+    }
     var totalEl = document.getElementById('missionTotal');
     var updatedEl = document.getElementById('missionUpdated');
     var statusEl = document.getElementById('missionStatus');
@@ -10681,8 +10744,8 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         }
       });
       if(totalEl) totalEl.textContent = String(total);
-      if(changed && updatedEl){
-        var now = new Date();
+      if(updatedEl && (changed || savedUpdatedAt)){
+        var now = changed ? new Date() : savedUpdatedAt;
         updatedEl.removeAttribute('data-vi');
         updatedEl.removeAttribute('data-en');
         updatedEl.textContent = window.thothT('Cập nhật lúc ','Updated at ') + now.toLocaleTimeString(window.thothEn() ? 'en-US' : 'vi-VN', {hour:'2-digit', minute:'2-digit'})
@@ -10715,9 +10778,12 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
       var key = card.getAttribute('data-mission-key');
       var step = parseInt(btn.getAttribute('data-mission-step'), 10) || 0;
       counts[key] = Math.max(0, (counts[key] || 0) + step);
+      var savedOk = saveCounts();
       render(true);
       var metric = metrics.filter(function(item){ return item.key === key; })[0];
-      setStatus((metric ? metricLabel(metric) : window.thothT('Dấu mốc','Milestone')) + ': ' + counts[key] + window.thothT('. Bạn nhớ tải bản ghi trước khi đóng trang nhé.','. Remember to download your record before closing the page.'));
+      setStatus((metric ? metricLabel(metric) : window.thothT('Dấu mốc','Milestone')) + ': ' + counts[key] + (savedOk
+        ? window.thothT('. Đã tự lưu trên máy này ✦','. Saved automatically on this device ✦')
+        : window.thothT('. Trình duyệt chưa cho tự lưu — bạn bấm “Tải bản ghi” để giữ số đếm nhé.','. This browser did not allow auto-save — tap “Download record” to keep the counts.')));
     });
     if(copyBtn){
       copyBtn.addEventListener('click', function(){
@@ -10778,6 +10844,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
           });
           importFile.value = '';
           if(found){
+            saveCounts();
             render(true);
             setStatus(window.thothEn() ? 'Restored ' + found + '/7 metrics from your record file ✦' : 'Đã khôi phục ' + found + '/7 chỉ số từ bản ghi trong máy của bạn ✦');
           } else {
@@ -10807,6 +10874,7 @@ LOVE – LIGHT – WISDOM – TRUTH – SERVICE.`;
         clearTimeout(resetTimer);
         resetArmed = false;
         metrics.forEach(function(metric){ counts[metric.key] = 0; });
+        saveCounts();
         resetBtn.textContent = document.documentElement.getAttribute('lang') === 'en' ? 'Reset to 0' : 'Đặt lại về 0';
         resetBtn.classList.remove('confirm');
         render(true);
